@@ -1,0 +1,17 @@
+{
+  "name": "Maturitní banka – Stavba a provoz strojů",
+  "short_name": "Maturita SPS",
+  "description": "50 maturitních úloh s postupem, procvičováním, kartičkami a zkoušením.",
+  "lang": "cs",
+  "start_url": "./#dnes",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f3f5f8",
+  "theme_color": "#163a6b",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
