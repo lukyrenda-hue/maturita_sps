@@ -46,30 +46,31 @@ button,input,select{font:inherit;color:inherit}
 .tb{background:transparent;border:1px solid #6f93c4;color:#fff;border-radius:8px;min-height:44px;padding:0 14px;cursor:pointer;font-weight:600;white-space:nowrap}
 .tb:hover{background:#ffffff1a}.tb:disabled{opacity:.4;cursor:default}.tb[aria-current=page]{background:#fff;color:#163a6b;border-color:#fff}
 #menu{display:none}.prog{font-size:13px;color:#cfe2ff;white-space:nowrap}
-@media(max-width:1240px){.top small,.prog{display:none}}@media(max-width:1060px){.mark{display:none}.views .tb{padding:0 10px}}
+.tb.ico{padding:0 11px;display:inline-grid;place-items:center}@media(max-width:1320px){.top small,.prog{display:none}}@media(max-width:1180px){.mark{display:none}.views .tb{padding:0 9px}}@media(max-width:1000px){.views .tb{font-size:15px;padding:0 7px}}@media(max-width:900px){.navpn{display:none}}
 @media(max-width:900px){#menu{display:inline-block}.mark,.views{display:none}.top h1{font-size:16px}.top{gap:8px}.tb{padding:0 12px}}
 </style>
 <header class="top">
   <button class="tb" id="menu" aria-label="Seznam úloh">☰</button>
   <div class="mark">SPS</div>
-  <h1>Maturitní banka<small>Stavba a provoz strojů · 50 úloh</small></h1>
+  <h1>Maturita SPS<small>Stavba a provoz strojů</small></h1>
   <nav class="views" aria-label="Části webu">
     <button class="tb" data-view="dnes">Dnes</button>
     <button class="tb" data-view="uloha">Úlohy</button>
-    <button class="tb" data-view="karticky">Kartičky</button>
-    <button class="tb" data-view="zkouseni">Zkoušení</button>
-    <button class="tb" data-view="tahak">Tahák</button>
-    <button class="tb" data-view="znacky">Značky</button>
-    <button class="tb" data-view="nastaveni" aria-label="Nastavení">⚙</button>
+    <button class="tb" data-view="okruhy">Okruhy SPS</button>
+    <button class="tb" data-view="projekt">Projekt</button>
+    <button class="tb" data-view="procvic">Procvičit</button>
+    <button class="tb" data-view="vice">Nástroje</button>
   </nav>
   <span class="sp"></span>
   <span class="prog" id="prog"></span>
+  <button class="tb ico" data-view="hledat" aria-label="Hledat"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button>
+  <button class="tb ico" data-view="nastaveni" aria-label="Nastavení">⚙</button>
   <button class="tb navpn" id="prev" aria-label="Předchozí úloha">←</button>
   <button class="tb navpn" id="next" aria-label="Další úloha">→</button>
 </header>
 
 <style>
-.wrap{display:grid;grid-template-columns:290px minmax(0,1fr);max-width:1400px;margin:0 auto}
+.wrap{display:grid;grid-template-columns:290px minmax(0,1fr);max-width:1400px;margin:0 auto}body:not([data-view=uloha]) .wrap{grid-template-columns:minmax(0,1fr);max-width:1120px}body:not([data-view=uloha]) .side{display:none!important}body:not([data-view=uloha]) #menu{display:none!important}
 .side{border-right:1px solid var(--line);background:var(--paper);padding:14px 12px;position:sticky;top:var(--th);height:calc(100dvh - var(--th));overflow-y:auto}
 .side input{width:100%;min-height:44px;border:1px solid var(--line);border-radius:8px;padding:0 12px;background:var(--bg);font-size:16px;margin-bottom:6px}
 .flt{display:flex;gap:6px;margin-bottom:8px;flex-wrap:wrap}.flt button{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:4px 10px;font-size:13px;cursor:pointer;min-height:32px}
@@ -83,13 +84,13 @@ button,input,select{font:inherit;color:inherit}
 <div class="wrap">
 <nav class="side" id="side" aria-label="Katalog úloh">
   <input type="search" id="q" placeholder="Hledat úlohu, téma, číslo…" aria-label="Hledat">
-  <div class="flt"><button id="fAll" aria-pressed="true">Vše</button><button id="fTodo" aria-pressed="false">Neumím</button><button id="fRev" aria-pressed="false">K opakování</button></div>
+  <div class="flt"><button id="fAll" aria-pressed="true">Vše</button><button id="fTodo" aria-pressed="false">Neumím</button><button id="fRev" aria-pressed="false">K opakování</button><button id="fFav" aria-pressed="false">☆ Oblíbené</button></div>
   <div id="cat"></div>
 </nav>
 
 <main id="main">
 <style>
-main{padding:clamp(14px,3vw,32px);max-width:1080px;width:100%}
+main{padding:clamp(14px,3vw,32px);max-width:1080px;width:100%}body:not([data-view=uloha]) main{max-width:none}
 .sheet{background:var(--paper);border:1.5px solid var(--ink);border-radius:4px}
 .head{display:grid;grid-template-columns:1fr auto;border-bottom:1.5px solid var(--ink)}
 .head .tt{padding:16px 22px}.head .meta{font-size:14px;color:var(--blue);font-weight:600}
@@ -147,6 +148,7 @@ td.sym{font-weight:700;color:var(--z);white-space:nowrap}td.val{white-space:nowr
       <h3>Zadané hodnoty</h3>
       <table class="stack"><thead><tr><th>Veličina</th><th>Hodnota</th><th>Význam</th></tr></thead><tbody id="given"></tbody></table>
       <div class="find" id="find"></div>
+      <div id="stBox"></div>
     </div>
     <div id="rel"></div>
   </section>
@@ -199,6 +201,7 @@ details.box[open]{padding-bottom:12px}details.box p{margin:0 0 6px}
     <button class="tab" role="tab" data-t="pozor">Na co pozor</button>
     <button class="tab" role="tab" data-t="graf">Graf</button>
     <button class="tab" role="tab" data-t="legenda">Legenda</button>
+    <button class="tab" role="tab" data-t="moje">Moje</button>
   </div>
 
   <section class="sec" role="tabpanel" data-p="postup">
@@ -232,6 +235,7 @@ details.box[open]{padding-bottom:12px}details.box p{margin:0 0 6px}
     <h3>Jak to říct u maturity</h3>
     <div class="ctl"><button class="btn" id="oralHide" aria-pressed="false">Zakrýt a zkusit nejdřív sám</button><button class="btn" id="speak" hidden>Přečíst nahlas</button></div>
     <p class="oral" id="oral"></p>
+    <div id="oralCheck"></div>
     <h4>Otázky, které může zkoušející doplnit</h4>
     <div id="qa"></div>
     <h4>Fyzikální souvislosti</h4>
@@ -247,6 +251,7 @@ details.box[open]{padding-bottom:12px}details.box p{margin:0 0 6px}
 
   <section class="sec exp" role="tabpanel" data-p="graf" id="exp"></section>
 
+  <section class="sec" role="tabpanel" data-p="moje" id="mine"></section>
   <section class="sec" role="tabpanel" data-p="legenda">
     <h3>Legenda veličin</h3>
     <table class="stack"><thead><tr><th>Značka</th><th>Význam</th><th>Jednotka</th></tr></thead><tbody id="legend"></tbody></table>
@@ -260,7 +265,7 @@ details.box[open]{padding-bottom:12px}details.box p{margin:0 0 6px}
 </style>
   <div class="foot">
     <button class="btn" id="prev2">← Předchozí</button>
-    <div class="fm"><button class="btn knew" id="knew" aria-pressed="false">Umím</button><button class="btn rev" id="rev" aria-pressed="false">K opakování</button></div>
+    <div class="fm"><button class="btn knew" id="knew" aria-pressed="false">Umím</button><button class="btn rev" id="rev" aria-pressed="false">K opakování</button><button class="btn fav" id="fav" aria-pressed="false">☆ Oblíbená</button></div>
     <button class="btn" id="next2">Další →</button>
   </div>
 </article>
@@ -363,6 +368,7 @@ details.box[open]{padding-bottom:12px}details.box p{margin:0 0 6px}
     <div><h3>Pokrok</h3><div class="big" id="hPct"></div><p class="note" id="hPctTxt"></p><div class="bar" style="margin:6px 0 14px"><i id="hBar"></i></div>
       <h4 style="margin-top:6px">Kartičky</h4><p id="hCards" style="margin:0 0 8px"></p><a class="btn pri" href="#karticky" style="display:inline-flex;align-items:center;text-decoration:none">Opakovat kartičky</a></div>
   </div>
+  <div id="hCount"></div>
   <section class="sec"><h3>Rychle</h3><div class="quick" id="hQuick"></div></section>
   <section class="sec"><h3>Pokrok podle témat</h3><div id="hTopics"></div></section>
 </article>
@@ -413,13 +419,8 @@ details.box[open]{padding-bottom:12px}details.box p{margin:0 0 6px}
 </style>
 <section id="vMore" hidden>
 <article class="page">
-  <header><h2>Více</h2></header>
-  <section class="sec"><nav class="menu">
-    <a href="#tahak">Tahák <span>vzorce, jednotky, postup</span></a>
-    <a href="#znacky">Výkresové značky <span>svary, drsnost, tolerance</span></a>
-    <a href="#tisk">Na tisk <span>vše na jedné stránce</span></a>
-    <a href="#nastaveni">Nastavení <span>vzhled, záloha pokroku</span></a>
-  </nav></section>
+  <header><h2>Nástroje</h2><p>Tahák, strojnické tabulky, značky, převodník, statistiky a další pomůcky.</p></header>
+  <div id="moreBody"></div>
 </article>
 </section>
 
@@ -448,12 +449,128 @@ textarea{width:100%;min-height:90px;border:1px solid var(--line);border-radius:8
   <section class="sec"><h3>Vzhled</h3><div class="seg" id="themeSeg"><button data-th="auto">Automaticky</button><button data-th="light">Světlý</button><button data-th="dark">Tmavý</button></div></section>
   <section class="sec"><h3>Aplikace v telefonu</h3>
     <ol class="howto"><li><b>iPhone (Safari):</b> otevři stránku → tlačítko Sdílet → „Přidat na plochu“.</li><li><b>Android (Chrome):</b> menu ⋮ → „Nainstalovat aplikaci“ nebo „Přidat na plochu“.</li><li>Pokrok se ukládá v zařízení. Mezi telefonem a počítačem ho přeneseš zálohou níže.</li></ol></section>
+  <div id="setExtra"></div>
   <section class="sec"><h3>Záloha pokroku</h3><p class="note" style="margin-top:-6px">Zkopíruj kód a na druhém zařízení ho vlož do pole „Obnovit“.</p>
     <textarea id="expTxt" readonly aria-label="Kód zálohy"></textarea><div class="ctl" style="margin-top:8px"><button class="btn" id="expCopy">Zkopírovat kód</button><span class="note" id="expMsg"></span></div>
     <h4>Obnovit ze zálohy</h4><textarea id="impTxt" aria-label="Vlož kód zálohy"></textarea><div class="ctl" style="margin-top:8px"><button class="btn" id="impBtn">Obnovit</button><span class="note" id="impMsg"></span></div></section>
   <section class="sec"><h3>Smazat pokrok</h3><div class="ctl"><button class="btn" id="rstBtn">Smazat veškerý pokrok</button><button class="btn" id="rstYes" hidden style="border-color:var(--bad);color:var(--bad)">Opravdu smazat – nejde vrátit</button></div></section>
 </article>
 </section>
+
+<style>
+.hub{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.hub a{display:flex;flex-direction:column;gap:4px;padding:14px 16px;border:1px solid var(--line);border-radius:10px;text-decoration:none;color:var(--ink);min-height:92px;background:var(--paper)}
+.hub a:hover{border-color:var(--blue)}.hub a b{font-size:17px;display:flex;gap:8px;align-items:center}.hub a span{font-size:14px;color:var(--mut)}
+.hub a i{font-style:normal;font-size:12px;font-weight:600;color:var(--blue);margin-top:auto}
+.hgrp{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--mut);margin:0 0 10px;font-weight:600}
+.stc{display:inline-flex;align-items:baseline;gap:4px;border:1px solid var(--n);color:var(--n);border-radius:999px;padding:1px 9px;font-size:13px;font-weight:600;white-space:nowrap;margin:2px 4px 2px 0}
+.stbox{margin-top:12px;border:1px solid var(--n);border-radius:8px;padding:10px 12px}.stbox b{display:block;margin-bottom:6px;color:var(--n)}
+.stbox ul{list-style:none;margin:0;padding:0}.stbox li{padding:4px 0;font-size:15px}
+.warnbox{border-left:4px solid var(--pp);background:color-mix(in srgb,var(--pp) 10%,var(--paper));padding:10px 14px;border-radius:4px;margin:0 0 14px}
+.chk{list-style:none;margin:0;padding:0}.chk li{border-bottom:1px solid var(--line)}
+.chk label{display:flex;gap:10px;align-items:flex-start;padding:9px 0;cursor:pointer;min-height:44px}
+.chk input{width:20px;height:20px;margin-top:2px;flex:none;accent-color:var(--n)}
+.chk input:checked+span{color:var(--mut);text-decoration:line-through;text-decoration-color:var(--line)}
+.fav[aria-pressed=true]{background:var(--pp);border-color:var(--pp);color:var(--paper)}
+.ipt{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px 16px}
+.ipt label{display:flex;flex-direction:column;gap:4px;font-size:14px;font-weight:600}
+.ipt label small{font-weight:400;color:var(--mut);font-size:12px}
+.ipt input,.ipt select,.fin input,.fin select,.fin textarea{min-height:44px;border:1px solid var(--line);border-radius:8px;padding:0 10px;background:var(--paper);font-size:16px;width:100%}
+.ipt .u{color:var(--mut);font-weight:400}
+.okb{font-size:12px;font-weight:700;border-radius:4px;padding:1px 7px;margin-left:8px;vertical-align:2px}
+.okb.y{background:color-mix(in srgb,var(--ok) 18%,var(--paper));color:var(--ok)}.okb.n{background:color-mix(in srgb,var(--bad) 16%,var(--paper));color:var(--bad)}
+.ptabs{display:flex;gap:4px;overflow-x:auto;padding:10px 22px 0;border-bottom:1.5px solid var(--ink);background:var(--soft)}
+@media(max-width:760px){.ptabs{padding:8px 10px 0}}
+.etab{width:100%;border-collapse:collapse;font-size:14px}.etab th{font-size:12px}.etab td{padding:3px}.etab input{width:100%;min-height:38px;border:1px solid var(--line);border-radius:6px;padding:0 6px;background:var(--paper);font-size:14px}
+.etab td.x{width:40px;white-space:nowrap}.etab button{min-width:34px;min-height:34px;border:1px solid var(--line);border-radius:6px;background:var(--paper);cursor:pointer}
+.tw{overflow-x:auto}
+.kus{border:1.5px solid var(--ink);border-collapse:collapse;width:100%;min-width:560px;font-size:13px}.kus td,.kus th{border:1px solid var(--ink);padding:3px 6px}.kus th{color:var(--ink);font-size:12px}
+.kus tr.r2 td{border-top:1px dashed var(--mut)}
+.obox{border:1px solid var(--line);border-radius:10px;padding:14px 16px;background:var(--paper)}
+.anim{display:block;width:100%;height:auto;background:var(--soft);border-radius:8px}
+.anv{font:600 15px "IBM Plex Mono",monospace;color:var(--k)}
+.sline{display:grid;grid-template-columns:110px minmax(0,1fr) 70px;gap:10px;align-items:center;font-size:14px}.sline input{width:100%;accent-color:var(--blue);height:36px}
+.stepc{cursor:pointer}.stepc:hover{border-color:var(--blue)}.stepc.pick-ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 8%,var(--paper))}.stepc.pick-bad{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 8%,var(--paper))}
+.hits a{display:block;padding:10px 12px;border:1px solid var(--line);border-radius:8px;text-decoration:none;color:var(--ink);margin-bottom:6px}.hits a:hover{border-color:var(--blue)}
+.hits small{display:block;color:var(--mut);font-size:13px}.hits mark{background:color-mix(in srgb,var(--glue) 55%,transparent);color:inherit;border-radius:2px}
+.bigin{width:100%;min-height:52px;border:1.5px solid var(--blue);border-radius:10px;padding:0 14px;font-size:18px;background:var(--paper)}
+.calcout{font:600 26px "IBM Plex Mono",monospace;color:var(--k);min-height:36px;margin:8px 0;overflow-wrap:anywhere}
+.hist{list-style:none;padding:0;margin:0;font:14px "IBM Plex Mono",monospace}.hist li{padding:5px 0;border-bottom:1px solid var(--line);cursor:pointer;overflow-wrap:anywhere}
+.keys{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.keys button{min-width:44px;min-height:40px;border:1px solid var(--line);border-radius:6px;background:var(--paper);cursor:pointer;font:15px "IBM Plex Mono",monospace}
+.bars{display:flex;align-items:flex-end;gap:4px;height:120px;border-bottom:1px solid var(--line);padding-top:6px}
+.bars div{flex:1;background:var(--blue);border-radius:3px 3px 0 0;min-height:2px;position:relative}.bars div span{position:absolute;top:-18px;left:0;right:0;text-align:center;font-size:11px;color:var(--mut)}
+.blab{display:flex;gap:4px}.blab span{flex:1;text-align:center;font-size:10px;color:var(--mut)}
+.kpi{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}.kpi div{border:1px solid var(--line);border-radius:8px;padding:10px 12px}.kpi b{display:block;font-size:26px;color:var(--blue)}.kpi span{font-size:13px;color:var(--mut)}
+.phase{font-size:14px;font-weight:700;color:var(--mut);text-transform:uppercase;letter-spacing:.05em}
+.twoc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}@media(max-width:700px){.twoc{grid-template-columns:minmax(0,1fr)}}
+.photo img{max-width:100%;border-radius:6px;display:block}
+.count{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}.count .big{font-size:44px}
+.grades{display:flex;gap:6px;flex-wrap:wrap}.grades button{min-width:52px}
+</style>
+
+<section id="vPrac" hidden><article class="page">
+  <header><h2>Procvičování</h2><p>Vyber si, jak chceš dnes trénovat.</p></header>
+  <div id="pracBody"></div>
+</article></section>
+
+<section id="vOkruhy" hidden><article class="page">
+  <header><h2>Okruhy SPS</h2><p>Maturitní témata, která nejsou v bance 50 úloh. Jsou tady zvlášť, aby se ti nepletla s úlohami.</p></header>
+  <div id="okBody"></div>
+</article></section>
+
+<section id="vOkruh" hidden><article class="page" id="okrArt"></article></section>
+
+<section id="vProj" hidden><article class="page">
+  <header><h2>Projekt – konstrukční cvičení</h2><p>Zadání → výpočet → 3D model → výkres → kusovník → výrobní postup. Tady si každý krok vyzkoušíš na školních zadáních KC01–KC04.</p></header>
+  <div id="projBody"></div>
+</article></section>
+
+<section id="vProjKC" hidden><article class="page" id="kcArt"></article></section>
+
+<section id="vSim" hidden><article class="page">
+  <header><h2>Simulace maturity</h2><p>Vylosuješ si jeden ze šesti okruhů profilové zkoušky, máš čas na přípravu a pak odpovídáš. Na konci se ohodnotíš.</p></header>
+  <div id="simBody"></div>
+</article></section>
+
+<section id="vChyba" hidden><article class="page">
+  <header><h2>Najdi chybu</h2><p>V jednom kroku postupu je špatný výsledek. Najdi ho – přesně tak se kontroluje vlastní výpočet.</p></header>
+  <div id="chBody"></div>
+</article></section>
+
+<section id="vObr" hidden><article class="page">
+  <header><h2>Obrácené úlohy</h2><p>Známe výsledek, chybí jedna vstupní hodnota. Spočítej ji – vzorec musíš upravit.</p></header>
+  <div id="obBody"></div>
+</article></section>
+
+<section id="vTab" hidden><article class="page">
+  <header><h2>Kde to najdu ve strojnických tabulkách</h2><p>Strany v knihách, ze kterých se bere hodnota nebo vzorec.</p></header>
+  <div id="tabBody"></div>
+</article></section>
+
+<section id="vConv" hidden><article class="page">
+  <header><h2>Převodník a kalkulačka</h2><p>Převod jednotek a kalkulačka se vzorci (úhly ve stupních).</p></header>
+  <div id="convBody"></div>
+</article></section>
+
+<section id="vStat" hidden><article class="page">
+  <header><h2>Statistiky</h2><p>Co jsi kdy procvičoval a kde ti to jde nejhůř.</p></header>
+  <div id="statBody"></div>
+</article></section>
+
+<section id="vAnim" hidden><article class="page">
+  <header><h2>Animace</h2><p>Pohyblivé náčrty – mechanismus pochopíš rychleji, když ho vidíš v pohybu.</p></header>
+  <div id="animBody"></div>
+</article></section>
+
+<section id="vFind" hidden><article class="page">
+  <header><h2>Hledat</h2><p>Úlohy, okruhy, pojmy, vzorce, tabulky i projekt najednou.</p></header>
+  <section class="sec"><input type="search" class="bigin" id="fq" placeholder="Např. pero, vzpěr, ložisko, modul…" aria-label="Hledat v aplikaci"><div id="fRes" style="margin-top:14px"></div></section>
+</article></section>
+
+<section id="vNotes" hidden><article class="page">
+  <header><h2>Poznámky a oblíbené</h2><p>Úlohy označené hvězdičkou a všechno, co sis k nim napsal.</p></header>
+  <div id="notesBody"></div>
+</article></section>
 
 <p class="note foot2" style="margin-top:14px">Postupy vycházejí z maturitní banky; všechny výpočty byly přepočítány. Hodnoty označené „norma / tabulky“ jsou běžné tabulkové údaje – ověř si je ve svých strojnických tabulkách.</p>
 </main>
@@ -469,8 +586,8 @@ textarea{width:100%;min-height:90px;border:1px solid var(--line);border-radius:8
 <nav class="bnav" aria-label="Aplikace">
   <button data-view="dnes"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Dnes</button>
   <button data-view="uloha"><svg viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>Úlohy</button>
-  <button data-view="karticky"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="14" height="14" rx="2"/><path d="M7 3h12a2 2 0 0 1 2 2v12"/></svg>Kartičky</button>
-  <button data-view="zkouseni"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg>Zkoušení</button>
+  <button data-view="procvic"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="14" height="14" rx="2"/><path d="M7 3h12a2 2 0 0 1 2 2v12"/></svg>Procvičit</button>
+  <button data-view="projekt"><svg viewBox="0 0 24 24"><path d="M4 20h16M6 20V9l6-5 6 5v11M10 20v-5h4v5"/></svg>Projekt</button>
   <button data-view="vice"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/></svg>Více</button>
 </nav>
 <script>
@@ -1155,8 +1272,8 @@ S[13] = {
   g: [["d", "40 mm", "průměr hřídele"], ["b × h", "12 × 8 mm", "rozměr pera"], ["t₁", "5 mm", "hloubka drážky v hřídeli"], ["t₂", "3,3 mm", "hloubka drážky v náboji"]],
   h: "náčrt řezu, vůle nad perem, přenos momentu, axiální zajištění",
   s: [
-    ["Odkud jsou rozměry pera", "", "pro Ø40 mm: b × h = 12 × 8, t₁ = 5, t₂ = 3,3", "", ["12 × 8, t₁, t₂|Z|v praxi z normy pro rozsah 38–44 mm"],
-      "Rozměry pera se nevolí, berou se z tabulek podle průměru hřídele. Zde jsou zadané."],
+    ["Odkud jsou rozměry pera", "", "pro Ø40 mm: b × h = 12 × 8, t₁ = 5, t₂ = 3,3", "", ["12 × 8, t₁ = 5, t₂ = 3,3|Z|zadáno (podle DIN)", "ST1 str. 403: pro 38–44 mm pero 12 × 8, t = 4,9, t₁ = 3,1|N|u projektu ber hodnoty z ST1"],
+      "Rozměry pera se nevolí, berou se z tabulek podle průměru hřídele. V úloze jsou zadané podle DIN; ve vašich ST1 (str. 403) jsou pro stejný průměr o desetiny milimetru jiné hloubky drážek – u projektu ber vždy ST1."],
     ["Vůle nad perem", "v = t₁ + t₂ − h", "5 + 3,3 − 8", "v = 0,3 mm", ["t₁ = 5 mm|Z", "t₂ = 3,3 mm|Z", "h = 8 mm|Z"],
       "Těsné pero nedosedá na dno drážky v náboji – vůle nahoře zaručí, že pero nebrání souososti náboje."],
     ["Nosná výška boku v náboji", "húč = h − t₁", "8 − 5", "húč = 3 mm", ["h = 8 mm|Z", "t₁ = 5 mm|Z"],
@@ -2711,18 +2828,522 @@ window.symbols = [
 ];
 })();
 
+// Odkazy do Strojnických tabulek.
+// ST1 = Řasa, Švercl: Strojnické tabulky 1, Scientia 2004 (strana v knize; v PDF je o 14 větší).
+// V = Vávra a kol.: Strojnické tabulky pro SPŠ strojnické, SNTL 1983 (strana v knize = strana v PDF).
+window.stref = {
+  books: { ST1: 'ST1 (Řasa, Švercl, 2004)', V: 'Vávra (SNTL 1983)' },
+  task: {
+    1: [['ST1', 288, 'lichoběžníkové závity – d₂, P'], ['ST1', 265, 'metrické závity – základní rozměry']],
+    2: [['ST1', 288, 'lichoběžníkové závity'], ['ST1', 52, 'pasivní odpory (tření)'], ['V', 48, 'součinitele smykového tření']],
+    3: [['ST1', 308, 'doporučené utahovací momenty'], ['ST1', 305, 'namáhání šroubů – výpočet'], ['ST1', 265, 'metrické závity']],
+    4: [['ST1', 335, 'závrtné šrouby'], ['ST1', 336, 'hloubka děr pro závrtné šrouby'], ['ST1', 310, 'díry pro šrouby'], ['V', 171, 'závrtné šrouby do oceli, litiny a slitin hliníku']],
+    5: [['ST1', 305, 'namáhání šroubů – výpočet'], ['ST1', 300, 'mechanické vlastnosti šroubů']],
+    6: [['ST1', 305, 'namáhání šroubů – výpočet'], ['ST1', 52, 'pasivní odpory']],
+    7: [['ST1', 263, 'značení závitů'], ['ST1', 265, 'metrické závity'], ['ST1', 288, 'lichoběžníkové závity']],
+    8: [['ST1', 321, 'lícované šrouby'], ['ST1', 305, 'namáhání šroubů']],
+    9: [['ST1', 373, 'přehled čepů a kolíků'], ['ST1', 382, 'válcové kolíky'], ['ST1', 385, 'kuželové kolíky']],
+    10: [['ST1', 378, 'kolíky – výpočet a dovolená napětí'], ['ST1', 377, 'čepy – výpočet']],
+    11: [['ST1', 378, 'kolíky – výpočet, τDs a pD'], ['ST1', 382, 'válcové kolíky – rozměry']],
+    12: [['ST1', 377, 'čepy – výpočet (ohyb, tlak, smyk)'], ['ST1', 380, 'čepy – rozměry'], ['ST1', 365, 'závlačky'], ['ST1', 389, 'pojistné kroužky']],
+    13: [['ST1', 403, 'těsná a výměnná pera – přiřazení k hřídelům'], ['ST1', 404, 'pera – rozměry a délky']],
+    14: [['ST1', 402, 'pera – výpočet'], ['ST1', 403, 'přiřazení per k hřídelům'], ['ST1', 404, 'normalizované délky per']],
+    15: [['ST1', 402, 'pera – výpočet (pD pro posuvný náboj)'], ['ST1', 403, 'výměnná pera']],
+    16: [['ST1', 409, 'drážkové spojení rovnoboké'], ['ST1', 206, 'drážkování – kreslení']],
+    17: [['ST1', 119, 'soustava tolerancí a uložení'], ['ST1', 163, 'doporučená uložení'], ['ST1', 418, 'náboje']],
+    18: [['ST1', 86, 'teplotní součinitele roztažnosti'], ['ST1', 163, 'doporučená uložení']],
+    21: [['ST1', 53, 'pružnost a pevnost']], 22: [['ST1', 59, 'průřezové moduly'], ['ST1', 53, 'pružnost a pevnost']],
+    28: [['ST1', 369, 'výpočet nýtovaných spojů'], ['ST1', 370, 'nýty – rozměry']],
+    30: [['ST1', 66, 'vetknuté nosníky'], ['ST1', 59, 'průřezové moduly'], ['ST1', 423, 'pružiny']],
+    31: [['ST1', 429, 'šroubovité pružiny – výpočet'], ['ST1', 434, 'šroubovité pružiny – rozměry']],
+    32: [['ST1', 428, 'šroubovité válcové pružiny'], ['ST1', 217, 'pružiny – zobrazování']],
+    33: [['ST1', 455, 'kluzná ložiska – přehled'], ['ST1', 457, 'vlastnosti a použití'], ['ST1', 464, 'materiály kluzných ložisek']],
+    34: [['ST1', 466, 'kluzná ložiska – výpočet']], 35: [['ST1', 466, 'kluzná ložiska – výpočet'], ['ST1', 52, 'pasivní odpory']],
+    36: [['ST1', 500, 'volba uložení ložiska'], ['ST1', 501, 'uložení v tělesech']],
+    37: [['ST1', 500, 'uložení pro plné ocelové hřídele'], ['ST1', 124, 'základní úchylky hřídelů'], ['ST1', 133, 'mezní úchylky tolerančních polí']],
+    38: [['ST1', 505, 'výpočet valivých ložisek'], ['ST1', 507, 'ekvivalentní dynamické zatížení'], ['ST1', 508, 'základní trvanlivost'], ['ST1', 518, 'rozměrové tabulky ložisek']],
+    39: [['ST1', 516, 'určení velikosti podle statické únosnosti']],
+    40: [['ST1', 198, 'zaoblení a zkosení hran'], ['ST1', 199, 'zápichy'], ['ST1', 209, 'válcové konce hřídelů']],
+    41: [['ST1', 420, 'hřídele – dimenzování'], ['ST1', 421, 'výpočet průměru, τDk'], ['ST1', 59, 'průřezové moduly']],
+    42: [['ST1', 377, 'čepy – výpočet'], ['ST1', 59, 'průřezové moduly']],
+    43: [['ST1', 687, 'spojky – přehled'], ['ST1', 692, 'přírubové spojky'], ['ST1', 697, 'pružné spojky']],
+    44: [['ST1', 687, 'velikost spojek – provozní součinitel'], ['ST1', 697, 'pružné spojky']],
+    45: [['ST1', 687, 'spojky – přehled a výpočet velikosti'], ['ST1', 52, 'pasivní odpory']],
+    46: [['ST1', 378, 'kolíky – výpočet'], ['ST1', 687, 'spojky']],
+    49: [['ST1', 727, 'armatury a potrubí'], ['ST1', 245, 'značky pro kreslení potrubí'], ['V', 239, 'zpětné klapky, ventily, šoupátka']],
+    50: [['ST1', 738, 'tloušťka stěn trubek'], ['ST1', 732, 'jmenovité tlaky']]
+  },
+  sheet: {
+    'Úhel stoupání': ['ST1', 288], 'Samosvornost': ['ST1', 52], 'Moment v závitu': ['ST1', 305], 'Moment pod hlavou': ['ST1', 308],
+    'Předpjatý spoj': ['ST1', 305], 'Střih': ['ST1', 378], 'Otlačení': ['ST1', 378], 'Ohyb čepu (vidlice)': ['ST1', 377], 'Počet nýtů': ['ST1', 369],
+    'Pero – tlak a smyk': ['ST1', 402], 'Drážkový spoj': ['ST1', 409], 'Montáž ohřevem': ['ST1', 86], 'Listová pružina': ['ST1', 66],
+    'Šroubovitá pružina': ['ST1', 429], 'Kluzné – tlak a p·v': ['ST1', 466], 'Valivé – dynamické': ['ST1', 505], 'Valivé – statické': ['ST1', 516],
+    'Ohyb + krut (HMH)': ['ST1', 421], 'Návrh průměru': ['ST1', 421], 'Obvodové napětí': ['ST1', 738], 'Přesah uložení': ['ST1', 124]
+  },
+  general: [
+    ['Jednotky a převody', 'ST1', 3], ['Průřezové moduly W, Wk, I', 'ST1', 59], ['Vzpěr (Euler)', 'ST1', 74], ['Tolerance a uložení', 'ST1', 119],
+    ['Doporučená uložení', 'ST1', 163], ['Drsnost povrchu', 'ST1', 183], ['Drsnost podle způsobu obrábění', 'ST1', 197], ['Válcové konce hřídelů', 'ST1', 209],
+    ['Popisová pole', 'ST1', 213], ['Seznamy položek (kusovník)', 'ST1', 215], ['Moduly ozubených kol', 'ST1', 223], ['Značky pro kinematická schémata', 'ST1', 231],
+    ['Lichoběžníkové závity', 'ST1', 288], ['Pera', 'ST1', 402], ['Hřídele – výpočet průměru', 'ST1', 421], ['Valivá ložiska – rozměry', 'ST1', 518],
+    ['Hřídelové těsnicí kroužky (gufera)', 'ST1', 562], ['Ocelová lana', 'ST1', 605], ['Řemeny – výpočet', 'ST1', 632], ['Ozubená kola – výpočet', 'ST1', 661],
+    ['Spojky – velikost', 'ST1', 687], ['Elektromotory', 'ST1', 721], ['Materiály – konstrukční oceli', 'V', 387], ['Litiny (odlitky)', 'V', 431],
+    ['Tyče kruhové válcované (polotovar)', 'V', 396], ['Řezné podmínky – soustružení', 'V', 469], ['Přídavky na obrábění', 'V', 492], ['Normy času', 'V', 468]
+  ]
+};
+
+// Okruhy SPS – maturitní témata, která banka 50 úloh nepokrývá.
+// Zdroj: učebnice SPS pro 3. a 4. ročník (kap. 6 a 8), Strojnické tabulky ST1; převody a mechanismy doplněny z běžné látky SPŠ.
+window.okruhy = {
+ themes: [
+  [1, 'Spojky a brzdy', 'banka', [43, 44, 45, 46, 47, 48]],
+  [2, 'Hřídele a jejich uložení', 'banka', [13, 14, 15, 16, 17, 18, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42]],
+  [3, 'Převody', 'prevody', []],
+  [4, 'Zdvihadla', 'zdvihadla', [1, 2, 7]],
+  [5, 'Prvky pístových strojů', 'pistove', []],
+  [6, 'Kinematické mechanismy', 'mechanismy', [1, 2, 7]]
+ ],
+ topics: {
+ prevody: {
+  title: 'Převody', no: 3, anim: 'gears',
+  src: 'Sestaveno podle ST1 (moduly str. 223, řetězy od str. 615, řemeny od str. 631, ozubená kola od str. 661, převodovky od str. 707) a běžné látky SPŠ. V poslané učebnici tato kapitola není – porovnej s výkladem ve škole.',
+  intro: 'Převod přenáší výkon z hnacího hřídele na hnaný a mění přitom otáčky a krouticí moment. Výkon zůstává (až na ztráty) stejný: když otáčky klesnou, moment úměrně vzroste.',
+  sec: [
+   ['Rozdělení převodů', ['Mechanické s přímým stykem: ozubené (čelní, kuželové, šnekové, planetové), třecí (variátory).', 'Mechanické s vloženým členem: řemenové (ploché, klínové, ozubené řemeny), řetězové, lanové.', 'Tekutinové: hydraulické (hydrostatické, hydrodynamické), pneumatické.', 'Podle převodového poměru: do pomala (redukční, i > 1) a do rychla (multiplikační, i < 1).']],
+   ['Základní vztahy pro každý převod', ['Převodový poměr i = n₁ / n₂ (hnací / hnaný).', 'U ozubených a řetězových převodů i = z₂ / z₁, u řemenových i ≈ d₂ / d₁ (skutečně o skluz menší).', 'Celkový převod několika stupňů i = i₁ · i₂ · …, celková účinnost η = η₁ · η₂ · …', 'Výkon P = Mk · ω, ω = 2πn/60. Na výstupu Mk₂ = Mk₁ · i · η.']],
+   ['Ozubená kola', ['Modul m = d / z (mm); volí se z normalizované řady (ST1 str. 223, přednostně řada 1).', 'Rozměry: roztečný průměr d = z·m, hlavový da = (z + 2)·m, patní df = (z − 2,5)·m, osová vzdálenost a = (z₁ + z₂)·m / 2.', 'Úhel záběru α = 20°. Síly v záběru: obvodová Ft = 2Mk/d, radiální Fr = Ft · tg α, normálová Fn = Ft / cos α.', 'Čelní kola se šikmými zuby jdou tišeji, ale vyvolávají axiální sílu. Šnekový převod dává velký převod v jednom stupni, má horší účinnost a může být samosvorný.', 'Účinnost jednoho stupně čelních kol bývá kolem 0,97–0,99.']],
+   ['Řemenové převody', ['Klínový řemen přenáší výkon třením boků v drážce řemenice – při stejném předpětí přenese víc než plochý řemen.', 'Průřez klínového řemene (Z, A, B, C, D, E) se volí z diagramu podle výkonu a otáček malé řemenice (ST1 str. 632).', 'Výpočtová délka Lp ≈ 2a + 1,57(d₁ + d₂) + (d₂ − d₁)²/(4a), zaokrouhlí se na normalizovanou (ST1 str. 633, 635).', 'Řemen potřebuje předpětí a napínání (posuvný motor, napínací kladka). Výhody: tichý chod, tlumí rázy, velká osová vzdálenost. Nevýhody: skluz, předpětí zatěžuje ložiska.']],
+   ['Řetězové převody', ['Válečkový řetěz přenáší výkon tvarově – bez skluzu, s menším předpětím než řemen.', 'i = z₂ / z₁; malé kolo by mělo mít aspoň asi 17 zubů, jinak je chod nerovnoměrný (polygonový efekt).', 'Řetěz potřebuje mazání a kryt, prodlužuje se opotřebením (napínání).']],
+   ['Převodovky', ['Převodovka je uzavřený převod ve skříni s ložisky, mazáním a těsněním.', 'Části: skříň (spodek, vršek, víka), hřídele, ozubená kola, pera, ložiska, gufera, olejoznak, odvzdušnění, výpust oleje.', 'Výpočet jednostupňové převodovky najdeš v sekci Projekt (KC03).']]
+  ],
+  f: [
+   ['Převodový poměr', 'i = n₁/n₂ = z₂/z₁ = d₂/d₁', 'z – počet zubů, d – průměr', ['ST1', 710]],
+   ['Výkon a moment', 'P = Mk · ω ; ω = 2πn/60', 'n v min⁻¹', null],
+   ['Moment na výstupu', 'Mk₂ = Mk₁ · i · η', 'η – účinnost (přehled převodovek)', ['ST1', 707]],
+   ['Modul', 'm = d / z ; d = z · m', 'normalizovaná řada', ['ST1', 223]],
+   ['Osová vzdálenost', 'a = m (z₁ + z₂) / 2', 'čelní soukolí s přímými zuby', ['ST1', 661]],
+   ['Síly v ozubení', 'Ft = 2Mk/d ; Fr = Ft·tg α ; Fn = Ft/cos α', 'α = 20°', ['ST1', 661]],
+   ['Délka klínového řemene', 'Lp ≈ 2a + 1,57(d₁+d₂) + (d₂−d₁)²/(4a)', 'pak normalizovat', ['ST1', 633]]
+  ],
+  cards: [
+   ['Převodový poměr', 'Poměr otáček hnacího a hnaného členu i = n₁ / n₂; u ozubení také z₂ / z₁.'],
+   ['Převod do pomala', 'Převod s i > 1: výstupní otáčky klesají a moment roste (redukční převodovka).'],
+   ['Modul ozubení', 'Délková míra velikosti zubu m = d / z v mm; volí se z normalizované řady.'],
+   ['Úhel záběru', 'Úhel mezi záběrovou přímkou a tečnou k roztečným kružnicím, normálně 20°.'],
+   ['Šnekový převod', 'Převod mezi mimoběžnými hřídeli, velký převodový poměr v jednom stupni, nižší účinnost, může být samosvorný.'],
+   ['Skluz řemene', 'Malé prokluzování řemene na řemenici; skutečný převod je proto o 1–2 % jiný než d₂/d₁.'],
+   ['Polygonový efekt', 'Nerovnoměrnost chodu řetězu, protože řetěz obepíná kolo jako mnohoúhelník; roste při malém počtu zubů.'],
+   ['Celková účinnost převodu', 'Součin účinností všech stupňů η = η₁ · η₂ · …']
+  ],
+  q: [
+   ['Jak se změní moment, když převodovka sníží otáčky 4×?', 'Moment vzroste přibližně 4× (krát účinnost), protože výkon P = Mk·ω zůstává skoro stejný.'],
+   ['Proč se u čelních kol používají šikmé zuby?', 'Do záběru vstupují postupně, chod je tišší a plynulejší. Nevýhodou je axiální síla, kterou musí zachytit ložiska.'],
+   ['Kdy zvolíš řetěz místo řemene?', 'Když nesmí být skluz (přesný převod), jsou větší síly při menší rychlosti nebo je prostředí teplé a mastné.'],
+   ['Jak se určí průřez klínového řemene?', 'Z diagramu v ST1 (str. 632) podle přenášeného výkonu a otáček malé řemenice.'],
+   ['Co obsahuje převodovka kromě kol a hřídelů?', 'Skříň, ložiska, pera, těsnění (gufera), víka, olejoznak, odvzdušnění, výpustní zátku a mazací olej.'],
+   ['Proč se modul volí z normalizované řady?', 'Kvůli zaměnitelnosti a nástrojům – kola se stejným modulem do sebe zabírají a vyrábějí se stejnými frézami.']
+  ]
+ },
+ zdvihadla: {
+  title: 'Zdvihadla', no: 4, anim: 'pulley',
+  src: 'Podle učebnice SPS, kap. 6 Zdvihací a dopravní stroje (6.1–6.12), a ST1 (lana str. 603–613).',
+  intro: 'Zdvihadla slouží ke svislé dopravě břemen a k jejich držení v požadované výšce. Jednoduchá zdvihadla (zvedáky, kladkostroje, navíjedla) jsou levná a snadno přemístitelná; složitější jsou jeřáby.',
+  sec: [
+   ['Rozdělení zdvihadel', ['Zvedáky: šroubový, hřebenový, hydraulický, pneumatický – tuhý zvedací člen, malý zdvih (řádově desetiny metru).', 'Kladkostroje: násobný, diferenciální, šroubový, s čelními koly – ohebný zvedací člen (lano nebo řetěz).', 'Navíjedla: navijáky a vrátky – buben pro navíjení lana, pohon ruční nebo motorem, vždy s brzdou nebo zdrží.', 'Lanová zvedací ústrojí jeřábů a koček = navíjedlo spojené s násobným kladkostrojem.']],
+   ['Zvedáky', ['Šroubový zvedák: většinou lichoběžníkový závit, musí být samosvorný; nosnost asi 2–30 t, zdvih 100–300 mm. Výpočet viz Projekt KC04.', 'Hřebenový zvedák: hřebenová tyč, poloha jištěna rohatkou a západkou; nosnost 1–10 t, zdvih až asi 500 mm.', 'Hydraulický zvedák: Pascalův zákon, poloha jištěna jednosměrným ventilem, spouští se přepouštěcím ventilem; nosnost až 100 t.', 'Zpětnému pohybu břemene brání samosvorné ústrojí (účinnost pod 0,5), zdrž nebo hydraulické blokování.']],
+   ['Zdvihací ústrojí jeřábu', ['Části: kladnice s hákem, lano, lanový buben, převodovka, brzda, elektromotor.', 'Brzda musí podle předpisů automaticky zabrzdit a držet břemeno, jakmile se vypne proud motoru.', 'Jeřábová kočka pojíždí po jeřábovém mostu a nese zvedací ústrojí.']],
+   ['Lana, kladky, bubny', ['Lana se počítají na čistý tah: F · k ≥ Fj (k – součinitel bezpečnosti, Fj – jmenovitá únosnost lana z normy).', 'Lano se vyřazuje podle počtu viditelných zlomů drátů na určité délce; stejnosměrné lano dříve než protisměrné.', 'Průměr kladky Dmin = α · d (vodicí kladka α = 20–28, vyrovnávací 14–16 podle druhu provozu).', 'Průměr bubnu Db = α · d (α = 18–24 podle druhu provozu). Buben bývá svařenec z plechu nebo z trubky.', 'Vyrovnávací kladka se neotáčí, jen vyrovnává nestejné protažení lana.']],
+   ['Jeřáby a druhy provozu', ['Jeřáby: mostové, portálové a poloportálové, konzolové, sloupové a věžové, kolejové a silniční, plovoucí, lanové.', 'Hlavní parametry: nosnost, rozpětí, výška zdvihu, rychlost zdvihu a pojezdu.', 'Druh provozu (lehký, střední, těžký, velmi těžký) podle počtu cyklů za rok, poměrného zatížení a dynamických účinků.', 'Úchopné prostředky: háky, kladnice, vázací řetězy a lana, traverzy, drapáky, chapadla, břemenové magnety.']],
+   ['Výtahy a dopravníky', ['Výtah přepravuje osoby a náklady svisle; bezpečnost zajišťuje zachycovač a omezovač rychlosti.', 'Dopravníky pracují nepřetržitě: pásový (nejrozšířenější pro sypké hmoty), korečkový (elevátor), šnekový, hřeblový, válečková trať, vibrační, pneumatická a hydraulická doprava.']]
+  ],
+  f: [
+   ['Síla v laně kladkostroje', 'F = Q / (n · η)', 'n – počet nosných průřezů lana', null],
+   ['Dráha lana', 's = n · h', 'h – zdvih břemene', null],
+   ['Únosnost lana', 'F · k ≥ Fj', 'k – bezpečnost podle normy', ['ST1', 605]],
+   ['Průměr kladky', 'Dmin = α · d', 'α podle druhu provozu', ['V', 302]],
+   ['Průměr bubnu', 'Db = α · d', 'α = 18–24', ['V', 302]],
+   ['Hydraulický zvedák', 'F₂ = F₁ · A₂ / A₁', 'Pascalův zákon', ['ST1', 98]]
+  ],
+  cards: [
+   ['Zvedák', 'Zdvihadlo s tuhým zvedacím členem pro velké zatížení a malý zdvih (do asi 1 m).'],
+   ['Kladkostroj', 'Zdvihadlo s ohebným zvedacím členem (lano, řetěz) a kladkami; nepohyblivá část se zavěšuje na konstrukci.'],
+   ['Kladnice', 'Pohyblivá část kladkostroje s kladkami a hákem, zavěšená na laně.'],
+   ['Navíjedlo', 'Zdvihadlo s bubnem pro navíjení lana (naviják, vrátek), vždy s brzdou nebo zdrží.'],
+   ['Vyrovnávací kladka', 'Kladka uprostřed lanového systému, která se neotáčí a jen vyrovnává nestejné protažení lana.'],
+   ['Jeřábová kočka', 'Pojízdné zvedací zařízení pohybující se po jeřábovém mostu.'],
+   ['Stavěcí brzda', 'Brzda zdvihacího ústrojí, která automaticky zabrzdí a drží břemeno při vypnutí motoru.'],
+   ['Rohatka a západka', 'Zařízení, které dovolí otáčení jen jedním směrem – jistí polohu břemene.']
+  ],
+  q: [
+   ['Jaký je rozdíl mezi zvedákem a kladkostrojem?', 'Zvedák má tuhý zvedací člen a malý zdvih, kladkostroj ohebný člen (lano, řetěz) a větší zdvih.'],
+   ['Proč musí být šroubový zvedák samosvorný?', 'Aby břemeno samo nesjelo, když přestaneme točit pákou. Podmínka: úhel stoupání menší než třecí úhel.'],
+   ['Jak funguje hydraulický zvedák?', 'Malý píst čerpadla vytlačuje kapalinu pod velký zvedací píst; síla roste v poměru ploch. Zpětný ventil drží polohu, přepouštěcí ventil spouští.'],
+   ['Jak se počítá ocelové lano?', 'Na čistý tah: síla v laně krát bezpečnost musí být menší nebo rovna jmenovité únosnosti lana z normy.'],
+   ['Kdy se lano vyřadí z provozu?', 'Při překročení dovoleného počtu viditelných zlomů drátů na určité délce, dále při deformaci nebo korozi.'],
+   ['Proč má jeřáb často dva zdvihy (hlavní a pomocný)?', 'Malá břemena zvedá menší ústrojí rychleji a velký motor by s nimi nebyl vytížen.']
+  ]
+ },
+ pistove: {
+  title: 'Prvky pístových strojů', no: 5, anim: 'crank',
+  src: 'Podle učebnice SPS, kap. 8 Pístové stroje (8.1–8.14).',
+  intro: 'Pístové stroje mají společný klikový mechanismus. Hnací (spalovací motory) mění tepelnou energii na mechanickou, hnané (čerpadla, kompresory) mění mechanickou energii na tlakovou energii tekutiny.',
+  sec: [
+   ['Pístová čerpadla', ['Pracují na změně objemu pracovního prostoru: při zvětšování vzniká podtlak (sání), při zmenšování přetlak (výtlak).', 'Hlavní části: válec, píst, sací a výtlačný ventil. Hlavní rozměry: průměr válce D a zdvih pístu L.', 'Druhy: jednočinné (pracuje jedna strana pístu), dvojčinné (obě strany, dva prostory, čtyři ventily), diferenciální (nasává jako jednočinné, vytlačuje při obou zdvizích), zdvižné, membránové.', 'Výhody: samonasávací, vysoké tlaky (až 50 MPa), viskózní kapaliny. Nevýhody: větší rozměry a vyšší náklady než odstředivá čerpadla.']],
+   ['Části čerpadel', ['Samočinné ventily se otevírají tlakem kapaliny, zavírají vlastní tíhou a pružinou; části: sedlo, uzavírací člen, vedení, doraz, pružina.', 'Vzdušník (sací a výtlačný) vyrovnává nerovnoměrný (sinusový) průtok; umísťuje se co nejblíž k ventilům.']],
+   ['Pístové kompresory', ['Stlačují plyn; oběh: sání, komprese, výtlak, expanze plynu ze škodlivého prostoru.', 'Škodlivý prostor je objem mezi pístem v úvrati a víkem – zmenšuje dodávané množství.', 'Pro vyšší tlaky se komprese dělí do stupňů s mezichlazením (menší práce, nižší teploty).', 'Regulace dodávky: přerušovaným chodem, změnou otáček, odlehčením sacích ventilů, přídavným škodlivým prostorem.']],
+   ['Spalovací motory', ['Čtyřdobý motor: sání, komprese, expanze (pracovní zdvih), výfuk – jeden pracovní zdvih za dvě otáčky.', 'Dvoudobý motor: pracovní oběh za jednu otáčku, výměna náplně kanály (kanálový rozvod).', 'Zážehový motor zapaluje směs svíčkou, vznětový nasává vzduch a palivo se vznítí po vstříknutí do horkého stlačeného vzduchu (vyšší kompresní poměr).']],
+   ['Klikový mechanismus – pohyblivé části', ['Mění přímočarý pohyb pístu v otáčivý pohyb klikového hřídele.', 'Píst: dutý válec se silným dnem, slitina lehkých kovů. Pístní kroužky těsní, stírají olej a odvádějí teplo do válce.', 'Pístní čep spojuje píst s okem ojnice. Ojnice přenáší sílu z pístu na kliku (kvalitní ocel, kování v zápustce).', 'Klikový hřídel mění síly z ojnice na krouticí moment. Setrvačník vyrovnává nerovnoměrnost otáčení a tlumí kmitání.']],
+   ['Pevné části a rozvod', ['Blok motoru (šedá litina nebo slitina hliníku), válce nebo vložky válců (šedá litina pro kluzné vlastnosti), hlava válců.', 'Ventilový rozvod: SV (ventily po straně), OHV (ventily v hlavě, vačkový hřídel v bloku), OHC/DOHC (vačkový hřídel v hlavě).', 'Části rozvodu: vačkový hřídel, zdvihátko, zdvihací tyčka, vahadlo, ventilová pružina (z bezpečnostních důvodů často dvě).', 'Pohon vačkového hřídele řetězem, ozubeným řemenem nebo ozubenými koly.']]
+  ],
+  f: [
+   ['Zdvihový objem', 'Vz = (π · D² / 4) · L · i', 'i – počet válců', null],
+   ['Kompresní poměr', 'ε = (Vz + Vk) / Vk', 'Vk – kompresní (spalovací) prostor', null],
+   ['Střední pístová rychlost', 'cs = 2 · L · n / 60', 'L v m, n v min⁻¹', null],
+   ['Průtok jednočinného čerpadla', 'Q = (π · D² / 4) · L · n / 60 · ηv', 'ηv – objemová účinnost', null],
+   ['Dopravní výška', 'Hd = Hgs + Hgv ; Hman = Hd + ΔHs + ΔHv', 'sací a výtlačná výška, ztráty', null]
+  ],
+  cards: [
+   ['Úvrať', 'Krajní poloha pístu, ve které se mění směr jeho pohybu (horní a dolní úvrať).'],
+   ['Zdvih pístu', 'Vzdálenost mezi úvratěmi; u klikového mechanismu L = 2r.'],
+   ['Škodlivý prostor', 'Objem válce kompresoru, který zůstane při úvrati; zbylý plyn expanduje a zmenšuje dodávku.'],
+   ['Vzdušník', 'Nádoba se vzduchem u ventilů pístového čerpadla, která vyrovnává nerovnoměrný průtok.'],
+   ['Diferenciální čerpadlo', 'Čerpadlo, které nasává jako jednočinné, ale vytlačuje při obou zdvizích.'],
+   ['Pístní kroužky', 'Těsní píst ve válci, stírají přebytečný olej a odvádějí teplo z pístu do válce.'],
+   ['Setrvačník', 'Pohlcuje energii při expanzi a vrací ji v ostatních dobách; vyrovnává chod motoru.'],
+   ['OHC rozvod', 'Ventilový rozvod s vačkovým hřídelem v hlavě válců; DOHC má dva vačkové hřídele.'],
+   ['Kompresní poměr', 'Poměr celkového objemu válce k objemu kompresního prostoru ε = (Vz + Vk)/Vk.']
+  ],
+  q: [
+   ['Popiš pracovní oběh pístového čerpadla.', 'Při pohybu pístu z úvrati se zvětšuje objem, vznikne podtlak, otevře se sací ventil a kapalina se nasaje. Při zpětném pohybu vznikne přetlak, otevře se výtlačný ventil a kapalina se vytlačí.'],
+   ['Jaký je rozdíl mezi jednočinným a dvojčinným čerpadlem?', 'Jednočinné pracuje jen jednou stranou pístu, dvojčinné oběma – má dva pracovní prostory a čtyři ventily, průtok je rovnoměrnější.'],
+   ['Proč se kompresory dělají vícestupňové?', 'Při vysokém tlaku by teplota a práce stlačení byly příliš velké; mezichlazení mezi stupni je snižuje.'],
+   ['Jaké části má klikový mechanismus motoru?', 'Píst s pístními kroužky a pístním čepem, ojnice, klikový hřídel a setrvačník.'],
+   ['Jaký je rozdíl mezi zážehovým a vznětovým motorem?', 'Zážehový zapaluje směs svíčkou, vznětový vstřikuje palivo do horkého stlačeného vzduchu a má vyšší kompresní poměr.'],
+   ['K čemu slouží ventilový rozvod a jak se pohání?', 'Řídí vstup a výstup náplně válce. Vačkový hřídel se pohání od klikového hřídele řetězem, ozubeným řemenem nebo koly.']
+  ]
+ },
+ mechanismy: {
+  title: 'Kinematické mechanismy', no: 6, anim: 'crank',
+  src: 'Sestaveno podle ST1 (značky pro kinematická schémata str. 231, hydromechanika str. 98) a běžné látky SPŠ. V poslaných učebnicích kapitola není – porovnej s výkladem ve škole. Šroubový mechanismus viz úlohy 1, 2, 7 a Projekt KC04.',
+  intro: 'Mechanismus je soustava těles (členů) spojených kinematickými dvojicemi tak, že jeden člen je nehybný (rám) a pohyb hnacího členu vyvolá určitý pohyb ostatních členů.',
+  sec: [
+   ['Základní pojmy', ['Člen: těleso mechanismu (rám, klika, ojnice, píst…). Rám je nehybný člen.', 'Kinematická dvojice: pohyblivé spojení dvou členů – rotační, posuvná, šroubová, obecná (např. vačka – zdvihátko, ozubení).', 'Kinematický řetězec: soustava členů spojených dvojicemi; mechanismus vznikne, když jeden člen upevníme.', 'Kinematické schéma kreslí mechanismus značkami (ST1 str. 231).']],
+   ['Klikový mechanismus', ['Mění otáčivý pohyb kliky na přímočarý vratný pohyb pístu nebo naopak (motory, kompresory, čerpadla, lisy).', 'Členy: rám, klika (poloměr r), ojnice (délka l), píst (smýkadlo). Zdvih L = 2r.', 'Ojniční poměr λ = r / l (obvykle 1/3 až 1/5).', 'Poloha pístu x ≈ r[(1 − cos φ) + (λ/2) sin² φ]; rychlost v ≈ rω(sin φ + (λ/2) sin 2φ); zrychlení a ≈ rω²(cos φ + λ cos 2φ).', 'Rychlost pístu je v úvratích nulová a největší přibližně tam, kde jsou klika a ojnice na sebe kolmé.']],
+   ['Další mechanismy', ['Kulisový mechanismus: kulisa s kamenem; u obrážečky dává pomalý pracovní a rychlý zpětný zdvih.', 'Vačkový mechanismus: vačka předepisuje pohyb zdvihátka (ventilové rozvody, automaty). Vačky: kotoučová, válcová, čelní.', 'Kloubový čtyřčlen: rám, klika, spojnice, vahadlo – mění otáčivý pohyb na kývavý (stěrače, mechanismy strojů).', 'Šroubový mechanismus: mění otáčení na posuv (zvedák, svěrák, posuv stroje); s = n · Ph.', 'Maltézský kříž a západkový (rohatkový) mechanismus: přerušovaný pohyb, krokování.']],
+   ['Tekutinové mechanismy', ['Hydraulické a pneumatické mechanismy přenášejí sílu tlakem tekutiny (Pascalův zákon): F₂ = F₁ · A₂ / A₁.', 'Hydrogenerátor (čerpadlo) dodává tlakovou energii, hydromotor (přímočarý nebo rotační) ji mění zpět na pohyb; řídí je rozváděče a ventily.', 'Hydraulika: velké síly, plynulá regulace. Pneumatika: rychlé pohyby, čisté prostředí, menší síly.']]
+  ],
+  f: [
+   ['Zdvih klikového mechanismu', 'L = 2 · r', '', null],
+   ['Ojniční poměr', 'λ = r / l', 'obvykle 1/3 až 1/5', null],
+   ['Rychlost pístu (přibližně)', 'v ≈ r·ω·(sin φ + (λ/2)·sin 2φ)', 'ω = 2πn/60', null],
+   ['Zrychlení pístu (přibližně)', 'a ≈ r·ω²·(cos φ + λ·cos 2φ)', '', null],
+   ['Šroubový mechanismus', 's = n · Ph', 'posuv za n otáček', ['ST1', 288]],
+   ['Hydraulický převod síly', 'F₂ = F₁ · A₂ / A₁ ; s₂ = s₁ · A₁ / A₂', 'Pascalův zákon', ['ST1', 98]]
+  ],
+  cards: [
+   ['Mechanismus', 'Soustava členů spojených kinematickými dvojicemi, z nichž jeden (rám) je nehybný.'],
+   ['Kinematická dvojice', 'Pohyblivé spojení dvou členů: rotační, posuvná, šroubová nebo obecná.'],
+   ['Klikový mechanismus', 'Mechanismus rám–klika–ojnice–píst, mění otáčivý pohyb na přímočarý vratný a naopak.'],
+   ['Ojniční poměr', 'Poměr poloměru kliky a délky ojnice λ = r / l.'],
+   ['Kulisový mechanismus', 'Mechanismus s kulisou a kamenem, dává pomalý pracovní a rychlý zpětný pohyb.'],
+   ['Vačkový mechanismus', 'Vačka svým tvarem předepisuje pohyb zdvihátka.'],
+   ['Kloubový čtyřčlen', 'Čtyři členy spojené rotačními dvojicemi; mění otáčivý pohyb na kývavý.'],
+   ['Maltézský kříž', 'Mechanismus pro přerušovaný (krokový) otáčivý pohyb.']
+  ],
+  q: [
+   ['Nakresli a popiš klikový mechanismus.', 'Rám, klika o poloměru r, ojnice délky l, píst ve vedení. Otáčení kliky vyvolá vratný pohyb pístu se zdvihem 2r.'],
+   ['Kde je rychlost pístu nulová a kde největší?', 'Nulová v úvratích; největší přibližně v poloze, kdy klika a ojnice svírají pravý úhel.'],
+   ['K čemu slouží vačkový mechanismus? Uveď příklad.', 'Vytváří předepsaný pohyb zdvihátka – např. otevírání ventilů motoru vačkovým hřídelem.'],
+   ['Jak funguje hydraulický mechanismus?', 'Čerpadlo vytlačuje kapalinu, tlak se šíří všemi směry stejně; na větší ploše vznikne větší síla (F₂ = F₁·A₂/A₁), ale menší dráha.'],
+   ['Uveď mechanismus pro přerušovaný pohyb.', 'Maltézský kříž nebo západkový (rohatkový) mechanismus.'],
+   ['Jaké druhy kinematických dvojic znáš?', 'Rotační (čep v ložisku), posuvnou (píst ve válci), šroubovou (šroub a matice) a obecnou (vačka a zdvihátko, zuby kol).']
+  ]
+ }
+ }
+};
+
+// Projekt – konstrukční cvičení KC01–KC04: průvodce výpočtem, kontrolní seznamy, kusovník, výrobní postup.
+// Odkazy: ['ST1', strana] = Řasa, Švercl 2004; ['V', strana] = Vávra, SNTL 1983.
+window.projekt = (() => {
+const R = Math.PI / 180, cbrt = Math.cbrt, sq = Math.sqrt;
+const up = (x, list) => list.find(v => v >= x - 1e-9) ?? list[list.length - 1];
+const down = (x, list) => [...list].reverse().find(v => v <= x + 1e-9) ?? list[0];
+const near = (x, list) => list.reduce((a, b) => Math.abs(b - x) < Math.abs(a - x) ? b : a);
+// ST1 str. 209 – válcové konce hřídelů [d, l dlouhý]
+const ENDS = [[6,16],[7,16],[8,20],[9,20],[10,23],[11,23],[12,30],[14,30],[16,40],[18,40],[19,40],[20,50],[22,50],[24,50],[25,60],[28,60],[30,80],[32,80],[35,80],[38,80],[40,110],[42,110],[45,110],[48,110],[50,110],[53,110],[55,110],[56,110],[60,140],[63,140],[65,140],[70,140],[71,140],[75,140],[80,170],[85,170],[90,170],[95,170],[100,210],[110,210],[120,210],[125,210]];
+const endFor = d => ENDS.find(e => e[0] >= d - 1e-9) || ENDS[ENDS.length - 1];
+// ST1 str. 403 – pera [dmin, dmax, b, h, t (hřídel), t1 (náboj)]
+const KEYS = [[6,8,2,2,1.1,0.9],[8,10,3,3,1.7,1.3],[10,12,4,4,2.4,1.6],[12,17,5,5,2.9,2.1],[17,22,6,6,3.5,2.5],[22,30,8,7,4.1,2.9],[30,38,10,8,4.7,3.3],[38,44,12,8,4.9,3.1],[44,50,14,9,5.5,3.5],[50,58,16,10,6.2,3.8],[58,65,18,11,6.8,4.2],[65,75,20,12,7.4,4.6],[75,85,22,14,8.5,5.5],[85,95,25,14,8.7,5.3],[95,110,28,16,9.9,6.1],[110,130,32,18,11.1,6.9]];
+const keyFor = d => KEYS.find(k => d > k[0] - 1e-9 && d <= k[1] + 1e-9) || KEYS.find(k => d <= k[1]) || KEYS[KEYS.length - 1];
+const KEYL = [8,10,12,14,16,18,20,22,25,28,32,36,40,45,50,56,63,70,80,90,100,110,125,140,160,180,200,220,250,280,315,355,400];
+const MOD1 = [1,1.25,1.5,2,2.5,3,4,5,6,8,10,12,16,20,25,32,40,50]; // ST1 str. 223, řada 1
+const PINS = [1,1.5,2,2.5,3,4,5,6,8,10,12,16,20]; // válcové kolíky ST1 str. 382
+const DSER = [50,56,63,71,80,90,100,112,125,140,160,180,200,224,250,280,315,355,400,450,500,560,630,710,800,900,1000]; // d řemenic, ST1 str. 634
+// ST1 str. 635 – tab. 3 CL [Lp, Z, A, B, C, D, E]
+const CLT = [[400,.87],[450,.89],[500,.91],[560,.94,.79],[630,.96,.81],[710,.99,.83],[800,1,.85],[900,1.05,.87,.82],[1000,1.06,.89,.84],[1120,1.08,.91,.86],[1250,1.11,.93,.88],[1400,1.14,.96,.9],[1600,1.17,.99,.93],[1800,1.24,1.01,.95,.86],[2000,1.25,1.03,.98,.88],[2240,1.28,1.06,1,.91],[2500,1.29,1.09,1.03,.93],[2800,null,1.11,1.05,.95],[3150,null,1.13,1.07,.97,.86],[3550,null,1.15,1.09,.99,.88],[4000,null,1.17,1.13,1.02,.91],[4500,null,null,1.15,1.04,.93],[5000,null,null,1.18,1.07,.96,.92],[5600,null,null,1.2,1.09,.98,.95],[6300,null,null,1.23,1.12,1.01,.97],[7100,null,null,null,1.15,1.04,1],[8000,null,null,null,1.18,1.06,1.02],[9000,null,null,null,1.21,1.09,1.05],[11200,null,null,null,null,1.14,1.1],[12500,null,null,null,null,1.17,1.13],[16000,null,null,null,null,null,1.18]];
+const PROF = ['Z', 'A', 'B', 'C', 'D', 'E'];
+const lpList = p => CLT.filter(r => r[PROF.indexOf(p) + 1] != null).map(r => r[0]);
+const CL = (p, L) => { const r = CLT.find(r => r[0] === L); return r ? r[PROF.indexOf(p) + 1] : null; };
+const CA = [[180,1],[170,.98],[160,.95],[150,.92],[140,.89],[130,.86],[120,.82],[110,.78],[100,.73],[90,.68],[80,.62],[70,.56]]; // tab. 2
+const Ca = a => { if (a >= 180) return 1; for (let i = 1; i < CA.length; i++) if (a >= CA[i][0]) { const [a1, c1] = CA[i - 1], [a2, c2] = CA[i]; return c2 + (c1 - c2) * (a - a2) / (a1 - a2); } return .56; };
+const CP = { 'lehký': [1, 1.1, 1.4], 'střední': [1.1, 1.2, 1.5], 'těžký': [1.2, 1.3, 1.6], 'velmi těžký': [1.3, 1.5, 1.7] }; // tab. 4, střídavý elektromotor
+const Ck = z => z <= 1 ? 1 : z <= 3 ? .95 : z <= 6 ? .9 : .85;
+// motory AP (z podkladů KC02): [typ, P kW, n min⁻¹, d hřídele, l hřídele]
+const MOT = [['AP 90S-2',1.5,2860,24,50],['AP 90L-2',2.2,2860,24,50],['AP 100L-2',3.0,2890,28,60],['AP 112M-2s',4.0,2900,28,60],['AP 112M-2',5.5,2910,28,60],['AP 132S-2',7.5,2910,38,80],['AP 132M-2',10.0,2940,38,80],['AP 90S-4',1.1,1430,24,50],['AP 90L-4',1.5,1430,24,50],['AP 100L-4s',2.2,1420,28,60],['AP 100L-4',3.0,1420,28,60],['AP 112M-4',4.0,1440,28,60],['AP 132S-4',5.5,1450,38,80],['AP 132M-4',7.5,1450,38,80],['AP 90S-6',0.75,940,24,50],['AP 90L-6',1.1,940,24,50],['AP 100L-6',1.5,950,28,60],['AP 112M-6s',2.2,950,28,60],['AP 112M-6',3.0,940,28,60],['AP 132S-6',4.0,960,38,80],['AP 132M-6',5.5,950,38,80],['AP 90S-8',0.55,690,24,50],['AP 90L-8',0.75,695,24,50],['AP 100L-8',1.1,700,28,60],['AP 112M-8s',1.5,710,28,60],['AP 112M-8',2.2,700,28,60],['AP 132S-8',3.0,715,38,80],['AP 132M-8',4.0,715,38,80]]; // tabulka motorů AP a rozměry konců hřídelů d × l z podkladů KC02
+const trDims = (d, P) => { const ac = P <= 1.5 ? .15 : P <= 5 ? .25 : .5; return { d2: d - P / 2, d3: d - P - 2 * ac, D1: d - P, H1: P / 2 }; };
+const TR = [[10,2],[12,3],[14,3],[16,4],[18,4],[20,4],[22,5],[24,5],[26,5],[28,5],[30,6],[32,6],[34,6],[36,6],[38,7],[40,7]];
+const n = x => new Intl.NumberFormat('cs-CZ', { maximumFractionDigits: Math.abs(x) >= 1000 ? 0 : Math.abs(x) >= 100 ? 1 : Math.abs(x) >= 10 ? 2 : 3 }).format(x);
+const deg = a => { const d = Math.floor(a + 1e-9), m = Math.round((a - d) * 60); return `${d}°${String(m).padStart(2, '0')}′`; };
+// řádek výsledku: [název, vzorec, dosazení, výsledek, odkaz, poznámka, kontrola (true/false/undefined)]
+
+const KC = [];
+
+// ---------------- KC01 Pojistná spojka ----------------
+KC.push({
+ id: 'kc1', no: 'KC01', title: 'Pojistná spojka se střižným kolíkem',
+ desc: 'Navrhněte pojistnou spojku se střižným kolíkem pro výkon P, otáčky n a dovolené přetížení p. Schéma, technický popis, výpočet hlavních rozměrů, výkres sestavení s kusovníkem a výrobní výkres zadané součásti.',
+ note: 'Postup výpočtu se může lišit od školního cvičení – pořadí a součinitele si porovnej se sešitem. Dovolená napětí bereš z ST1 str. 378 a 421.',
+ table: { cols: ['P [kW]', 'n [min⁻¹]', 'p [%]', 'Výrobní výkres'], keys: ['P', 'n', 'p'], rows: [[6,300,20,'Hnací člen'],[8,360,25,'Hnaný člen'],[8,420,30,'Konec hnacího hřídele'],[10,480,15,'Hnací člen'],[12,540,25,'Hnaný člen'],[14,600,30,'Konec hnaného hřídele'],[7,330,25,'Hnací člen'],[9,390,15,'Hnaný člen'],[11,450,25,'Pouzdro hnacího členu'],[13,510,30,'Hnací člen'],[15,570,20,'Hnaný člen'],[18,630,15,'Pouzdro hnaného členu'],[5,250,25,'Hnací člen'],[7,280,30,'Hnaný člen'],[16,700,35,'Hnací člen'],[20,750,40,'Konec hnacího hřídele'],[22,800,18,'Hnací člen'],[25,850,22,'Hnaný člen'],[30,900,28,'Pouzdro hnacího členu'],[35,950,32,'Konec hnaného hřídele'],[28,1000,26,'Hnací člen'],[24,650,24,'Pouzdro hnaného členu'],[19,720,21,'Hnací člen'],[21,820,19,'Hnaný člen']] },
+ inputs: [
+  ['P', 'Přenášený výkon P', 'kW', 6, 'z'], ['n', 'Otáčky n', 'min⁻¹', 300, 'z'], ['p', 'Přetížení p', '%', 20, 'z'],
+  ['tDk', 'Dovolené napětí v krutu τDk', 'MPa', 28, 'v', 'ST1 str. 421: konce hřídelů, Rm 500–850 MPa, zatížení b'],
+  ['d', 'Zvolený průměr konce hřídele d', 'mm', 0, 'v', 'ST1 str. 209'],
+  ['Rk', 'Poloměr umístění kolíku R', 'mm', 0, 'v', 'dopočítá se z kolíku'],
+  ['tps', 'Mez pevnosti kolíku ve střihu τps', 'MPa', 480, 'v', 'odhad 0,8·Rm; pro 11 600 Rm ≈ 600 MPa (Vávra str. 389)'],
+  ['dk', 'Zvolený průměr kolíku dk', 'mm', 0, 'v', 'ST1 str. 382'],
+  ['lp', 'Pracovní délka pera l', 'mm', 0, 'v', 'ST1 str. 404'],
+  ['pD', 'Dovolený tlak pro pero pD', 'MPa', 100, 'v', 'ST1 str. 378 (ocel třídy 60, míjivé)']
+ ],
+ calc(v) {
+  const s = [], sug = {};
+  const w = 2 * Math.PI * v.n / 60, Mk = v.P * 1000 / w, Mmax = Mk * (1 + v.p / 100);
+  s.push(['Úhlová rychlost', 'ω = 2π·n/60', `2π · ${n(v.n)} / 60`, `${n(w)} rad/s`]);
+  s.push(['Jmenovitý krouticí moment', 'Mk = P / ω', `${n(v.P * 1000)} / ${n(w)}`, `${n(Mk)} N·m = ${n(Mk * 1000)} N·mm`]);
+  s.push(['Moment přetížení (rozpojení)', 'Mmax = Mk · (1 + p/100)', `${n(Mk)} · ${n(1 + v.p / 100)}`, `${n(Mmax)} N·m`, null, 'Při tomto momentu se má kolík přestřihnout.']);
+  const dmin = cbrt(16 * Mk * 1000 / (Math.PI * v.tDk)), e = endFor(dmin); sug.d = e[0];
+  s.push(['Nejmenší průměr hřídele', 'd ≥ ∛(16·Mk / (π·τDk))', `∛(16 · ${n(Mk * 1000)} / (π · ${n(v.tDk)}))`, `${n(dmin)} mm → volím konec Ø${e[0]} × ${e[1]} mm`, ['ST1', 421], 'Nejbližší vyšší průměr z řady válcových konců hřídelů (ST1 str. 209).']);
+  const d = v.d || e[0]; const R0 = Math.ceil(1.5 * d / 5) * 5;
+  const F0 = Mmax * 1000 / R0, dk0 = sq(4 * F0 / (Math.PI * v.tps)); const Rof = p => Mmax * 4000 / (v.tps * Math.PI * p * p); sug.dk = [...PINS].reverse().find(p => Rof(p) >= 1.3 * d) || PINS[0]; const dkv = v.dk || sug.dk;
+  s.push(['Předběžná síla a průměr kolíku', 'F = Mmax / R′ ; dk = √(4F / (π·τps))', `R′ ≈ 1,5·d = ${R0} mm ; F = ${n(Mmax * 1000)} / ${R0} = ${n(F0)} N ; √(4·${n(F0)}/(π·${n(v.tps)}))`, `${n(dk0)} mm → volím kolík Ø${dkv} mm`, ['ST1', 382], 'Volím největší normalizovaný kolík (ISO 2338), u kterého vyjde R ≥ 1,3·d – kolík pak leží mimo náboj. Pak dopočítám přesný poloměr R.']);
+  const Rc = Mmax * 1000 * 4 / (v.tps * Math.PI * dkv ** 2); sug.Rk = Math.round(Rc); const Rk = v.Rk || sug.Rk;
+  s.push(['Poloměr umístění kolíku', 'R = 4·Mmax / (τps · π · dk²)', `4 · ${n(Mmax * 1000)} / (${n(v.tps)} · π · ${n(dkv)}²)`, `R = ${n(Rc)} mm → volím R = ${n(Rk)} mm`, null, 'Při tomto poloměru se kolík přestřihne právě při Mmax.', Rk >= 1.25 * d]);
+  const F = Mmax * 1000 / Rk;
+  s.push(['Síla na kolík při přetížení', 'F = Mmax / R', `${n(Mmax * 1000)} / ${n(Rk)}`, `${n(F)} N`]);
+  const Ms = v.tps * Math.PI * dkv ** 2 / 4 * Rk / 1000;
+  s.push(['Kontrola momentu přestřižení', 'Ms = τps · π·dk²/4 · R', `${n(v.tps)} · π·${n(dkv)}²/4 · ${n(Rk)}`, `${n(Ms)} N·m`, null, 'Musí platit Mk < Ms ≤ Mmax (malá odchylka od zaokrouhlení R nevadí).', Ms > Mk && Ms <= Mmax * 1.02]);
+  const k = keyFor(d), le = endFor(d)[1]; sug.lp = down(le - 10 - k[2], KEYL); const lp = v.lp || sug.lp;
+  const pp = 2 * Mk * 1000 / (d * lp * k[4]);
+  s.push(['Pero na konci hřídele', `PERO ${k[2]} × ${k[3]} – L ČSN 02 2562`, `pro d = ${d} mm: b = ${k[2]}, h = ${k[3]}, t = ${n(k[4])} mm`, `pracovní délka l = ${lp} mm`, ['ST1', 403]]);
+  s.push(['Tlak na pero', 'p = 2Mk / (d · l · t)', `2 · ${n(Mk * 1000)} / (${d} · ${lp} · ${n(k[4])})`, `${n(pp)} MPa ${pp <= v.pD ? '≤' : '>'} ${n(v.pD)} MPa`, ['ST1', 402], 'Stejný vztah jako ve vzoru KC03 (t = hloubka drážky v hřídeli).', pp <= v.pD]);
+  return { s, sug };
+ },
+ parts: [['HNACÍ ČLEN (náboj s přírubou)', 'výkovek / KR tyč', '11 600'], ['HNANÝ ČLEN', 'výkovek / KR tyč', '11 600'], ['POUZDRO KOLÍKU (2×)', 'KR tyč', '14 220 cementováno'], ['STŘIŽNÝ KOLÍK', 'ISO 2338', 'ocel'], ['PERO (2×)', 'ČSN 02 2562', '11 600'], ['POJISTNÝ KROUŽEK / ŠROUB S PODLOŽKOU', 'norma', '—']]
+});
+
+// ---------------- KC02 Řemenový převod ----------------
+KC.push({
+ id: 'kc2', no: 'KC02', title: 'Pohon dopravníku klínovými řemeny',
+ desc: 'Pohon dopravníku: elektromotor → klínové řemeny i₁,₂ → jednostupňová převodovka → spojka → buben D, rychlost pásu v. Celkový převod, volba řemene, d₁, d₂, Lp, a, počet řemenů z, síly, předpis řemene, pero na hřídeli řemenice.',
+ note: 'Výpočet klínových řemenů klasického průřezu podle ST1 str. 632–636 (tabulky 1–4). Výkon jednoho řemene No odečti z tab. 1 na str. 634.',
+ table: { cols: ['Motor', 'D [mm]', 'v [m/s]', 'i₁,₂', 'a′ [mm]', 'Dopravník', 'Směny', 'Výrobní výkres'], keys: ['mot', 'D', 'v', 'i12', 'a0', 'typ', 'sm'],
+  rows: [['AP 112M-6',275,2,2.25,400,'pásový',1,'malá řemenice'],['AP 132S-6',300,2,2.25,450,'šroubový',2,'velká řemenice'],['AP 112M-8',350,2,2.25,450,'elevátor',3,'malá řemenice'],['AP 132S-8',400,2,2.25,450,'hřeblový',1,'velká řemenice'],['AP 132M-6',250,2,2.25,400,'řetězový',2,'malá řemenice'],['AP 112M-6',275,1.5,2.5,450,'pásový',3,'velká řemenice'],['AP 132S-6',300,1.5,2.5,450,'šroubový',1,'malá řemenice'],['AP 112M-8',350,1.5,2.5,500,'elevátor',2,'velká řemenice'],['AP 132S-8',400,1.5,2.5,500,'hřeblový',3,'malá řemenice'],['AP 132M-6',275,2,2.25,500,'řetězový',1,'velká řemenice'],['AP 112M-6',300,2.5,3.15,400,'pásový',2,'malá řemenice'],['AP 132S-6',350,2.5,3.15,400,'šroubový',3,'velká řemenice'],['AP 112M-8',400,2.5,3.15,400,'elevátor',1,'malá řemenice'],['AP 132S-8',250,2.5,3.15,400,'hřeblový',2,'velká řemenice'],['AP 132M-6',275,2.5,3.15,450,'řetězový',3,'malá řemenice'],['AP 112M-6',350,2,2.25,500,'pásový',1,'velká řemenice'],['AP 132S-6',400,2,2.25,500,'šroubový',2,'malá řemenice'],['AP 112M-8',250,1.5,2.5,450,'elevátor',3,'velká řemenice'],['AP 132S-8',275,1.5,2.5,400,'hřeblový',1,'malá řemenice'],['AP 132M-6',300,1.5,2.5,400,'řetězový',2,'velká řemenice'],['AP 112M-6',350,2.5,3.15,450,'pásový',3,'malá řemenice'],['AP 132S-6',400,1.5,2.5,450,'šroubový',1,'velká řemenice'],['AP 112M-8',275,2.5,3.15,500,'elevátor',2,'malá řemenice'],['AP 132S-8',300,2.5,3.15,500,'hřeblový',3,'velká řemenice']] },
+ inputs: [
+  ['mot', 'Elektromotor', '', 'AP 112M-6', 'z', 'tabulka motorů v podkladech KC02; elektromotory také ST1 str. 721', MOT.map(m => m[0])],
+  ['D', 'Průměr bubnu D', 'mm', 275, 'z'], ['v', 'Rychlost pásu v', 'm/s', 2, 'z'], ['i12', 'Převod řemenů i₁,₂', '', 2.25, 'z'], ['a0', 'Předběžná osová vzdálenost a′', 'mm', 400, 'z'],
+  ['typ', 'Typ dopravníku', '', 'pásový', 'z', '', ['pásový', 'šroubový', 'elevátor', 'hřeblový', 'řetězový']], ['sm', 'Počet směn', '', 1, 'z', '', [1, 2, 3]],
+  ['prof', 'Průřez řemene', '', '', 'v', 'diagram ST1 str. 632', PROF], ['d1', 'Průměr malé řemenice d₁', 'mm', 0, 'v', 'ST1 str. 634, tab. 1', DSER],
+  ['d2', 'Průměr velké řemenice d₂', 'mm', 0, 'v', 'stejná řada průměrů', DSER], ['Lp', 'Výpočtová délka řemene Lp', 'mm', 0, 'v', 'ST1 str. 635, tab. 3'],
+  ['rez', 'Pracovní režim', '', '', 'v', 'ST1 str. 636, tab. 4', Object.keys(CP)], ['No', 'Výkon jednoho řemene No', 'kW', 0, 'v', 'odečti z ST1 str. 634, tab. 1 (řádek d₁, sloupec n₁, i ≥ 3 nebo 1,05)'],
+  ['pD', 'Dovolený tlak pro pero pD', 'MPa', 100, 'v', 'ST1 str. 378']
+ ],
+ calc(v) {
+  const s = [], sug = {};
+  const m = MOT.find(x => x[0] === v.mot) || MOT[0], P = m[1], n1 = m[2];
+  const nb = 60 * v.v / (Math.PI * v.D / 1000), ic = n1 / nb, i34 = ic / v.i12;
+  s.push(['Elektromotor', `${m[0]}`, `P = ${n(P)} kW, n₁ = ${n(n1)} min⁻¹`, `konec hřídele Ø${m[3]} × ${m[4]} mm`, ['ST1', 721], 'Výkon, otáčky a rozměry hřídele z tabulek motorů v zadání KC02.']);
+  s.push(['Otáčky bubnu', 'n_b = 60·v / (π·D)', `60 · ${n(v.v)} / (π · ${n(v.D / 1000)})`, `${n(nb)} min⁻¹`]);
+  s.push(['Celkový převodový poměr', 'i₁,₄ = n₁ / n_b', `${n(n1)} / ${n(nb)}`, `${n(ic)}`]);
+  s.push(['Převod převodovky', 'i₃,₄ = i₁,₄ / i₁,₂', `${n(ic)} / ${n(v.i12)}`, `${n(i34)}`]);
+  sug.prof = P <= 2 ? 'Z' : 'A';
+  const pr = v.prof || sug.prof;
+  s.push(['Průřez řemene', 'z diagramu podle P a n₁', `P = ${n(P)} kW, n₁ = ${n(n1)} min⁻¹`, `zvoleno: ${pr}`, ['ST1', 632], 'Najdi v diagramu bod (výkon, otáčky) – oblast určí průřez.']);
+  sug.d1 = pr === 'Z' ? 80 : pr === 'A' ? 100 : pr === 'B' ? 140 : pr === 'C' ? 224 : 355;
+  const d1 = +v.d1 || sug.d1;
+  const d2c = v.i12 * d1; sug.d2 = near(d2c, DSER); const d2 = +v.d2 || sug.d2;
+  s.push(['Malá řemenice', 'd₁ – volba z tab. 1', '', `d₁ = ${d1} mm`, ['ST1', 634], 'Volí se z řady průměrů; větší d₁ = menší ohyb řemene a menší počet řemenů.']);
+  s.push(['Velká řemenice', 'd₂ = i₁,₂ · d₁', `${n(v.i12)} · ${d1} = ${n(d2c)} mm`, `volím d₂ = ${d2} mm, skutečné i₁,₂ = ${n(d2 / d1)}`, ['ST1', 634]]);
+  const Lc = 2 * v.a0 + 1.57 * (d1 + d2) + (d2 - d1) ** 2 / (4 * v.a0), lst = lpList(pr); sug.Lp = near(Lc, lst); const Lp = +v.Lp || sug.Lp;
+  s.push(['Výpočtová délka řemene', 'Lp = 2a′ + 1,57(d₁+d₂) + (d₂−d₁)²/(4a′)', `2·${n(v.a0)} + 1,57·(${d1}+${d2}) + (${d2}−${d1})²/(4·${n(v.a0)})`, `${n(Lc)} mm → normalizovaná Lp = ${Lp} mm`, ['ST1', 633]]);
+  const W = Math.PI * (d1 + d2) / 2, y = ((d2 - d1) / 2) ** 2, a = .25 * ((Lp - W) + sq((Lp - W) ** 2 - 8 * y));
+  s.push(['Skutečná osová vzdálenost', 'a = 0,25[(Lp − W) + √((Lp − W)² − 8y)]', `W = π(d₁+d₂)/2 = ${n(W)}, y = ((d₂−d₁)/2)² = ${n(y)}`, `a = ${n(a)} mm`, ['ST1', 633]]);
+  const al = 180 - 57 * (d2 - d1) / a, ca = Ca(al);
+  s.push(['Úhel opásání malé řemenice', 'α ≈ 180° − 57°·(d₂ − d₁)/a', `180 − 57 · ${d2 - d1} / ${n(a)}`, `α = ${n(al)}° → Cα = ${n(ca)}`, ['ST1', 635], 'Cα z tab. 2 (lineárně interpolováno).']);
+  const cl = CL(pr, Lp);
+  s.push(['Součinitel délky řemene', 'CL z tab. 3', `profil ${pr}, Lp = ${Lp} mm`, cl ? `CL = ${n(cl)}` : 'pro tuto délku a profil v tabulce není', ['ST1', 635]]);
+  const sugRez = { 'pásový': 'lehký', 'elevátor': 'střední', 'řetězový': 'střední', 'šroubový': 'těžký', 'hřeblový': 'těžký' }[v.typ] || 'lehký';
+  sug.rez = sugRez; const rez = v.rez || sugRez, cp = CP[rez][Math.min(Math.max(+v.sm, 1), 3) - 1];
+  s.push(['Součinitel provozu', 'Cp z tab. 4', `${v.typ} dopravník → režim ${rez}, ${v.sm} směna`, `Cp = ${n(cp)}`, ['ST1', 636], 'Režim podle typu stroje v tab. 4 – ověř řádek pro svůj dopravník.']);
+  const No = +v.No;
+  if (!No) s.push(['Výkon jednoho řemene', 'No z tab. 1', `d₁ = ${d1} mm, n₁ = ${n(n1)} min⁻¹, profil ${pr}`, 'zadej No do pole vlevo', ['ST1', 634], 'Hodnota pro i ≥ 3,00 nebo 1,05 podle převodu; mezi otáčkami interpoluj.']);
+  else {
+   const Np = No * ca * (cl || 1) / cp; let z = Math.ceil(P / Np); for (let k = 0; k < 3; k++) z = Math.ceil(P / (Np * Ck(z)));
+   s.push(['Výkon jednoho řemene v provozu', 'Np = No · Cα · CL / Cp', `${n(No)} · ${n(ca)} · ${n(cl || 1)} / ${n(cp)}`, `${n(Np)} kW`, ['ST1', 633]]);
+   s.push(['Počet řemenů', 'z = P / (Np · Ck)', `${n(P)} / (${n(Np)} · ${n(Ck(z))})`, `${n(P / (Np * Ck(z)))} → z = ${z}`, ['ST1', 633], 'Ck podle počtu řemenů (1: 1,00; 2–3: 0,95; 4–6: 0,90).']);
+   s.push(['Předpis řemene', '', '', `${z}× ŘEMEN ${pr} – ${Lp} ČSN 02 3110`, ['ST1', 631]]);
+  }
+  const v1 = d1 * n1 / 19100, F = P * 1000 / v1;
+  s.push(['Obvodová rychlost řemene', 'v₁ = d₁ · n₁ / 19 100', `${d1} · ${n(n1)} / 19 100`, `${n(v1)} m/s ≤ 40 m/s`, ['ST1', 633], '', v1 <= 40]);
+  s.push(['Obvodová síla', 'F = P / v₁', `${n(P * 1000)} / ${n(v1)}`, `${n(F)} N`, ['ST1', 638]]);
+  s.push(['Síla na hřídel a ložiska', 'Fu = (1,5 až 2) · F', `2 · ${n(F)}`, `Fu ≈ ${n(2 * F)} N (horní mez)`, ['ST1', 638]]);
+  const dsh = m[3], k = keyFor(dsh), Mk = P * 1e6 / (2 * Math.PI * n1 / 60); sug.lp = down(m[4] - 10, KEYL);
+  const pp = 2 * Mk / (dsh * sug.lp * k[4]);
+  s.push(['Pero na hřídeli řemenice', `PERO ${k[2]} × ${k[3]} – ${sug.lp} ČSN 02 2562`, `Mk = P/ω = ${n(Mk)} N·mm, d = ${dsh} mm, t = ${n(k[4])} mm`, `p = 2Mk/(d·l·t) = ${n(pp)} MPa ${pp <= v.pD ? '≤' : '>'} ${n(v.pD)}`, ['ST1', 403], '', pp <= v.pD]);
+  return { s, sug };
+ },
+ parts: [['ELEKTROMOTOR', 'katalog', '—'], ['MALÁ ŘEMENICE', 'KR tyč / odlitek', '42 2420 / 11 600'], ['VELKÁ ŘEMENICE', 'odlitek', '42 2420'], ['KLÍNOVÝ ŘEMEN', 'ČSN 02 3110', 'pryž'], ['KRYT ŘEMENŮ', 'plech', '11 321'], ['NAPÍNACÍ SANICE MOTORU', 'svařenec', '11 373'], ['PERO', 'ČSN 02 2562', '11 600'], ['ŠROUB, PODLOŽKA', 'norma', '—']]
+});
+
+// ---------------- KC03 Převodovka ----------------
+KC.push({
+ id: 'kc3', no: 'KC03', title: 'Jednostupňová čelní převodovka',
+ desc: 'Jednostupňová redukční převodovka se soukolím N, pohon elektromotorem P při n₁ [1/s], pružná spojka na vstupu; míjivý krut, střídavý ohyb, dvousměnný provoz. Modul, rozměry soukolí, síly, hřídele, reakce a ohybové momenty, kontrola hřídelů, pera (pD = 56 MPa), ložiska (Lh = 15 000 h).',
+ note: 'Postup odpovídá vzoru výpočtů KC03. Ve vzoru je při výpočtu Mred pod odmocninou Mo bez druhé mocniny – správně je Mred = √(Mo² + 0,75·(αB·Mk)²).',
+ table: { cols: ['P [kW]', 'n₁ [1/s]', 'z₁', 'z₂', 'τDk', 'Wt,d', 'ψ', 'Výrobní výkresy'], keys: ['P', 'n1', 'z1', 'z2', 'tDk', 'Wtd', 'psi'],
+  rows: [[22,47,17,100,30,18,20,'Pastorek, spodek skříně'],[15,23,17,80,26,17,20,'Hnací hřídel, pastorek'],[30,46,25,82,32,18,22,'Hnací hřídel, kolo'],[10,24,23,94,22,21,18,'Hnací hřídel, spodek skříně'],[18.5,45,21,90,28,19,21,'Hnaný hřídel, kolo'],[7.5,11.5,17,88,20,15,20,'Hnaný hřídel, vršek skříně'],[14,23,23,86,26,17,19,'Kolo, vršek skříně'],[9,14,17,96,22,16,20,'Hnací hřídel, pastorek'],[12.5,23,19,60,24,18,20,'Hnaný hřídel, kolo'],[24,38,23,100,30,16,22,'Pastorek, spodek skříně'],[10,16,19,98,22,16,18,'Kolo, vršek skříně'],[16,20,21,94,26,19,20,'Hnací hřídel, pastorek'],[14,22,21,100,27,17,22,'Pastorek, spodek skříně'],[22,47,17,100,30,18,20,'Hnaný hřídel, spodek skříně'],[18.5,45,21,90,28,19,21,'Hnaný hřídel, kolo'],[9,14,17,96,22,16,20,'Hnací hřídel, pastorek'],[7.5,11.5,17,88,20,15,20,'Hnaný hřídel, vršek skříně'],[30,46,25,82,32,18,22,'Hnací hřídel, kolo'],[15,23,17,80,26,17,20,'Hnací hřídel, pastorek'],[24,38,23,100,30,16,22,'Pastorek, spodek skříně'],[12.5,23,19,60,24,18,20,'Hnaný hřídel, kolo'],[10,24,23,94,22,21,18,'Hnací hřídel, spodek skříně'],[14,23,23,86,26,17,19,'Kolo, vršek skříně'],[16,20,21,94,26,19,20,'Hnací hřídel, pastorek']] },
+ inputs: [
+  ['P', 'Výkon P', 'kW', 30, 'z'], ['n1', 'Otáčky n₁', '1/s', 46, 'z'], ['z1', 'Pastorek z₁', '', 25, 'z'], ['z2', 'Kolo z₂', '', 82, 'z'],
+  ['tDk', 'Dovolené napětí τDk', 'MPa', 32, 'z'], ['Wtd', 'Namáhání zubu Wt,d', '', 18, 'z'], ['psi', 'Poměrná šířka ψ', '', 22, 'z'],
+  ['m', 'Zvolený modul m', 'mm', 0, 'v', 'ST1 str. 223, řada 1', MOD1], ['d1', 'Čep hnacího hřídele d₁', 'mm', 0, 'v', 'ST1 str. 209'], ['d2', 'Čep hnaného hřídele d₂', 'mm', 0, 'v', 'ST1 str. 209'],
+  ['a1', 'Vzdálenost ložisko–kolo a₁', 'mm', 55, 'v', 'z dělicí roviny'], ['a2', 'Vzdálenost ložisko–kolo a₂', 'mm', 55, 'v', 'z dělicí roviny'],
+  ['aB', 'Bachův součinitel αB', '', 0.765, 'v', 'ze vzoru KC03'], ['Re', 'Mez kluzu materiálu hřídele Re', 'MPa', 300, 'v', '11 600: Re 300–340 MPa (Vávra str. 389)'], ['k', 'Součinitel k pro σDo = Re/k', '', 3, 'v', 'ST1 str. 421: střídavé namáhání k = 3'],
+  ['pD', 'Dovolený tlak pero–náboj pD', 'MPa', 56, 'z'], ['Lh', 'Trvanlivost ložisek Lh', 'h', 15000, 'z']
+ ],
+ calc(v) {
+  const s = [], sug = {};
+  const i = v.z2 / v.z1, n2 = v.n1 / i, Mk1 = v.P * 1e6 / (2 * Math.PI * v.n1), Mk2 = v.P * 1e6 / (2 * Math.PI * n2);
+  s.push(['Krouticí moment hnacího hřídele', 'Mk₁ = P / (2π·n₁)', `${n(v.P * 1000)} / (2π · ${n(v.n1)})`, `${n(Mk1 / 1000)} N·m = ${n(Mk1)} N·mm`]);
+  s.push(['Převod a otáčky hnaného hřídele', 'i = z₂/z₁ ; n₂ = n₁ / i', `${v.z2}/${v.z1} = ${n(i)} ; ${n(v.n1)} / ${n(i)}`, `n₂ = ${n(n2)} 1/s`]);
+  s.push(['Krouticí moment hnaného hřídele', 'Mk₂ = P / (2π·n₂)', `${n(v.P * 1000)} / (2π · ${n(n2)})`, `${n(Mk2)} N·mm`, null, 'Jako ve vzoru bez účinnosti soukolí.']);
+  const m1 = cbrt(2 * Mk1 / (v.z1 * v.Wtd * v.psi)), m2 = cbrt(2 * Mk2 / (v.z2 * v.Wtd * v.psi)); sug.m = up(Math.max(m1, m2), MOD1); const m = +v.m || sug.m;
+  s.push(['Předběžný modul', 'm = ∛(2·Mk / (z·Wt,d·ψ))', `pastorek: ∛(2·${n(Mk1)}/(${v.z1}·${v.Wtd}·${v.psi})) = ${n(m1)} ; kolo: ${n(m2)}`, `volím m = ${m} mm`, ['ST1', 223], 'Zaokrouhlit nahoru, přednostně řada 1.']);
+  const dim = z => [z * m, (z + 2) * m, (z - 2.5) * m, z * m * Math.cos(20 * R)];
+  const [D1, Da1, Df1, Db1] = dim(v.z1), [D2, Da2, Df2, Db2] = dim(v.z2), a = m * (v.z1 + v.z2) / 2, b = v.psi * m;
+  s.push(['Rozměry pastorku', 'D = z·m ; Da = (z+2)m ; Df = (z−2,5)m ; Db = D·cos α', `z₁ = ${v.z1}, m = ${m}`, `D₁ = ${n(D1)}, Da₁ = ${n(Da1)}, Df₁ = ${n(Df1)}, Db₁ = ${n(Db1)} mm`, ['ST1', 661]]);
+  s.push(['Rozměry kola', 'stejné vztahy', `z₂ = ${v.z2}`, `D₂ = ${n(D2)}, Da₂ = ${n(Da2)}, Df₂ = ${n(Df2)}, Db₂ = ${n(Db2)} mm`, ['ST1', 661]]);
+  s.push(['Zub a šířka ozubení', 'h = 2,25m ; p = π·m ; b = ψ·m', `m = ${m}, ψ = ${v.psi}`, `h = ${n(2.25 * m)} mm, p = ${n(Math.PI * m)} mm, b = ${n(b)} mm`]);
+  s.push(['Osová vzdálenost', 'a = m·(z₁ + z₂)/2', `${m} · (${v.z1} + ${v.z2}) / 2`, `a = ${n(a)} mm`]);
+  const Ft = 2 * Mk1 / D1, Fr = Ft * Math.tan(20 * R), Fn = Ft / Math.cos(20 * R);
+  s.push(['Síly v ozubení', 'Ft = 2Mk₁/D₁ ; Fr = Ft·tg 20° ; Fn = Ft/cos 20°', `2 · ${n(Mk1)} / ${n(D1)}`, `Ft = ${n(Ft)} N, Fr = ${n(Fr)} N, Fn = ${n(Fn)} N`, ['ST1', 661]]);
+  const dd1 = cbrt(16 * Mk1 / (Math.PI * v.tDk)), dd2 = cbrt(16 * Mk2 / (Math.PI * v.tDk)); sug.d1 = endFor(dd1)[0]; sug.d2 = endFor(dd2)[0];
+  const d1 = +v.d1 || sug.d1, d2 = +v.d2 || sug.d2;
+  s.push(['Spojkový čep hnacího hřídele', 'd ≥ ∛(16·Mk₁ / (π·τDk))', `∛(16 · ${n(Mk1)} / (π · ${n(v.tDk)}))`, `${n(dd1)} mm → Ø${d1} × ${endFor(d1)[1]} mm`, ['ST1', 209]]);
+  s.push(['Spojkový čep hnaného hřídele', 'd ≥ ∛(16·Mk₂ / (π·τDk))', `∛(16 · ${n(Mk2)} / (π · ${n(v.tDk)}))`, `${n(dd2)} mm → Ø${d2} × ${endFor(d2)[1]} mm`, ['ST1', 209]]);
+  const RA = Fn / 2, Mo1 = RA * v.a1, Mo2 = RA * v.a2;
+  s.push(['Reakce ložisek', 'RA = RB = Fn / 2', `${n(Fn)} / 2`, `${n(RA)} N (oba hřídele, kolo uprostřed)`, null, 'Na hnaném hřídeli je stejná síla Fn opačného směru.']);
+  s.push(['Největší ohybové momenty', 'Mo = RA · a', `${n(RA)} · ${n(v.a1)} ; ${n(RA)} · ${n(v.a2)}`, `Mo₁ = ${n(Mo1)} N·mm, Mo₂ = ${n(Mo2)} N·mm`]);
+  const sDo = v.Re / v.k;
+  [[Mo1, Mk1, '₁'], [Mo2, Mk2, '₂']].forEach(([Mo, Mk, ix]) => {
+   const Mr = sq(Mo ** 2 + .75 * (v.aB * Mk) ** 2), dm = cbrt(32 * Mr / (Math.PI * sDo));
+   s.push([`Redukovaný moment a průměr hřídele ${ix}`, 'Mred = √(Mo² + 0,75·(αB·Mk)²) ; d ≥ ∛(32·Mred/(π·σDo))', `√(${n(Mo)}² + 0,75·(${n(v.aB)}·${n(Mk)})²) ; σDo = ${n(v.Re)}/${n(v.k)} = ${n(sDo)} MPa`, `Mred = ${n(Mr)} N·mm → d pod kolem ≥ ${n(dm)} mm`, ['ST1', 421], 'Průměr hřídele v místě kola musí být aspoň tento.']);
+  });
+  [[d1, Mk1, 'hnací'], [d2, Mk2, 'hnaný']].forEach(([d, Mk, nm]) => {
+   const k = keyFor(d), l = down(endFor(d)[1] - 10, KEYL), p = 2 * Mk / (d * l * k[4]);
+   s.push([`Pero – ${nm} čep`, `PERO ${k[2]} × ${k[3]} – ${l} ČSN 02 2562`, `p = 2Mk/(d·l·t) = 2·${n(Mk)}/(${d}·${l}·${n(k[4])})`, `${n(p)} MPa ${p <= v.pD ? '≤' : '>'} ${n(v.pD)} MPa`, ['ST1', 403], 'Pera pod koly spočítej stejně s průměrem hřídele pod kolem.', p <= v.pD]);
+  });
+  [[RA, v.n1 * 60, 'hnací'], [RA, n2 * 60, 'hnaný']].forEach(([Pz, nn, nm]) => {
+   const L = 60 * nn * v.Lh / 1e6, C = Pz / 1000 * cbrt(L);
+   s.push([`Ložisko – ${nm} hřídel`, 'L = 60·n·Lh/10⁶ ; C = P·∛L', `P = Fr = ${n(Pz)} N, n = ${n(nn)} min⁻¹, L = ${n(L)} mil. ot.`, `C ≥ ${n(C)} kN`, ['ST1', 505], 'Kuličkové ložisko (exponent 3). Vyber z ST1 str. 518 ložisko s C aspoň tímto a d podle hřídele.']);
+  });
+  return { s, sug };
+ },
+ parts: [['SPODEK SKŘÍNĚ', 'odlitek', '42 2425'], ['VRŠEK SKŘÍNĚ', 'odlitek', '42 2425'], ['VSTUPNÍ VÍKO', 'odlitek', '42 2425'], ['VÝSTUPNÍ VÍKO', 'odlitek', '42 2425'], ['OZUBENÉ KOLO', 'výkovek', '12 020.9'], ['PASTOREK', 'výkovek', '12 020.9'], ['VSTUPNÍ HŘÍDEL', 'KR … ČSN 42 5510', '11 600'], ['VÝSTUPNÍ HŘÍDEL', 'KR … ČSN 42 5510', '11 600'], ['DISTANČNÍ KROUŽEK', 'trubka ČSN 42 5710', '11 353'], ['LOŽISKO 60xx', 'ČSN 02 4630', '—'], ['GUFERO', 'ČSN 02 9401', '—'], ['MATICE KM + PODLOŽKA MB', 'ČSN 02 3630 / 02 3640', '—'], ['PERO', 'ČSN 02 2562', '11 600'], ['NAHLÍŽECÍ OKNO', 'výstřižek', 'plexisklo']]
+});
+
+// ---------------- KC04 Šroubový zvedák ----------------
+KC.push({
+ id: 'kc4', no: 'KC04', title: 'Šroubový zvedák',
+ desc: 'Šroubový zvedák s lichoběžníkovým závitem: nosnost m, závit Tr d × P, zdvih lmax, materiál vřetena, výška matice, poloměr tření hlavice Rs. Momenty, napětí, vzpěr, tlak v závitech, účinnost a ruční síla na páce.',
+ note: 'Postup odpovídá vzoru KC04. Ve vzoru je moment setrvačnosti dosazen jako d₃⁴/16 – správně je J = π·d₃⁴/64, kritická síla pak vyjde menší.',
+ table: null,
+ inputs: [
+  ['mkg', 'Nosnost m', 'kg', 1750, 'z'], ['tr', 'Závit Tr d × P', '', '24×5', 'z', 'ST1 str. 288–289', TR.map(t => t[0] + '×' + t[1])], ['lmax', 'Zdvih lmax', 'mm', 240, 'z'],
+  ['Rm', 'Mez pevnosti vřetena Rm', 'MPa', 590, 'z', 've vzoru 590 MPa pro 11 600; Vávra str. 389 uvádí 600–720'], ['H', 'Výška matice', 'mm', 36, 'z'], ['Rs', 'Poloměr tření hlavice Rs', 'mm', 11, 'z'],
+  ['f', 'Součinitel tření f', '', 0.1, 'v'], ['g', 'Tíhové zrychlení g', 'm/s²', 10, 'v', 've vzoru 10, přesněji 9,81'], ['a', 'Rameno ruční síly a', 'mm', 340, 'v'],
+  ['mu', 'Součinitel uložení pro vzpěr μ', '', 2, 'v', 'jeden konec vetknutý, druhý volný; ST1 str. 74'], ['kE', 'Požadovaná bezpečnost ke vzpěru', '', 2.6, 'v', 've vzoru 2,6'], ['E', 'Modul pružnosti E', 'MPa', 210000, 'v'], ['pD', 'Dovolený tlak v závitech pD (prázdné = bez kontroly)', 'MPa', 0, 'v']
+ ],
+ calc(v) {
+  const s = [], sug = {};
+  const [d, P] = String(v.tr).split('×').map(Number), t = trDims(d, P), F = v.mkg * v.g;
+  s.push(['Rozměry závitu', `Tr ${d} × ${P}`, 'd₂ = d − P/2 ; d₃ = d − P − 2ac ; D₁ = d − P ; H₁ = P/2', `d₂ = ${n(t.d2)}, d₃ = ${n(t.d3)}, D₁ = ${n(t.D1)}, H₁ = ${n(t.H1)} mm`, ['ST1', 288]]);
+  const S3 = Math.PI * t.d3 ** 2 / 4;
+  s.push(['Průřez jádra vřetena', 'S₃ = π·d₃²/4', `π · ${n(t.d3)}² / 4`, `${n(S3)} mm²`]);
+  s.push(['Zatěžující síla', 'F = m · g', `${n(v.mkg)} · ${n(v.g)}`, `${n(F)} N`]);
+  const g = Math.atan(P / (Math.PI * t.d2)) / R, ph = Math.atan(v.f / Math.cos(15 * R)) / R;
+  s.push(['Úhel stoupání', 'tg γ = Ph / (π·d₂)', `${P} / (π · ${n(t.d2)})`, `γ = ${n(g)}° (${deg(g)})`]);
+  s.push(['Třecí úhel lichoběžníkového závitu', 'tg φ′ = f / cos 15°', `${n(v.f)} / cos 15°`, `φ′ = ${n(ph)}° (${deg(ph)})`, ['ST1', 288], 'Polovina vrcholového úhlu závitu Tr je 15°.']);
+  s.push(['Samosvornost', 'γ < φ′', `${n(g)}° < ${n(ph)}°`, g < ph ? 'závit je samosvorný ✔' : 'závit NENÍ samosvorný ✘', null, '', g < ph]);
+  const Fo = F * Math.tan((g + ph) * R), Mk = Fo * t.d2 / 2, Mt = F * v.f * v.Rs, Mc = Mk + Mt;
+  s.push(['Obvodová síla při zvedání', 'Fo = F · tg(γ + φ′)', `${n(F)} · tg(${n(g + ph)}°)`, `${n(Fo)} N`]);
+  s.push(['Krouticí moment vřetena', 'Mk = Fo · d₂/2', `${n(Fo)} · ${n(t.d2)}/2`, `${n(Mk)} N·mm`]);
+  s.push(['Třecí moment hlavice', 'Mt = F · f · Rs', `${n(F)} · ${n(v.f)} · ${n(v.Rs)}`, `${n(Mt)} N·mm`]);
+  s.push(['Celkový hnací moment', 'Mc = Mk + Mt', `${n(Mk)} + ${n(Mt)}`, `${n(Mc)} N·mm`]);
+  const sd = F / S3, tk = Mk / (0.2 * t.d3 ** 3), sr = sq(sd ** 2 + 3 * tk ** 2), sD = 0.2 * v.Rm;
+  s.push(['Napětí v tlaku', 'σd = F / S₃', `${n(F)} / ${n(S3)}`, `${n(sd)} MPa`]);
+  s.push(['Napětí v krutu', 'τk = Mk / (0,2·d₃³)', `${n(Mk)} / (0,2 · ${n(t.d3)}³)`, `${n(tk)} MPa`]);
+  s.push(['Redukované napětí', 'σred = √(σd² + 3τk²)', `√(${n(sd)}² + 3·${n(tk)}²)`, `${n(sr)} MPa`]);
+  s.push(['Dovolené napětí', 'σD = 0,2 · Rm', `0,2 · ${n(v.Rm)}`, `${n(sD)} MPa → ${sr <= sD ? 'vyhovuje ✔' : 'nevyhovuje ✘'}`, null, 'Jako ve vzoru KC04.', sr <= sD]);
+  const lam = 4 * v.mu * v.lmax / t.d3, J = Math.PI * t.d3 ** 4 / 64, Fk = Math.PI ** 2 * v.E * J / (v.mu * v.lmax) ** 2, ke = Fk / F;
+  s.push(['Štíhlost vřetena', 'λ = μ·l / i = 4μ·l / d₃', `4 · ${n(v.mu)} · ${n(v.lmax)} / ${n(t.d3)}`, `λ = ${n(lam)}`, ['ST1', 74], 'Eulerův vztah platí v oblasti pružného vzpěru (λ nad mezní štíhlostí, pro ocel řádově 90–105).']);
+  s.push(['Kritická síla (Euler)', 'Fk = π²·E·J / (μ·l)² ; J = π·d₃⁴/64', `π² · ${n(v.E)} · ${n(J)} / (${n(v.mu)} · ${n(v.lmax)})²`, `${n(Fk)} N`, ['ST1', 74]]);
+  s.push(['Bezpečnost ke vzpěru', 'kE = Fk / F', `${n(Fk)} / ${n(F)}`, `${n(ke)} ${ke >= v.kE ? '≥' : '<'} ${n(v.kE)}`, null, '', ke >= v.kE]);
+  const p = F * P / (Math.PI * t.d2 * t.H1 * v.H);
+  s.push(['Tlak v závitech matice', 'p = F·P / (π·d₂·H₁·m)', `${n(F)} · ${P} / (π · ${n(t.d2)} · ${n(t.H1)} · ${n(v.H)})`, `${n(p)} MPa${v.pD ? (p <= v.pD ? ' ≤ ' : ' > ') + n(v.pD) : ''}`, null, 'm = výška matice; počet závitů v záběru z = m / P.', v.pD ? p <= v.pD : undefined]);
+  const ez = Math.tan(g * R) / Math.tan((g + ph) * R), et = F * P / (2 * Math.PI * Mc);
+  s.push(['Účinnost závitu', 'ηz = tg γ / tg(γ + φ′)', `tg ${n(g)}° / tg ${n(g + ph)}°`, `${n(ez)}`]);
+  s.push(['Celková účinnost', 'η = F·P / (2π·Mc)', `${n(F)} · ${P} / (2π · ${n(Mc)})`, `${n(et)}`, null, 'Samosvorný mechanismus má η < 0,5.']);
+  s.push(['Ruční síla při zvedání', 'F₁ = Mc / a', `${n(Mc)} / ${n(v.a)}`, `${n(Mc / v.a)} N`]);
+  const Mks = F * Math.tan((ph - g) * R) * t.d2 / 2, Mcs = Mks + Mt;
+  s.push(['Ruční síla při spouštění', 'Mc,s = F·tg(φ′ − γ)·d₂/2 + Mt ; F₂ = Mc,s / a', `${n(Mks)} + ${n(Mt)} = ${n(Mcs)} N·mm`, `F₂ = ${n(Mcs / v.a)} N`, null, 'U samosvorného závitu je i při spouštění potřeba točit pákou.']);
+  return { s, sug };
+ },
+ parts: [['RÁM (STOJAN)', 'odlitek / svařenec', '42 2420 / 11 373'], ['HLAVICE', 'KR tyč', '11 600'], ['VŘETENO', 'KR tyč', '11 600'], ['OVLÁDACÍ PÁKA', 'KR tyč', '11 373'], ['MATICE', 'KR tyč / odlitek', 'bronz'], ['ŠROUB (pojištění matice)', 'norma', '—'], ['PODLOŽKA', 'norma', '—'], ['ZÁVLAČKA', 'ISO 1234', '—']]
+});
+
+// ---------------- společné kontrolní seznamy ----------------
+const CHECK = [
+ ['Technická zpráva', ['Titulní list: škola nahoře, KONSTRUKČNÍ CVIČENÍ č. … a název uprostřed, dole školní rok / třída / jméno a termíny zadání a odevzdání.', 'Obsah s víceúrovňovým číslováním kapitol.', 'Zadání včetně řádku tvého individuálního zadání.', 'Schéma s obecným označením parametrů – značky musí sedět s výpočtem.', 'Technický popis (k čemu zařízení slouží, z čeho se skládá, jak funguje).', 'Výpočet postupně, každý vzorec → dosazení → výsledek s jednotkou, u voleného rozměru odkaz na ST.', 'Obrázky číslované s názvem, na konci seznam obrázků.', 'Závěr – co vyhovuje, co jsi zvolil.']],
+ ['3D model', ['Díly modeluj podle vypočtených a zvolených rozměrů (nejdřív rozměry, pak model).', 'Normalizované součásti (šrouby, pera, ložiska, kolíky) z knihovny nebo podle norem v ST1.', 'Sestava s vazbami, kontrola kolizí, kontrola montovatelnosti (projde náboj přes osazení?).', 'Názvy dílů shodné s kusovníkem a čísly výkresů.']],
+ ['Výkres sestavení', ['Potřebné pohledy a řezy (u převodovky tři pohledy).', 'Hlavní stavební a připojovací rozměry, osové vzdálenosti, uložení důležitých spojů (např. 40 H7/k6).', 'Pozice odkazovými čarami (ST1 str. 116), číslování po směru hodinových ručiček nebo v řadě.', 'Popisové pole vyplněné (ST1 str. 213), měřítko, číslo výkresu.', 'Kusovník odděleně na samostatném listu.']],
+ ['Kusovník', ['Dvouřádkový: číslo pozice | název / polotovar | číslo výkresu nebo norma / materiál | množství | hmotnost (ST1 str. 215).', 'Vyráběné díly: číslo výkresu (např. 3.C-KC3-10-05), polotovar a materiál.', 'Normalizované díly: úplné označení s normou (PERO 10×8–70 ČSN 02 2562, LOŽISKO 6008 ČSN 02 4630).', 'Pořadí pozic shodné s výkresem sestavení.']],
+ ['Výrobní výkres', ['Jednoznačný tvar a všechny rozměry (bez zdvojených kót).', 'Tolerance rozměrů (ložiskové čepy k6, díry H7, drážky per P9) – ST1 str. 119, 163, 403.', 'Geometrické tolerance (házení, rovnoběžnost, kolmost) se základnami – ST1 str. 169.', 'Drsnosti povrchu (Ra) – hlavní značka v rohu a výjimky v závorce – ST1 str. 183, 197.', 'Sražení a zaoblení hran (ST1 str. 198), řezy drážkami pro pera.', 'Popisové pole: materiál, polotovar (např. KR 51–244 ČSN 42 5510), přesnost ISO 2768-m, měřítko.', 'U ozubení doplňkové razítko (modul, počet zubů, úhel záběru…).']],
+ ['Výrobní postup', ['Hlavička: součást, číslo výkresu, materiál, polotovar s rozměry, počet kusů.', 'Operace číslované (01, 02 …), každá s pracovištěm/strojem, popisem úkonů, nástroji a měřidly.', 'Polotovar s přídavky na obrábění (Vávra str. 492), tyče kruhové (Vávra str. 396).', 'Řezné podmínky orientačně (Vávra str. 469 a dál).', 'Na konci kontrola podle výkresu (měřidla, drsnoměr) a konzervace.']]
+];
+
+// typové výrobní postupy [operace, pracoviště, popis, nástroje, měřidla]
+const ROUTES = {
+ 'Hřídel': [['01', 'Pila', 'Dělit tyč na délku s přídavkem 3–5 mm', 'pásová pila', 'svinovací metr'], ['02', 'Hrotový soustruh', 'Zarovnat čela na délku, navrtat středicí důlky', 'ubírací nůž, středicí vrták', 'posuvné měřítko'], ['03', 'Hrotový soustruh', 'Hrubovat všechny průměry s přídavkem 0,3–0,5 mm na broušení', 'ubírací nůž', 'posuvné měřítko'], ['04', 'Hrotový soustruh', 'Soustružit načisto, zápichy, sražení, závit pro KM matici', 'hladicí, zapichovací a závitový nůž', 'mikrometr, závitový kroužek'], ['05', 'Svislá frézka', 'Frézovat drážky pro pera', 'drážkovací fréza', 'posuvné měřítko, kalibr šířky drážky'], ['06', 'Kalírna', 'Tepelné zpracování podle výkresu (je-li předepsáno)', '—', 'tvrdoměr'], ['07', 'Hrotová bruska', 'Brousit ložiskové čepy a sedla na předepsanou toleranci a Ra', 'brusný kotouč', 'mikrometr, drsnoměr'], ['08', 'Kontrola', 'Výstupní kontrola rozměrů, házení a drsností podle výkresu', '—', 'hodinkový úchylkoměr v hrotech, mikrometr'], ['09', 'Konzervace', 'Očistit, nakonzervovat, označit', 'konzervační olej', '—']],
+ 'Ozubené kolo / pastorek': [['01', 'Pila / kovárna', 'Polotovar (výkovek nebo tyč) s přídavky', '—', 'posuvné měřítko'], ['02', 'Soustruh', 'Soustružit čela a díru (nebo čepy), hlavový průměr Da s přídavkem', 'ubírací a vyvrtávací nůž', 'posuvné měřítko, dutinoměr'], ['03', 'Soustruh', 'Soustružit načisto Da, díru na H7, sražení', 'hladicí nůž', 'mikrometr, kalibr'], ['04', 'Obrážečka / protahovačka', 'Drážka pro pero v náboji', 'drážkovací nůž / protahovák', 'kalibr šířky drážky'], ['05', 'Odvalovací frézka', 'Frézovat ozubení m, z', 'odvalovací fréza modul m', 'zuboměr (měření přes zuby)'], ['06', 'Kalírna', 'Tepelné zpracování podle výkresu', '—', 'tvrdoměr'], ['07', 'Bruska', 'Brousit díru / čepy (je-li předepsáno)', 'brusný kotouč', 'dutinoměr, drsnoměr'], ['08', 'Kontrola', 'Kontrola ozubení a rozměrů podle doplňkového razítka', '—', 'zuboměr, mikrometr']],
+ 'Náboj / příruba / řemenice': [['01', 'Pila / slévárna', 'Polotovar (tyč nebo odlitek) s přídavky', '—', 'posuvné měřítko'], ['02', 'Soustruh', 'Soustružit čelo, vrtat a vyvrtat díru s přídavkem', 'vrták, vyvrtávací nůž', 'posuvné měřítko'], ['03', 'Soustruh (2. upnutí)', 'Soustružit druhé čelo, vnější průměry, u řemenice drážky pro klínové řemeny', 'ubírací a tvarový nůž', 'šablona drážky, posuvné měřítko'], ['04', 'Soustruh', 'Díru načisto na H7, sražení', 'vyvrtávací nůž / výstružník', 'kalibr H7'], ['05', 'Obrážečka', 'Drážka pro pero', 'drážkovací nůž', 'kalibr šířky drážky'], ['06', 'Vrtačka', 'Vrtat díry (pro kolík, šrouby), případně vystružit', 'vrták, výstružník', 'kalibr'], ['07', 'Kontrola', 'Kontrola rozměrů, házení a drsností', '—', 'úchylkoměr, dutinoměr']],
+ 'Vřeteno zvedáku': [['01', 'Pila', 'Dělit tyč na délku s přídavkem', 'pila', 'metr'], ['02', 'Hrotový soustruh', 'Zarovnat čela, navrtat důlky', 'ubírací nůž, středicí vrták', 'posuvné měřítko'], ['03', 'Hrotový soustruh', 'Hrubovat a soustružit načisto průměry, výběh závitu', 'ubírací a hladicí nůž', 'mikrometr'], ['04', 'Soustruh / vířič', 'Řezat lichoběžníkový závit Tr d×P', 'závitový nůž 30°', 'závitový kroužek / měření přes dráty'], ['05', 'Vrtačka', 'Vrtat příčnou díru pro páku a díru pro kolík / závlačku', 'vrták', 'kalibr'], ['06', 'Kontrola', 'Kontrola závitu a rozměrů', '—', 'závitový kroužek, mikrometr']]
+};
+
+return { KC, CHECK, ROUTES, keyFor, endFor, trDims };
+})();
+
 </script>
 <script>
 {
 const $ = id => document.getElementById(id);
+const stref = window.stref, okruhy = window.okruhy, projekt = window.projekt;
 const bank = window.bank, guides = window.guides, steps = window.steps, models = window.models, sketches = window.sketches, practice = window.practice, extra = window.extra, sheet = window.sheet, terms = window.terms, families = window.families, symbols = window.symbols;
 const num = new Intl.NumberFormat('cs-CZ', { maximumFractionDigits: 3 });
 const two = n => String(n).padStart(2, '0');
 const esc = s => String(s).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
 const topics = [...new Set(bank.map(b => b.topic))];
 const load = (k, d) => { try { return JSON.parse(localStorage.getItem(k) || 'null') || d; } catch (e) { return d; } };
-const store = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+let onStore = null;
+const store = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} if (onStore) onStore(k); };
 let cur = 1, view = 'uloha', tab = load('mb-tab', 'postup'), stepMode = false, shown = 1, filter = 'all';
+let favs = load('mb-fav', {});
 let done = load('mb-done', {}), rev = load('mb-rev', {}), exStats = load('mb-exam', { good: 0, bad: 0 }), seen = load('mb-seen', {}), cards = load('mb-cards', {});
 const SRC = { Z: 'ze zadání', P: 'převod', C: 'konstanta / vzorec', N: 'norma / tabulky', V: 'volba / předpoklad' };
 const norm = s => s.toLowerCase().normalize('NFD').replace(/\p{Diacritic}/gu, '').trim();
@@ -2730,20 +3351,26 @@ const fmt = x => typeof x !== 'number' ? String(x) : new Intl.NumberFormat('cs-C
 
 // ---------- směrování ----------
 const VIEWS = { dnes: 'vHome', uloha: 'vTask', karticky: 'vCards', zkouseni: 'vExam', tahak: 'vSheet', znacky: 'vSym', vice: 'vMore', tisk: 'vPrint', nastaveni: 'vSet' };
-const TITLES = { dnes: 'Dnes', karticky: 'Kartičky', zkouseni: 'Zkoušení', tahak: 'Tahák', znacky: 'Výkresové značky', vice: 'Více', tisk: 'Na tisk', nastaveni: 'Nastavení' };
+const TITLES = { dnes: 'Dnes', karticky: 'Kartičky', zkouseni: 'Zkoušení', tahak: 'Tahák', znacky: 'Výkresové značky', vice: 'Nástroje', tisk: 'Na tisk', nastaveni: 'Nastavení' };
+const RENDER = { dnes: () => renderHome(), karticky: () => renderCards(true), zkouseni: () => renderExamSetup(), tahak: () => renderSheet(), znacky: () => renderSymbols(), tisk: () => renderPrint(), nastaveni: () => renderSettings(), vice: () => renderMore() };
+const NAVOF = {};
+let sub = '';
 function route() {
-  const h = location.hash.slice(1), m = /^uloha-(\d{1,2})$/.exec(h);
-  if (m && bank[+m[1] - 1]) { view = 'uloha'; cur = +m[1]; } else view = h in VIEWS ? h : 'dnes';
-  for (const [k, id] of Object.entries(VIEWS)) $(id).hidden = k !== view;
-  const sub = ['tahak', 'znacky', 'tisk', 'nastaveni', 'vice'].includes(view);
-  for (const b of document.querySelectorAll('[data-view]')) { const on = b.dataset.view === view || (sub && b.dataset.view === 'vice'); if (on) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); }
+  const h = location.hash.slice(1), m = /^uloha-(\d{1,2})$/.exec(h), m2 = /^(okruh|projekt)-([a-z0-9]+)$/.exec(h);
+  if (m && bank[+m[1] - 1]) { view = 'uloha'; cur = +m[1]; }
+  else if (m2) { view = m2[1] === 'okruh' ? 'okruh' : 'projektkc'; sub = m2[2]; }
+  else view = h === 'nastroje' ? 'vice' : h in VIEWS ? h : 'dnes';
+  for (const id of new Set(Object.values(VIEWS))) $(id).hidden = VIEWS[view] !== id;
+  const top = NAVOF[view] || view, bottom = ['dnes', 'uloha', 'procvic', 'projekt'].includes(top) ? top : 'vice';
+  for (const b of document.querySelectorAll('[data-view]')) { const on = b.closest('.bnav') ? b.dataset.view === bottom : b.dataset.view === top; if (on) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); }
   for (const id of ['prev', 'next']) $(id).hidden = view !== 'uloha';
-  stopSpeak();
+  document.body.dataset.view = view;
+  stopSpeak(); leaveView(view);
   if (view !== 'zkouseni') { stopClock(); $('exSketchBox').innerHTML = ''; $('exRun').hidden = true; }
   if (view !== 'uloha') { $('sketch').innerHTML = ''; $('pDraw').innerHTML = ''; }
   if (view !== 'tisk') $('prList').innerHTML = '';
   if (view === 'uloha') render();
-  else { document.title = TITLES[view] + ' | Maturitní banka'; ({ dnes: renderHome, karticky: () => renderCards(true), zkouseni: renderExamSetup, tahak: renderSheet, znacky: renderSymbols, tisk: renderPrint, nastaveni: renderSettings, vice: () => {} })[view](); }
+  else { document.title = (TITLES[view] || 'Maturita SPS') + ' | Maturita SPS'; (RENDER[view] || (() => {}))(); }
   catalog();
 }
 const go = id => { if (bank[id - 1]) location.hash = 'uloha-' + id; };
@@ -2753,9 +3380,9 @@ function catalog() {
   const q = norm($('q').value);
   $('cat').innerHTML = topics.map(tp => {
     const items = bank.filter(b => b.topic === tp && (!q || String(b.id) === q || two(b.id) === q || norm(tp + ' ' + b.title + ' ' + b.task).includes(q)) &&
-      (filter === 'all' || (filter === 'todo' && !done[b.id]) || (filter === 'rev' && rev[b.id])));
+      (filter === 'all' || (filter === 'todo' && !done[b.id]) || (filter === 'rev' && rev[b.id]) || (filter === 'fav' && favs[b.id])));
     if (!items.length) return '';
-    return `<div class="grp"><b>${esc(tp)}</b>${items.map(b => `<a class="it" href="#uloha-${b.id}" ${view === 'uloha' && b.id === cur ? 'aria-current="page"' : ''}><span class="no">${two(b.id)}</span><span>${esc(b.title)}</span><span class="${done[b.id] ? 'ok' : 'rv'}">${done[b.id] ? '✓' : rev[b.id] ? '↻' : ''}</span></a>`).join('')}</div>`;
+    return `<div class="grp"><b>${esc(tp)}</b>${items.map(b => `<a class="it" href="#uloha-${b.id}" ${view === 'uloha' && b.id === cur ? 'aria-current="page"' : ''}><span class="no">${two(b.id)}</span><span>${esc(b.title)}</span><span class="${done[b.id] ? 'ok' : 'rv'}">${done[b.id] ? '✓' : rev[b.id] ? '↻' : favs[b.id] ? '☆' : ''}</span></a>`).join('')}</div>`;
   }).join('') || '<p class="note">Nic nenalezeno.</p>';
   $('prog').textContent = `Umím ${Object.values(done).filter(Boolean).length} / ${bank.length}`;
 }
@@ -2801,7 +3428,7 @@ function render() {
   $('facts').innerHTML = (X.u ? `<div class="fact"><b>Kontrola jednotek</b><span>${esc(X.u)}</span></div>` : '') + (X.r ? `<div class="fact"><b>Rozumná hodnota</b><span>${esc(X.r)}</span></div>` : '');
   for (const id of ['prev', 'prev2']) $(id).disabled = cur === 1;
   for (const id of ['next', 'next2']) $(id).disabled = cur === bank.length;
-  marks(); renderPractice(true); renderRelated(); mountDraw();
+  marks(); renderPractice(true); renderRelated(); mountDraw(); taskExtras();
   seen[cur] = Date.now(); store('mb-seen', seen); store('mb-last', cur);
   $('speak').hidden = !canSpeak;
   document.querySelector('[data-t=graf]').hidden = !models[cur];
@@ -2836,6 +3463,7 @@ function renderPractice(reset) {
   const v = pv || (pv = newValues(G)), rows = G.c(v), ans = rows.filter(r => r[3] && typeof r[1] === 'number');
   box.innerHTML = `<h3>Procvičit s jinými čísly</h3><p class="note" style="margin-top:-6px">Stejný postup jako v úloze, nová čísla. Výsledek zadej s přesností asi na 1 %.</p>
     <div class="pq">${esc(G.t(v))}</div>
+    ${opt('odhad') ? `<div class="pin2 est"><label for="pEst">Můj odhad: ${esc(ans[0][0])}</label><input id="pEst" inputmode="decimal" autocomplete="off" placeholder="řádově"><span class="u">${esc(ans[0][2])}</span><span class="mk"></span></div><p class="note" style="margin:4px 0 10px">Nejdřív odhadni řádovou velikost bez počítání, pak teprve počítej.</p>` : ''}
     <form id="pForm">${ans.map((r, i) => `<div class="pin2" data-i="${i}"><label for="pa${i}">${esc(r[0])}</label><input id="pa${i}" inputmode="decimal" autocomplete="off"><span class="u">${esc(r[2])}</span><span class="mk" aria-live="polite"></span></div>`).join('')}
     <div class="ctl" style="margin-top:12px"><button class="btn pri" type="submit">Zkontrolovat</button><button class="btn" type="button" id="pShow">Ukázat řešení</button><button class="btn" type="button" id="pNew">Nové zadání</button></div></form>
     <p class="verdict" id="pVerdict"></p><div class="psol" id="pSol"></div>`;
@@ -2853,6 +3481,10 @@ function renderPractice(reset) {
       const ok = Math.abs(u - r[1]) <= Math.max(0.011 * Math.abs(r[1]), 0.006);
       row.classList.add(ok ? 'good' : 'badr'); row.querySelector('.mk').textContent = ok ? '✓' : '✗'; if (!ok) wrong.add(i);
     });
+    if (empty !== ans.length) logStat('prakt', cur, ans.length - wrong.size, ans.length);
+    if ($('pEst') && $('pEst').value.trim()) { const e = parseFloat($('pEst').value.replace(/\s/g, '').replace(',', '.')), r0 = ans[0][1], q = e / r0, good = q >= 0.5 && q <= 2, row = $('pEst').closest('.pin2');
+      row.classList.remove('good', 'badr'); row.classList.add(good ? 'good' : 'badr'); row.querySelector('.mk').textContent = good ? '✓' : '✗';
+      if (!$('pEstMsg')) $('pVerdict').insertAdjacentHTML('beforebegin', '<p class="note" id="pEstMsg"></p>'); $('pEstMsg').textContent = isFinite(q) && q > 0 ? (good ? `Odhad sedí (do dvojnásobku přesného výsledku ${fmt(r0)}).` : `Odhad je ${q > 1 ? fmt(q) + '× větší' : fmt(1 / q) + '× menší'} než výsledek ${fmt(r0)} – zkontroluj jednotky a řád.`) : ''; }
     if (!wrong.size) { $('pVerdict').textContent = 'Všechno správně. Zkus další zadání.'; $('pVerdict').style.color = 'var(--ok)'; $('pSol').innerHTML = ''; }
     else if (empty === ans.length) { $('pVerdict').textContent = 'Nejdřív vyplň aspoň jeden výsledek.'; $('pVerdict').style.color = 'var(--mut)'; }
     else { $('pVerdict').textContent = `Správně ${ans.length - wrong.size} z ${ans.length}. Níže vidíš, kde se výsledek liší.`; $('pVerdict').style.color = 'var(--bad)'; showSol(wrong); }
@@ -2910,7 +3542,7 @@ function renderSheet() {
   if (sheetDone) return; sheetDone = true;
   $('tpl').innerHTML = sheet.template.map(([a, b]) => `<li><span><b>${esc(a)}</b>${esc(b)}</span></li>`).join('');
   $('areas').innerHTML = sheet.areas.map(([a, b, c]) => `<tr><td>${esc(a)}</td><td style="font-family:'IBM Plex Mono',monospace">${esc(b)}</td><td>${esc(c)}</td></tr>`).join('');
-  $('fgrid').innerHTML = sheet.groups.map(([g, list]) => `<div class="fcard"><h4>${esc(g)}</h4>${list.map(([nm, f, u, ts]) => `<div class="fx"><b>${esc(nm)}</b><code>${esc(f)}</code>${u ? `<small>${esc(u)}</small><br>` : ''}${ts.map(t => `<a href="#uloha-${t}">úloha ${two(t)}</a>`).join('')}</div>`).join('')}</div>`).join('');
+  $('fgrid').innerHTML = sheet.groups.map(([g, list]) => `<div class="fcard"><h4>${esc(g)}</h4>${list.map(([nm, f, u, ts]) => `<div class="fx"><b>${esc(nm)}</b><code>${esc(f)}</code>${u ? `<small>${esc(u)}</small><br>` : ''}${stChip(stref.sheet[nm])}${ts.map(t => `<a href="#uloha-${t}">úloha ${two(t)}</a>`).join('')}</div>`).join('')}</div>`).join('');
   $('units').innerHTML = sheet.units.map(([a, b]) => `<tr><td style="font-weight:600;white-space:nowrap">${esc(a)}</td><td>${esc(b)}</td></tr>`).join('');
   $('sanity').innerHTML = sheet.sanity.map(([a, b]) => `<tr><td style="font-weight:600">${esc(a)}</td><td>${esc(b)}</td></tr>`).join('');
 }
@@ -2945,6 +3577,7 @@ function tick() {
   $('exClock').classList.toggle('late', s < 0);
 }
 function rateExam(good) {
+  logStat('zkous', exId, good ? 1 : 0, 1);
   if (good) { exStats.good++; done[exId] = true; delete rev[exId]; } else { exStats.bad++; rev[exId] = true; }
   store('mb-exam', exStats); store('mb-done', done); store('mb-rev', rev);
   stopClock(); renderExamSetup(); catalog(); startExam();
@@ -2955,10 +3588,10 @@ const dayNo = (t = Date.now()) => { const d = new Date(t); return Math.floor((d 
 const todayStart = () => { const d = new Date(); d.setHours(0, 0, 0, 0); return +d; };
 function todayPlan() {
   let pl = load('mb-plan', null); const t = dayNo();
-  if (pl && pl.day === t) return pl.ids;
+  if (pl && pl.day === t && pl.ids.length === planSize()) return pl.ids;
   const score = id => rev[id] ? 0 : !seen[id] ? 1 : !done[id] ? 2 : 3;
   const hsh = id => ((id * 2654435761) ^ (t * 40503)) >>> 0;
-  const ids = bank.map(b => b.id).sort((a, b) => score(a) - score(b) || (seen[a] || 0) - (seen[b] || 0) || hsh(a) % 9973 - hsh(b) % 9973).slice(0, 5);
+  const ids = bank.map(b => b.id).sort((a, b) => score(a) - score(b) || (seen[a] || 0) - (seen[b] || 0) || hsh(a) % 9973 - hsh(b) % 9973).slice(0, planSize());
   store('mb-plan', { day: t, ids }); return ids;
 }
 function cardStats() { const t = dayNo(); let due = 0, nw = 0; terms.forEach((_, i) => { const s = cards[i]; if (!s) nw++; else if (s.due <= t) due++; }); return { due, nw }; }
@@ -2977,8 +3610,9 @@ function renderHome() {
   $('hBar').style.width = (n / bank.length * 100) + '%';
   const cs = cardStats(); $('hCards').textContent = `K zopakování ${cs.due}, nových ${cs.nw} z ${terms.length}.`;
   const last = load('mb-last', 1);
-  $('hQuick').innerHTML = [[`#uloha-${last}`, 'Pokračovat', `úloha ${two(last)}`], ['#zkouseni', 'Zkoušení', 'náhodná úloha na čas'], ['#karticky', 'Kvíz z pojmů', 'otázky s výběrem'], ['#tahak', 'Tahák', 'vzorce a jednotky'], ['#znacky', 'Značky', 'svary, drsnost, GPS']]
+  $('hQuick').innerHTML = [[`#uloha-${last}`, 'Pokračovat', `úloha ${two(last)}`], ['#okruhy', 'Okruhy SPS', 'převody, zdvihadla, písty…'], ['#projekt', 'Projekt', 'konstrukční cvičení KC01–04'], ['#simulace', 'Simulace maturity', 'losování a časomíra'], ['#karticky', 'Kartičky', 'pojmy k opakování']]
     .map(([hr, b, s]) => `<a href="${hr}"><b>${b}</b><span>${s}</span></a>`).join('');
+  homeExtras();
   $('hTopics').innerHTML = topics.map(tp => { const ids = bank.filter(b => b.topic === tp), k = ids.filter(b => done[b.id]).length;
     return `<div class="prow"><span>${esc(tp)}</span><span>${k} / ${ids.length}</span><div class="bar"><i style="width:${k / ids.length * 100}%"></i></div></div>`; }).join('');
 }
@@ -3018,7 +3652,7 @@ function quiz() {
   $('cBody').innerHTML = `<p class="note">Který pojem odpovídá popisu?</p><p class="qq">${esc(terms[i][1])}</p><div class="qopt">${opts.map(o => `<button data-o="${o}">${esc(terms[o][0])}</button>`).join('')}</div><div class="ctl" style="margin-top:12px"><button class="btn pri" id="qNext" hidden>Další otázka</button></div>`;
   for (const b of $('cBody').querySelectorAll('[data-o]')) b.onclick = () => {
     if ($('qNext').hidden === false) return;
-    const ok = +b.dataset.o === i; qScore[1]++; if (ok) qScore[0]++;
+    const ok = +b.dataset.o === i; qScore[1]++; if (ok) qScore[0]++; logStat('kviz', 0, ok ? 1 : 0, 1);
     b.classList.add(ok ? 'good' : 'badq'); $('cBody').querySelector(`[data-o="${i}"]`).classList.add('good');
     $('cInfo').textContent = `Správně ${qScore[0]} z ${qScore[1]}`; $('qNext').hidden = false; $('qNext').focus();
   };
@@ -3045,7 +3679,8 @@ function applyTheme(th) { if (th === 'auto') delete document.documentElement.dat
 function renderSettings() {
   const th = load('mb-theme', 'auto');
   for (const b of $('themeSeg').children) b.setAttribute('aria-pressed', String(b.dataset.th === th));
-  try { $('expTxt').value = btoa(unescape(encodeURIComponent(JSON.stringify({ v: 1, done, rev, cards, seen, exStats })))); } catch (e) { $('expTxt').value = ''; }
+  try { $('expTxt').value = btoa(unescape(encodeURIComponent(JSON.stringify({ v: 2, all: allState() })))); } catch (e) { $('expTxt').value = ''; }
+  settingsExtra();
   $('expMsg').textContent = ''; $('impMsg').textContent = ''; $('rstYes').hidden = true;
 }
 
@@ -3089,7 +3724,7 @@ function stopSpeak() { try { if (canSpeak) speechSynthesis.cancel(); } catch (e)
 
 // ---------- události ----------
 $('q').addEventListener('input', catalog);
-for (const [id, f] of [['fAll', 'all'], ['fTodo', 'todo'], ['fRev', 'rev']]) $(id).addEventListener('click', () => { filter = f; for (const x of ['fAll', 'fTodo', 'fRev']) $(x).setAttribute('aria-pressed', String(x === id)); catalog(); });
+for (const [id, f] of [['fAll', 'all'], ['fTodo', 'todo'], ['fRev', 'rev'], ['fFav', 'fav']]) $(id).addEventListener('click', () => { filter = f; for (const x of ['fAll', 'fTodo', 'fRev', 'fFav']) $(x).setAttribute('aria-pressed', String(x === id)); catalog(); });
 $('cat').addEventListener('click', e => { if (e.target.closest('a')) $('side').classList.remove('open'); });
 $('menu').addEventListener('click', () => $('side').classList.toggle('open'));
 for (const b of document.querySelectorAll('[data-view]')) b.addEventListener('click', () => {
@@ -3101,12 +3736,14 @@ $('cTopic').addEventListener('change', () => { qScore = [0, 0]; renderCards(true
 $('prTopic').addEventListener('change', renderPrint); $('prSk').addEventListener('change', renderPrint);
 for (const b of $('themeSeg').children) b.addEventListener('click', () => { store('mb-theme', b.dataset.th); applyTheme(b.dataset.th); renderSettings(); });
 $('expCopy').addEventListener('click', async () => { try { await navigator.clipboard.writeText($('expTxt').value); $('expMsg').textContent = 'Zkopírováno.'; } catch (e) { $('expTxt').select(); $('expMsg').textContent = 'Kód je označený – zkopíruj ho ručně.'; } });
-$('impBtn').addEventListener('click', () => { try { const d = JSON.parse(decodeURIComponent(escape(atob($('impTxt').value.trim())))); if (!d || d.v !== 1) throw 0;
-  done = d.done || {}; rev = d.rev || {}; cards = d.cards || {}; seen = d.seen || {}; exStats = d.exStats || { good: 0, bad: 0 };
-  store('mb-done', done); store('mb-rev', rev); store('mb-cards', cards); store('mb-seen', seen); store('mb-exam', exStats); localStorage.removeItem('mb-plan');
+$('impBtn').addEventListener('click', () => { try { const d = JSON.parse(decodeURIComponent(escape(atob($('impTxt').value.trim())))); if (!d || (d.v !== 1 && d.v !== 2)) throw 0;
+  if (d.v === 2) { for (const [k, v] of Object.entries(d.all || {})) if (/^mb-/.test(k) && typeof v === 'string') { try { localStorage.setItem(k, v); } catch (e) {} if (onStore) onStore(k); } reloadState(); }
+  else { done = d.done || {}; rev = d.rev || {}; cards = d.cards || {}; seen = d.seen || {}; exStats = d.exStats || { good: 0, bad: 0 };
+  store('mb-done', done); store('mb-rev', rev); store('mb-cards', cards); store('mb-seen', seen); store('mb-exam', exStats); }
+  try { localStorage.removeItem('mb-plan'); } catch (e) {}
   $('impMsg').textContent = 'Pokrok obnoven.'; catalog(); renderSettings(); $('impMsg').textContent = 'Pokrok obnoven.'; } catch (e) { $('impMsg').textContent = 'Kód není platný.'; } });
 $('rstBtn').addEventListener('click', () => { $('rstYes').hidden = false; });
-$('rstYes').addEventListener('click', () => { done = {}; rev = {}; cards = {}; seen = {}; exStats = { good: 0, bad: 0 }; for (const k of ['mb-done', 'mb-rev', 'mb-cards', 'mb-seen', 'mb-exam', 'mb-plan']) { try { localStorage.removeItem(k); } catch (e) {} } catalog(); renderSettings(); });
+$('rstYes').addEventListener('click', () => { done = {}; rev = {}; cards = {}; seen = {}; exStats = { good: 0, bad: 0 }; for (const k of Object.keys(allState())) { if (k !== 'mb-theme') { try { localStorage.removeItem(k); } catch (e) {} if (onStore) onStore(k); } } reloadState(); catalog(); renderSettings(); });
 $('speak').addEventListener('click', () => { try { if (speechSynthesis.speaking) { stopSpeak(); return; } const u = new SpeechSynthesisUtterance(extra[cur].o); u.lang = 'cs-CZ'; u.onend = () => { $('speak').textContent = 'Přečíst nahlas'; }; speechSynthesis.speak(u); $('speak').textContent = 'Zastavit čtení'; } catch (e) { $('speak').hidden = true; } });
 { let sx = 0, sy = 0, st = 0;
   $('vTask').addEventListener('touchstart', e => { st = 0; if (e.touches.length !== 1 || e.target.closest('.fig,canvas,input,select,textarea,.tabs,.calc,table,button,a,.pad')) return; st = Date.now(); sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
@@ -3129,6 +3766,688 @@ $('exStop').addEventListener('click', () => { stopClock(); $('exRun').hidden = t
 $('exGood').addEventListener('click', () => rateExam(true));
 $('exBad').addEventListener('click', () => rateExam(false));
 addEventListener('keydown', e => { if (view !== 'uloha' || e.target.matches('input,select,textarea') || e.target.closest('.tabs')) return; if (e.key === 'ArrowLeft') go(cur - 1); if (e.key === 'ArrowRight') go(cur + 1); });
+// ================= app2: rozšíření =================
+Object.assign(VIEWS, { procvic: 'vPrac', okruhy: 'vOkruhy', okruh: 'vOkruh', projekt: 'vProj', projektkc: 'vProjKC', simulace: 'vSim', chyba: 'vChyba', obracene: 'vObr', tabulky: 'vTab', prevodnik: 'vConv', statistiky: 'vStat', animace: 'vAnim', hledat: 'vFind', poznamky: 'vNotes' });
+Object.assign(TITLES, { procvic: 'Procvičování', okruhy: 'Okruhy SPS', okruh: 'Okruh', projekt: 'Projekt', projektkc: 'Projekt', simulace: 'Simulace maturity', chyba: 'Najdi chybu', obracene: 'Obrácené úlohy', tabulky: 'Strojnické tabulky', prevodnik: 'Převodník a kalkulačka', statistiky: 'Statistiky', animace: 'Animace', hledat: 'Hledat', poznamky: 'Poznámky a oblíbené' });
+Object.assign(NAVOF, { okruh: 'okruhy', projektkc: 'projekt', karticky: 'procvic', zkouseni: 'procvic', simulace: 'procvic', chyba: 'procvic', obracene: 'procvic', tahak: 'vice', znacky: 'vice', tisk: 'vice', tabulky: 'vice', prevodnik: 'vice', statistiky: 'vice', animace: 'vice', poznamky: 'vice' });
+Object.assign(RENDER, { procvic: () => renderPrac(), okruhy: () => renderOkruhy(), okruh: () => renderOkruh(), projekt: () => renderProj(), projektkc: () => renderKC(), simulace: () => renderSim(), chyba: () => renderChyba(true), obracene: () => renderObr(true), tabulky: () => renderTab(), prevodnik: () => renderConv(), statistiky: () => renderStat(), animace: () => renderAnim(), hledat: () => renderFind(), poznamky: () => renderNotes() });
+
+let O = load('mb-opt', {});
+const opt = k => !!O[k];
+const setOpt = (k, v) => { O[k] = v; store('mb-opt', O); };
+const BOOK = { ST1: 'ST1', V: 'Vávra' };
+function stChip(r, d) { if (!r) return ''; return `<span class="stc" title="${esc(stref.books[r[0]] || r[0])}">${BOOK[r[0]] || esc(r[0])} str. ${esc(r[1])}${d ? ` · ${esc(d)}` : ''}</span>`; }
+const rnd1 = a => a[Math.floor(Math.random() * a.length)];
+const shuffle = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const parseNum = s => { const t = String(s).replace(/[\s  ]/g, '').replace(',', '.'); return t === '' ? NaN : +t; };
+let anims = [];
+function stopAnims() { anims.forEach(f => f()); anims = []; }
+function leaveView(v) { stopAnims(); if (v !== 'simulace') simStop(); if (v !== 'uloha') dictStopAll(); }
+
+// ---------- statistiky ----------
+function logStat(kind, task, ok, total) { const s = load('mb-stats', []); s.push([dayNo(), kind, task, ok, total]); if (s.length > 1500) s.splice(0, s.length - 1500); store('mb-stats', s); }
+
+// ---------- stav a synchronizace ----------
+function allState() { const o = {}; try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (/^mb-/.test(k)) o[k] = localStorage.getItem(k); } } catch (e) {} return o; }
+function reloadState() {
+  done = load('mb-done', {}); rev = load('mb-rev', {}); cards = load('mb-cards', {}); seen = load('mb-seen', {}); exStats = load('mb-exam', { good: 0, bad: 0 }); favs = load('mb-fav', {}); O = load('mb-opt', {});
+  catalog();
+}
+const SKIP = new Set(['mb-plan', 'mb-tab', 'mb-mtime', 'mb-theme', 'mb-last']);
+let mtime = load('mb-mtime', {}), dbx = null, uid = null, syncT = null, syncFresh = false, syncState = 'off', syncAt = 0, pushing = false;
+onStore = k => { if (SKIP.has(k)) return; mtime[k] = Date.now(); try { localStorage.setItem('mb-mtime', JSON.stringify(mtime)); } catch (e) {} schedSync(); };
+function schedSync() { if (!dbx) return; clearTimeout(syncT); syncT = setTimeout(pushSync, 2500); }
+const stDoc = () => dbx.doc('data/users/' + uid + '/state');
+async function pushSync() {
+  if (!dbx || !syncFresh || pushing) { if (dbx && pushing) schedSync(); return; }
+  pushing = true; const all = allState(), d = {}, m = {};
+  for (const [k, t] of Object.entries(mtime)) { if (SKIP.has(k)) continue; m[k] = t; if (k in all) d[k] = all[k]; }
+  try { await stDoc().set({ v: 1, m, d }); syncState = 'on'; syncAt = Date.now(); } catch (e) { syncState = 'err'; }
+  pushing = false; syncUI();
+}
+function mergeRemote(r) {
+  if (!r || !r.m) return false; let ch = false;
+  for (const [k, t] of Object.entries(r.m)) {
+    if (SKIP.has(k) || !(t > (mtime[k] || 0))) continue;
+    try { if (r.d && k in r.d) localStorage.setItem(k, r.d[k]); else localStorage.removeItem(k); } catch (e) {}
+    mtime[k] = t; ch = true;
+  }
+  if (ch) { try { localStorage.setItem('mb-mtime', JSON.stringify(mtime)); } catch (e) {} }
+  return ch;
+}
+async function initSync() {
+  try {
+    if (!(window.claude && typeof claude.use === 'function')) return;
+    const [d, u] = await Promise.all([claude.use('db'), claude.use('user')]);
+    if (!d || !u) { syncState = 'none'; syncUI(); return; }
+    uid = await u.id(); if (!uid) { syncState = 'none'; syncUI(); return; }
+    dbx = d; syncState = 'wait'; syncUI();
+    const t = setTimeout(() => { if (!syncFresh) { syncState = 'slow'; syncUI(); } }, 10000);
+    stDoc().onSnapshot(snap => {
+      if (snap.metadata && snap.metadata.fromCache) return;
+      clearTimeout(t); const first = !syncFresh; syncFresh = true; syncState = 'on'; syncAt = Date.now();
+      const ch = snap.exists ? mergeRemote(snap.data()) : false;
+      if (ch) { reloadState(); const a = document.activeElement; if (!(a && a.matches('input,textarea,select'))) route(); }
+      const local = Object.keys(mtime).some(k => !SKIP.has(k) && (!snap.exists || !(snap.data().m || {})[k] || (snap.data().m || {})[k] < mtime[k]));
+      if (local || (first && !snap.exists)) schedSync();
+      syncUI();
+    }, () => { syncState = 'err'; syncUI(); });
+  } catch (e) { syncState = 'err'; syncUI(); }
+}
+function syncText() {
+  return { off: 'Synchronizace funguje, když aplikaci otevřeš přes Claude a jsi přihlášený. V nainstalované verzi přenášej pokrok zálohou níže.', none: 'Synchronizace tady není dostupná (aplikace není otevřená přes přihlášený Claude). Použij zálohu níže.', wait: 'Připojuji se…', slow: 'Spojení je pomalé – zkusím to dál.', err: 'Synchronizace se teď nepovedla, zkusím to znovu při další změně.', on: 'Zapnuto – pokrok, poznámky, kartičky i projekt se ukládají k tvému účtu Claude. Fotky náčrtů zůstávají jen v tomto zařízení.' }[syncState] + (syncAt && syncState === 'on' ? ` Naposledy ${new Date(syncAt).toLocaleTimeString('cs-CZ', { hour: '2-digit', minute: '2-digit' })}.` : '');
+}
+function syncUI() { const el = $('syncTxt'); if (el) el.textContent = syncText(); const d = $('syncDot'); if (d) d.dataset.s = syncState; }
+
+// ---------- schopnosti Claude (diktování, hodnocení, stahování) ----------
+let dict = null, samp = null, dl = null;
+(async () => { try { if (!(window.claude && typeof claude.use === 'function')) return;
+  const [a, b, c] = await Promise.all([claude.use('dictation'), claude.use('sample'), claude.use('downloads')]);
+  dict = a; samp = b; dl = c;
+  if (dict) { dict.onPartial(({ text }) => { if (dictTarget) dictTarget.dataset.partial = text; dictShow(); }); dict.onFinal(({ text }) => { if (dictTarget) { dictTarget.value = (dictTarget.value ? dictTarget.value.replace(/\s*$/, ' ') : '') + text; delete dictTarget.dataset.partial; dictTarget.dispatchEvent(new Event('input')); } dictShow(); });
+    dict.onState(({ state }) => { dictOn = state === 'listening'; dictShow(); }); }
+  if (view === 'uloha' && tab === 'moje') renderMine();
+} catch (e) {} })();
+initSync();
+let dictTarget = null, dictOn = false, mediaRec = null;
+function dictShow() { const b = $('dictBtn'); if (b) { b.textContent = dictOn ? '■ Zastavit diktování' : '🎤 Diktovat odpověď'; b.setAttribute('aria-pressed', String(dictOn)); } const p = $('dictPart'); if (p) p.textContent = dictTarget && dictTarget.dataset.partial ? '… ' + dictTarget.dataset.partial : ''; }
+function dictStopAll() { try { if (dict && dictOn) dict.stop().catch(() => {}); } catch (e) {} try { if (mediaRec && mediaRec.state === 'recording') mediaRec.stop(); } catch (e) {} }
+async function saveFile(name, text) {
+  if (dl) { try { await dl.save({ filename: name, data: text }); return 'Soubor je připravený ke stažení.'; } catch (e) { return e && e.code === 'declined' ? 'Stažení bylo zrušeno.' : 'Soubor se nepodařilo uložit.'; } }
+  try { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type: name.endsWith('.ics') ? 'text/calendar' : 'text/plain' })); a.download = name; document.body.append(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000); return 'Soubor se stahuje.'; } catch (e) { return 'Stahování tady nejde – zkopíruj text.'; }
+}
+async function copyText(t, msgEl) { try { await navigator.clipboard.writeText(t); msgEl.textContent = 'Zkopírováno – vlož do Excelu nebo Wordu.'; } catch (e) { msgEl.textContent = 'Kopírování tady nejde.'; } }
+
+// ---------- odpočet a velikost plánu ----------
+function daysLeft() { if (!opt('odpocet') || !O.datum) return null; const d = new Date(O.datum + 'T08:00'); if (isNaN(d)) return null; return Math.ceil((d - Date.now()) / 864e5); }
+function planSize() { const d = daysLeft(); if (d == null || d <= 0) return 5; const left = bank.filter(b => !done[b.id]).length + Object.values(rev).filter(Boolean).length; return Math.max(3, Math.min(10, Math.ceil(left / d))); }
+function homeExtras() {
+  const d = daysLeft(), box = $('hCount');
+  if (d == null) { box.innerHTML = opt('odpocetSkryt') ? '' : `<section class="sec"><p class="note" style="margin:0">Odpočet do maturity si můžeš zapnout v <a href="#nastaveni">Nastavení</a> (není povinný).</p></section>`; return; }
+  const left = bank.filter(b => !done[b.id]).length, okLeft = Object.keys(okruhy.topics).reduce((s, k) => s + okruhy.topics[k].cards.length - Object.values(load('mb-ocards', {})[k] || {}).filter(x => x >= 2).length, 0);
+  box.innerHTML = `<section class="sec"><div class="count"><span class="big">${d > 0 ? d : 0}</span><span>${d > 0 ? (d === 1 ? 'den' : d < 5 ? 'dny' : 'dní') + ' do maturity (' + esc(new Date(O.datum).toLocaleDateString('cs-CZ')) + ')' : 'Maturita je dnes nebo už proběhla.'}</span></div>
+    <p class="note" style="margin:6px 0 0">Zbývá ${left} úloh, které ještě neumíš, a ${okLeft} kartiček z okruhů. Denní plán je proto ${planSize()} úloh${planSize() < 5 ? 'y' : ''}.</p></section>`;
+}
+
+// ---------- hub Procvičit a Nástroje ----------
+function hub(list) { return `<div class="hub">${list.map(([h, b, s, i]) => `<a href="${h}"><b>${b}</b><span>${s}</span>${i ? `<i>${i}</i>` : ''}</a>`).join('')}</div>`; }
+function renderPrac() {
+  const cs = cardStats(), sims = load('mb-sim', []);
+  $('pracBody').innerHTML = `<section class="sec"><h3 class="hgrp">Úlohy z banky</h3>${hub([
+    ['#zkouseni', 'Zkoušení nanečisto', 'Náhodná úloha z banky, časomíra a skryté řešení.', `uměl/a ${exStats.good} · opakovat ${exStats.bad}`],
+    ['#simulace', 'Simulace maturity', 'Losování ze šesti okruhů, příprava a odpověď na čas.', sims.length ? `${sims.length}× vyzkoušeno` : ''],
+    ['#chyba', 'Najdi chybu', 'V postupu je jeden špatný výsledek – najdi ho.'],
+    ['#obracene', 'Obrácené úlohy', 'Známe výsledek, dopočítej chybějící vstup.'],
+    [`#uloha-${todayPlan()[0]}`, 'S jinými čísly', 'U každé výpočtové úlohy záložka „Procvičit“.']])}</section>
+    <section class="sec"><h3 class="hgrp">Pojmy</h3>${hub([
+    ['#karticky', 'Kartičky z banky', 'Pojmy k úlohám, opakování v intervalech.', `k opakování ${cs.due} · nových ${cs.nw}`],
+    ['#karticky', 'Kvíz', 'Ke kartičkám přepni nahoře na „Kvíz“.'],
+    ['#okruhy', 'Kartičky okruhů', 'Převody, zdvihadla, pístové stroje, mechanismy – zvlášť.']])}</section>
+    <section class="sec"><h3 class="hgrp">Volby</h3><label class="cb" style="display:flex;gap:10px;align-items:center;min-height:44px"><input type="checkbox" id="optOdhad" ${opt('odhad') ? 'checked' : ''} style="width:20px;height:20px;accent-color:var(--blue)"> Před výpočtem nejdřív odhadnout výsledek (v záložce Procvičit)</label></section>`;
+  $('optOdhad').onchange = e => setOpt('odhad', e.target.checked);
+}
+function renderMore() {
+  const nn = Object.values(load('mb-notes', {})).filter(Boolean).length, nf = Object.values(favs).filter(Boolean).length;
+  $('moreBody').innerHTML = `<section class="sec"><h3 class="hgrp">Učivo</h3>${hub([['#okruhy', 'Okruhy SPS', 'Převody, zdvihadla, pístové stroje, mechanismy.'], ['#projekt', 'Projekt', 'Konstrukční cvičení KC01–KC04.'], ['#uloha-' + load('mb-last', 1), 'Banka úloh', '50 úloh s postupem a náčrtem.']])}</section>
+  <section class="sec"><h3 class="hgrp">Pomůcky</h3>${hub([['#tahak', 'Tahák', 'Vzorce se stranou v tabulkách, jednotky, postup kontroly.'], ['#tabulky', 'Kde v tabulkách', 'Rejstřík stran v ST1 a ve Vávrovi.'], ['#znacky', 'Výkresové značky', 'Svary, drsnost, GPS, uložení, závity.'], ['#prevodnik', 'Převodník a kalkulačka', 'N·mm ↔ N·m, MPa, min⁻¹ ↔ rad/s…'], ['#animace', 'Animace', 'Klikový mechanismus, soukolí, kladkostroj…']])}</section>
+  <section class="sec"><h3 class="hgrp">Můj pokrok</h3>${hub([['#statistiky', 'Statistiky', 'Úspěšnost, aktivita, nejslabší úlohy.'], ['#poznamky', 'Poznámky a oblíbené', 'Moje poznámky k úlohám.', `${nf} oblíbených · ${nn} poznámek`]])}</section>
+  <section class="sec"><h3 class="hgrp">Ostatní</h3>${hub([['#hledat', 'Hledat', 'V celé aplikaci.'], ['#tisk', 'Na tisk', 'Všechny úlohy na jedné stránce.'], ['#nastaveni', 'Nastavení', 'Vzhled, odpočet, připomínky, synchronizace, záloha.']])}</section>`;
+}
+
+// ---------- úloha: tabulky, oblíbené, ústní seznam, Moje ----------
+const ORAL = ['Řekl/a jsem, k čemu součást slouží a kde se používá', 'Nakreslil/a jsem náčrt a popsal/a veličiny', 'Napsal/a jsem vzorec a řekl/a, proč platí', 'Dosadil/a jsem ve správných jednotkách', 'Okomentoval/a jsem výsledek (vyhovuje / nevyhovuje, je rozumný?)', 'Uvedl/a jsem, kde hodnotu najdu ve strojnických tabulkách', 'Zmínil/a jsem materiál, výrobu nebo montáž'];
+function taskExtras() {
+  const r = stref.task[cur] || [];
+  $('stBox').innerHTML = r.length ? `<div class="stbox"><b>Kde v tabulkách</b><ul>${r.map(([bk, p, d]) => `<li>${stChip([bk, p])} ${esc(d)}</li>`).join('')}</ul><a href="#tabulky" class="note">Celý rejstřík tabulek →</a></div>` : '';
+  favMark();
+  const oc = load('mb-oral', {}), st = oc[cur] || [];
+  $('oralCheck').innerHTML = `<details class="box" style="margin:14px 0"><summary>Kontrolní seznam ústní odpovědi (${st.filter(Boolean).length}/${ORAL.length})</summary><ul class="chk">${ORAL.map((t, i) => `<li><label><input type="checkbox" data-oc="${i}" ${st[i] ? 'checked' : ''}><span>${esc(t)}</span></label></li>`).join('')}</ul><button class="btn" id="ocReset" style="margin-top:8px">Odškrtat vše</button></details>`;
+  for (const c of $('oralCheck').querySelectorAll('[data-oc]')) c.onchange = () => { const a = load('mb-oral', {}); a[cur] = a[cur] || []; a[cur][+c.dataset.oc] = c.checked; store('mb-oral', a); $('oralCheck').querySelector('summary').textContent = `Kontrolní seznam ústní odpovědi (${a[cur].filter(Boolean).length}/${ORAL.length})`; };
+  $('ocReset').onclick = () => { const a = load('mb-oral', {}); delete a[cur]; store('mb-oral', a); taskExtras(); $('oralCheck').querySelector('details').open = true; };
+  renderMine();
+}
+function favMark() { $('fav').setAttribute('aria-pressed', String(!!favs[cur])); $('fav').textContent = favs[cur] ? '★ Oblíbená' : '☆ Oblíbená'; }
+$('fav').addEventListener('click', () => { if (favs[cur]) delete favs[cur]; else favs[cur] = true; store('mb-fav', favs); favMark(); catalog(); });
+
+// fotky náčrtů v IndexedDB
+const idb = (() => { let p = null; return () => p || (p = new Promise((res, rej) => { try { const r = indexedDB.open('mb-foto', 1); r.onupgradeneeded = () => r.result.createObjectStore('f'); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); } catch (e) { rej(e); } })); })();
+async function fotoGet(id) { try { const db = await idb(); return await new Promise(res => { const q = db.transaction('f').objectStore('f').get(id); q.onsuccess = () => res(q.result || null); q.onerror = () => res(null); }); } catch (e) { return null; } }
+async function fotoSet(id, v) { try { const db = await idb(); await new Promise((res, rej) => { const t = db.transaction('f', 'readwrite'); if (v) t.objectStore('f').put(v, id); else t.objectStore('f').delete(id); t.oncomplete = res; t.onerror = () => rej(t.error); }); return true; } catch (e) { return false; } }
+function shrink(file) { return new Promise((res, rej) => { const u = URL.createObjectURL(file), im = new Image(); im.onload = () => { const k = Math.min(1, 1400 / Math.max(im.width, im.height)), c = document.createElement('canvas'); c.width = Math.round(im.width * k); c.height = Math.round(im.height * k); c.getContext('2d').drawImage(im, 0, 0, c.width, c.height); URL.revokeObjectURL(u); res(c.toDataURL('image/jpeg', .82)); }; im.onerror = () => { URL.revokeObjectURL(u); rej(); }; im.src = u; }); }
+
+let noteT = null;
+function renderMine() {
+  const box = $('mine'); if (!box) return; const id = cur;
+  const notes = load('mb-notes', {}), ansd = load('mb-ans', {});
+  box.innerHTML = `<h3>Moje poznámka</h3><textarea id="myNote" style="min-height:110px;font-family:inherit;font-size:16px" placeholder="Co si chceš k úloze zapamatovat, kde jsi chyboval/a…">${esc(notes[id] || '')}</textarea><p class="note" id="noteMsg" style="margin:4px 0 0">Ukládá se automaticky.</p>
+   <h3 style="margin-top:22px">Fotka mého náčrtu</h3><p class="note" style="margin-top:-6px">Nakresli náčrt na papír, vyfoť ho a porovnej se vzorem. Fotka zůstává jen v tomto zařízení.</p>
+   <div class="ctl"><label class="btn" style="display:inline-flex;align-items:center">📷 Vyfotit / vybrat<input type="file" accept="image/*" capture="environment" id="fotoIn" hidden></label><button class="btn" id="fotoDel" hidden>Smazat fotku</button><span class="note" id="fotoMsg"></span></div>
+   <div class="twoc" id="fotoCmp" hidden><div class="fig photo"><b class="note">Můj náčrt</b><img id="fotoImg" alt="Můj náčrt"></div><div class="fig"><b class="note">Vzor</b><div id="fotoRef"></div></div></div>
+   <h3 style="margin-top:22px">Moje ústní odpověď</h3><p class="note" style="margin-top:-6px">Odpověz vlastními slovy – napiš ${dict ? 'nebo nadiktuj ' : ''}a porovnej se vzorem${samp ? ', případně si ji nech ohodnotit' : ''}.</p>
+   <div class="ctl">${dict ? '<button class="btn" id="dictBtn" aria-pressed="false">🎤 Diktovat odpověď</button>' : ''}${!dict && window.MediaRecorder ? '<button class="btn" id="recBtn">🎙 Nahrát hlas</button>' : ''}<button class="btn" id="ansCmp">Porovnat se vzorem</button>${samp ? '<button class="btn pri" id="ansEval">Ohodnotit odpověď (Claude)</button>' : ''}</div>
+   <p class="note" id="dictPart" aria-live="polite"></p><audio id="recAud" controls hidden style="width:100%;margin-bottom:8px"></audio>
+   <textarea id="myAns" style="min-height:130px;font-family:inherit;font-size:16px" placeholder="Tvoje odpověď…">${esc(ansd[id] || '')}</textarea>
+   <div id="ansOut" style="margin-top:12px"></div>`;
+  $('myNote').oninput = () => { clearTimeout(noteT); noteT = setTimeout(() => { const n = load('mb-notes', {}); const v = $('myNote').value.trim(); if (v) n[id] = $('myNote').value; else delete n[id]; store('mb-notes', n); $('noteMsg').textContent = 'Uloženo.'; }, 600); };
+  let ansT = null; $('myAns').oninput = () => { clearTimeout(ansT); ansT = setTimeout(() => { const n = load('mb-ans', {}); if ($('myAns').value.trim()) n[id] = $('myAns').value; else delete n[id]; store('mb-ans', n); }, 600); };
+  const showFoto = v => { $('fotoCmp').hidden = !v; $('fotoDel').hidden = !v; if (v) { $('fotoImg').src = v; $('fotoRef').innerHTML = sketches[id] || ''; } else { $('fotoImg').removeAttribute('src'); $('fotoRef').innerHTML = ''; } };
+  fotoGet(id).then(v => { if (cur === id && $('fotoImg')) showFoto(v); });
+  $('fotoIn').onchange = async e => { const f = e.target.files[0]; if (!f) return; $('fotoMsg').textContent = 'Zpracovávám…'; try { const v = await shrink(f); const ok = await fotoSet(id, v); showFoto(v); $('fotoMsg').textContent = ok ? 'Uloženo v zařízení.' : 'Zobrazeno, ale v tomto prohlížeči se nedá uložit.'; } catch (er) { $('fotoMsg').textContent = 'Obrázek se nepodařilo načíst.'; } e.target.value = ''; };
+  $('fotoDel').onclick = async () => { await fotoSet(id, null); showFoto(null); $('fotoMsg').textContent = 'Smazáno.'; };
+  $('ansCmp').onclick = () => { $('ansOut').innerHTML = `<div class="twoc"><div><b class="note">Moje odpověď</b><p class="oral" id="ao1" style="border-color:var(--blue)"></p></div><div><b class="note">Vzor</b><p class="oral" id="ao2"></p></div></div>`; $('ao1').textContent = $('myAns').value || '(zatím prázdné)'; $('ao2').textContent = extra[id].o; };
+  if ($('dictBtn')) { dictTarget = $('myAns'); $('dictBtn').onclick = () => { if (dictOn) { dict.stop().catch(() => {}); return; } dictTarget = $('myAns'); dict.start().catch(er => { $('dictPart').textContent = er && er.code === 'not_granted' ? 'Mikrofon není povolený – piš odpověď.' : 'Diktování se nespustilo.'; }); }; dictShow(); }
+  if ($('recBtn')) $('recBtn').onclick = async () => {
+    if (mediaRec && mediaRec.state === 'recording') { mediaRec.stop(); return; }
+    try { const st = await navigator.mediaDevices.getUserMedia({ audio: true }), ch = []; mediaRec = new MediaRecorder(st);
+      mediaRec.ondataavailable = e => ch.push(e.data); mediaRec.onstop = () => { st.getTracks().forEach(t => t.stop()); const a = $('recAud'); if (a) { a.src = URL.createObjectURL(new Blob(ch, { type: mediaRec.mimeType })); a.hidden = false; } if ($('recBtn')) $('recBtn').textContent = '🎙 Nahrát znovu'; };
+      mediaRec.start(); $('recBtn').textContent = '■ Zastavit nahrávání'; $('dictPart').textContent = 'Nahrávám – odpovídej nahlas, pak si nahrávku pusť a porovnej se vzorem.';
+    } catch (er) { $('dictPart').textContent = 'Mikrofon tady není dostupný – napiš odpověď.'; }
+  };
+  if ($('ansEval')) $('ansEval').onclick = async () => {
+    const a = $('myAns').value.trim(); if (a.length < 20) { $('ansOut').innerHTML = '<p class="note">Napiš nebo nadiktuj nejdřív aspoň pár vět.</p>'; return; }
+    const b = bank[id - 1]; $('ansOut').innerHTML = '<p class="oral" id="evOut">Hodnotím…</p>'; $('ansEval').disabled = true;
+    try {
+      const r = await samp(`Jsi zkoušející u maturity z předmětu Stavba a provoz strojů na střední průmyslové škole strojní. Ohodnoť ústní odpověď studenta česky, věcně a povzbudivě.\n\nZadání úlohy: ${b.task}\n\nVzorové řešení: ${b.solution}\n\nVzorová ústní odpověď: ${extra[id].o}\n\nOdpověď studenta: ${a}\n\nNapiš: 1) co je dobře, 2) co chybí nebo je špatně (fyzikálně, jednotky, pojmy), 3) známku 1–5 jako u maturity. Nejvýš 130 slov, prostý text bez formátování.`, { onText: ({ text }) => { const o = $('evOut'); if (o) o.textContent = text; }, modelTier: 'quick', cache: false });
+      if ($('evOut')) $('evOut').textContent = r.text;
+    } catch (er) { if ($('evOut')) $('evOut').textContent = er && er.code === 'rate_limited' ? 'Teď je moc dotazů, zkus to za chvíli.' : 'Hodnocení se teď nepovedlo.'; }
+    if ($('ansEval')) $('ansEval').disabled = false;
+  };
+}
+
+// ---------- nastavení: volitelné funkce, připomínky, synchronizace ----------
+const DNY = ['Po', 'Út', 'St', 'Čt', 'Pá', 'So', 'Ne'], ICSD = ['MO', 'TU', 'WE', 'TH', 'FR', 'SA', 'SU'];
+function settingsExtra() {
+  const pd = O.pdny || [0, 1, 2, 3, 4];
+  $('setExtra').innerHTML = `<section class="sec"><h3>Synchronizace</h3><p style="margin:0;display:flex;gap:10px;align-items:flex-start"><span id="syncDot" class="sdot"></span><span id="syncTxt"></span></p></section>
+  <section class="sec"><h3>Volitelné funkce</h3>
+    <ul class="chk">
+      <li><label><input type="checkbox" id="oOdp" ${opt('odpocet') ? 'checked' : ''}><span><b>Odpočet do maturity</b><br><span class="note">Na stránce Dnes ukáže počet dní a podle toho upraví, kolik úloh denně opakovat.</span></span></label>
+        <div class="row" style="padding:0 0 10px 30px"><label for="oDat">Datum maturity</label><input type="date" id="oDat" value="${esc(O.datum || '')}" ${opt('odpocet') ? '' : 'disabled'} style="min-height:44px;border:1px solid var(--line);border-radius:8px;padding:0 10px;background:var(--paper)"></div></li>
+      <li><label><input type="checkbox" id="oOdh" ${opt('odhad') ? 'checked' : ''}><span><b>Odhad před výpočtem</b><br><span class="note">V záložce Procvičit nejdřív odhadneš řád výsledku.</span></span></label></li>
+      <li><label><input type="checkbox" id="oHint" ${opt('odpocetSkryt') ? '' : 'checked'}><span><b>Ukazovat tipy na Dnes</b><br><span class="note">Krátké upozornění na odpočet, když je vypnutý.</span></span></label></li>
+    </ul></section>
+  <section class="sec"><h3>Připomínky (volitelné)</h3>
+    <label class="cb" style="display:flex;gap:10px;align-items:center;min-height:44px"><input type="checkbox" id="oPri" ${opt('pripom') ? 'checked' : ''} style="width:20px;height:20px;accent-color:var(--blue)"> Chci připomínky do kalendáře</label>
+    <div id="priBox" ${opt('pripom') ? '' : 'hidden'}>
+      <p class="note">Aplikace sama upozornění posílat nemůže. Stáhneš si soubor .ics, otevřeš ho v telefonu a kalendář tě pak bude každý zvolený den upozorňovat.</p>
+      <div class="row"><label for="oCas">Čas</label><input type="time" id="oCas" value="${esc(O.pcas || '17:00')}" style="min-height:44px;border:1px solid var(--line);border-radius:8px;padding:0 10px;background:var(--paper)"></div>
+      <div class="tops" style="margin:10px 0">${DNY.map((d, i) => `<label><input type="checkbox" data-den="${i}" ${pd.includes(i) ? 'checked' : ''}>${d}</label>`).join('')}</div>
+      <div class="ctl"><button class="btn pri" id="icsBtn">Stáhnout připomínky (.ics)</button><span class="note" id="icsMsg"></span></div>
+    </div></section>`;
+  syncUI();
+  $('oOdp').onchange = e => { setOpt('odpocet', e.target.checked); $('oDat').disabled = !e.target.checked; try { localStorage.removeItem('mb-plan'); } catch (er) {} };
+  $('oDat').onchange = e => { setOpt('datum', e.target.value); try { localStorage.removeItem('mb-plan'); } catch (er) {} };
+  $('oOdh').onchange = e => setOpt('odhad', e.target.checked);
+  $('oHint').onchange = e => setOpt('odpocetSkryt', !e.target.checked);
+  $('oPri').onchange = e => { setOpt('pripom', e.target.checked); $('priBox').hidden = !e.target.checked; };
+  $('oCas').onchange = e => setOpt('pcas', e.target.value);
+  for (const c of $('priBox').querySelectorAll('[data-den]')) c.onchange = () => setOpt('pdny', [...$('priBox').querySelectorAll('[data-den]:checked')].map(x => +x.dataset.den));
+  $('icsBtn').onclick = async () => {
+    const days = O.pdny || [0, 1, 2, 3, 4]; if (!days.length) { $('icsMsg').textContent = 'Vyber aspoň jeden den.'; return; }
+    const [hh, mm] = (O.pcas || '17:00').split(':'), now = new Date(), p2 = x => String(x).padStart(2, '0');
+    const start = `${now.getFullYear()}${p2(now.getMonth() + 1)}${p2(now.getDate())}T${p2(hh)}${p2(mm)}00`;
+    const stamp = now.toISOString().replace(/[-:]/g, '').replace(/\.\d+/, '');
+    const until = opt('odpocet') && O.datum ? ';UNTIL=' + O.datum.replace(/-/g, '') + 'T235959' : '';
+    const ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Maturita SPS//CS', 'CALSCALE:GREGORIAN', 'BEGIN:VEVENT', 'UID:maturita-sps-' + Date.now() + '@aplikace', 'DTSTAMP:' + stamp, 'DTSTART:' + start, 'DURATION:PT30M',
+      `RRULE:FREQ=WEEKLY;BYDAY=${days.map(d => ICSD[d]).join(',')}${until}`, 'SUMMARY:Maturita SPS – procvičování', 'DESCRIPTION:Otevři aplikaci Maturita SPS a projdi plán na dnes.', 'BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:Maturita SPS – procvičování', 'TRIGGER:PT0M', 'END:VALARM', 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
+    $('icsMsg').textContent = await saveFile('maturita-pripominky.ics', ics);
+  };
+}
+
+// ---------- okruhy SPS ----------
+const OKK = ['prevody', 'zdvihadla', 'pistove', 'mechanismy'];
+function okProg(k) { const T = okruhy.topics[k], c = load('mb-ocards', {})[k] || {}; return [Object.values(c).filter(x => x >= 2).length, T.cards.length]; }
+function renderOkruhy() {
+  $('okBody').innerHTML = `<section class="sec"><h3>Šest okruhů profilové zkoušky SPS</h3><p class="note" style="margin-top:-6px">Okruhy 1 a 2 pokrývá banka 50 úloh. Okruhy 3–6 jsou tady samostatně.</p>
+    <div class="hub">${okruhy.themes.map(([no, nm, key, ids]) => {
+      if (key === 'banka') return `<a href="#uloha-${ids[0]}"><b>${no}. ${esc(nm)}</b><span>V bance úloh: ${ids.length} úloh (${ids.map(two).slice(0, 6).join(', ')}${ids.length > 6 ? '…' : ''}).</span><i>otevřít banku →</i></a>`;
+      const [a, b] = okProg(key); return `<a href="#okruh-${key}"><b>${no}. ${esc(nm)}</b><span>${esc(okruhy.topics[key].intro.split('. ')[0])}.</span><i>kartičky ${a} / ${b}</i></a>`;
+    }).join('')}</div></section>
+    <section class="sec"><div class="warnbox" style="margin:0">Okruhy <b>Převody</b> a <b>Kinematické mechanismy</b> nejsou v učebnicích, které jsi poslal – jsou sestavené ze strojnických tabulek a běžné látky SPŠ. Porovnej je se sešitem. <b>Zdvihadla</b> a <b>Prvky pístových strojů</b> jsou podle tvé učebnice (kap. 6 a 8).</div></section>`;
+}
+function renderOkruh() {
+  const k = OKK.includes(sub) ? sub : 'prevody', T = okruhy.topics[k], i = OKK.indexOf(k), th = okruhy.themes.find(t => t[2] === k);
+  document.title = T.title + ' | Maturita SPS';
+  $('okrArt').innerHTML = `<header><p class="meta" style="margin:0;color:var(--blue);font-weight:600;font-size:14px"><a href="#okruhy" style="color:inherit">Okruhy SPS</a> · okruh ${T.no}</p><h2>${esc(T.title)}</h2><p>${esc(T.intro)}</p></header>
+    <nav class="jump" id="okJump"><a href="#" data-go="ok-v">Výklad</a><a href="#" data-go="ok-a">Animace</a><a href="#" data-go="ok-f">Vzorce</a><a href="#" data-go="ok-k">Kartičky</a><a href="#" data-go="ok-q">Otázky</a></nav>
+    <section class="sec" id="ok-v"><div class="warnbox">${esc(T.src)}</div>${T.sec.map(([h, li]) => `<h3>${esc(h)}</h3><ul style="margin:0 0 16px;padding-left:20px;max-width:80ch">${li.map(x => `<li style="margin-bottom:6px">${esc(x)}</li>`).join('')}</ul>`).join('')}</section>
+    <section class="sec" id="ok-a"><h3>Animace</h3><div id="okAnim"></div></section>
+    <section class="sec" id="ok-f"><h3>Vzorce</h3><div class="fgrid"><div class="fcard">${T.f.map(([nm, f, u, r]) => `<div class="fx"><b>${esc(nm)}</b><code>${esc(f)}</code>${u ? `<small>${esc(u)}</small><br>` : ''}${stChip(r)}</div>`).join('')}</div></div></section>
+    <section class="sec" id="ok-k"><h3>Kartičky okruhu</h3><p class="note" style="margin-top:-6px">Samostatný balíček – nemíchá se s kartičkami z banky.</p><div id="okCards"></div></section>
+    <section class="sec" id="ok-q"><h3>Otázky ke zkoušení</h3>${T.q.map(([q, a]) => `<details class="box"><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}
+      ${th[3].length ? `<h4>Související úlohy v bance</h4><div class="tch">${th[3].map(x => `<a class="tchip" href="#uloha-${x}" title="${esc(bank[x - 1].title)}">${two(x)}</a>`).join('')}</div>` : ''}</section>
+    <div class="foot"><a class="btn" href="#okruh-${OKK[(i + 3) % 4]}" style="display:inline-flex;align-items:center;text-decoration:none;color:inherit">← ${esc(okruhy.topics[OKK[(i + 3) % 4]].title)}</a><a class="btn" href="#okruh-${OKK[(i + 1) % 4]}" style="display:inline-flex;align-items:center;text-decoration:none;color:inherit">${esc(okruhy.topics[OKK[(i + 1) % 4]].title)} →</a></div>`;
+  $('okJump').onclick = e => { const a = e.target.closest('a'); if (!a) return; e.preventDefault(); $(a.dataset.go).scrollIntoView({ block: 'start', behavior: 'smooth' }); };
+  mountAnim($('okAnim'), T.anim === 'crank' && k === 'mechanismy' ? 'crank' : T.anim);
+  if (k === 'pistove') { $('okAnim').insertAdjacentHTML('beforeend', '<p class="note">Píst (vpravo) koná vratný pohyb, ojnice ho spojuje s klikou. V úvratích je rychlost pístu nulová.</p>'); }
+  okCards(k, null);
+}
+let okQ = [], okFlip = false;
+function okCards(k, rebuild) {
+  const T = okruhy.topics[k], all = load('mb-ocards', {}), st = all[k] || {};
+  if (rebuild !== false) { okQ = T.cards.map((_, i) => i).filter(i => (st[i] || 0) < 2); okFlip = false; }
+  const [a, b] = okProg(k), box = $('okCards');
+  if (!okQ.length) { box.innerHTML = `<p>Všech ${b} kartiček umíš. 👍</p><button class="btn" id="okAgain">Projít znovu</button>`; $('okAgain').onclick = () => { okQ = shuffle(T.cards.map((_, i) => i)); okFlip = false; okCards(k, false); }; return; }
+  const i = okQ[0], [tm, df] = T.cards[i];
+  box.innerHTML = `<p class="note">Umíš ${a} z ${b} · ve frontě ${okQ.length}</p><div class="card${okFlip ? ' back' : ''}" id="okCard" role="button" tabindex="0" aria-label="Otočit kartičku"><span class="ctop">${esc(T.title)}</span><b>${esc(tm)}</b>${okFlip ? `<p class="def">${esc(df)}</p>` : '<span class="hint">Řekni si definici a klepni pro otočení</span>'}</div>${okFlip ? '<div class="cbtns"><button class="btn rev" id="okBad">Ještě ne</button><button class="btn knew" id="okGood" aria-pressed="true">Umím</button></div>' : ''}`;
+  const flip = () => { okFlip = !okFlip; okCards(k, false); };
+  $('okCard').onclick = flip; $('okCard').onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); flip(); } };
+  const rate = good => { const all2 = load('mb-ocards', {}); all2[k] = all2[k] || {}; all2[k][i] = good ? (all2[k][i] || 0) + 1 : 0; store('mb-ocards', all2); logStat('okruh', k, good ? 1 : 0, 1); okQ.shift(); if (!good || all2[k][i] < 2) okQ.push(i); okFlip = false; okCards(k, false); };
+  if (okFlip) { $('okGood').onclick = () => rate(true); $('okBad').onclick = () => rate(false); }
+}
+
+// ---------- animace ----------
+const ANIMS = [['crank', 'Klikový mechanismus', 'Poloha, rychlost a zrychlení pístu podle úhlu kliky.'], ['gears', 'Ozubené soukolí', 'Převodový poměr i = z₂/z₁: menší kolo se točí rychleji.'], ['pulley', 'Kladkostroj', 'Víc nosných průřezů lana = menší síla, ale delší dráha lana.'], ['bearing', 'Zatížení kroužků ložiska', 'Obvodové a bodové zatížení – který kroužek bude uložen pevně.'], ['thread', 'Rozvinutí závitu', 'Úhel stoupání γ a samosvornost.']];
+function renderAnim() { $('animBody').innerHTML = ANIMS.map(([k, t, d]) => `<section class="sec"><h3>${t}</h3><p class="note" style="margin-top:-6px">${d}</p><div data-anim="${k}"></div></section>`).join(''); for (const el of $('animBody').querySelectorAll('[data-anim]')) mountAnim(el, el.dataset.anim); }
+function cssCol(v) { const s = document.createElement('span'); s.style.color = `var(--${v})`; document.body.append(s); const c = getComputedStyle(s).color; s.remove(); return c; }
+function mountAnim(el, key) {
+  const def = { crank: [['lam', 'λ = r / l', .2, .45, .01, .3], ['spd', 'Rychlost', .2, 2, .1, 1]], gears: [['z1', 'z₁ (pastorek)', 10, 40, 1, 17], ['z2', 'z₂ (kolo)', 10, 60, 1, 34]], pulley: [['n', 'Nosné průřezy n', 2, 6, 2, 4], ['Q', 'Břemeno Q [kN]', 1, 20, 1, 10]], bearing: [['spd', 'Rychlost', .2, 2, .1, 1]], thread: [['P', 'Stoupání Ph [mm]', 1, 12, .5, 5], ['d2', 'd₂ [mm]', 10, 50, .5, 21.5], ['f', 'Součinitel tření f', .05, .2, .01, .1]] }[key];
+  el.innerHTML = `<canvas class="anim" height="300"></canvas><div class="anv" style="margin:8px 0"></div>${def.map(([k, l, a, b, s, v]) => `<div class="sline"><label for="an-${key}-${k}">${l}</label><input type="range" id="an-${key}-${k}" data-k="${k}" min="${a}" max="${b}" step="${s}" value="${v}"><output>${v}</output></div>`).join('')}<div class="ctl" style="margin-top:8px"><button class="btn" data-pp>⏸ Pauza</button></div>`;
+  const cv = el.querySelector('canvas'), out = el.querySelector('.anv'), P = {}; let run = !matchMedia('(prefers-reduced-motion: reduce)').matches, t = 0, last = 0, raf = 0;
+  for (const r of el.querySelectorAll('input')) { P[r.dataset.k] = +r.value; r.oninput = () => { P[r.dataset.k] = +r.value; r.nextElementSibling.textContent = r.value; if (!run) draw(); }; }
+  const pp = el.querySelector('[data-pp]'); pp.textContent = run ? '⏸ Pauza' : '▶ Spustit'; pp.onclick = () => { run = !run; pp.textContent = run ? '⏸ Pauza' : '▶ Spustit'; if (run) { last = 0; raf = requestAnimationFrame(loop); } };
+  const C = { ink: cssCol('ink'), mut: cssCol('mut'), f: cssCol('f'), z: cssCol('z'), k: cssCol('k'), fill: cssCol('fill'), fill2: cssCol('fill2'), n: cssCol('n'), paper: cssCol('paper') };
+  let g, W, H;
+  function size() { const dpr = Math.min(devicePixelRatio || 1, 2); W = cv.clientWidth || 600; H = Math.round(Math.min(320, Math.max(220, W * .5))); cv.width = W * dpr; cv.height = H * dpr; cv.style.height = H + 'px'; g = cv.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0); }
+  const L = (x1, y1, x2, y2, c, w) => { g.strokeStyle = c; g.lineWidth = w || 2; g.beginPath(); g.moveTo(x1, y1); g.lineTo(x2, y2); g.stroke(); };
+  const Ci = (x, y, r, fc, sc) => { g.beginPath(); g.arc(x, y, r, 0, 7); if (fc) { g.fillStyle = fc; g.fill(); } if (sc) { g.strokeStyle = sc; g.lineWidth = 2; g.stroke(); } };
+  const T = (s, x, y, c, al) => { g.fillStyle = c || C.ink; g.font = '600 13px "IBM Plex Sans",sans-serif'; g.textAlign = al || 'left'; g.fillText(s, x, y); };
+  const arrow = (x1, y1, x2, y2, c) => { L(x1, y1, x2, y2, c, 3); const a = Math.atan2(y2 - y1, x2 - x1); g.fillStyle = c; g.beginPath(); g.moveTo(x2, y2); g.lineTo(x2 - 11 * Math.cos(a - .4), y2 - 11 * Math.sin(a - .4)); g.lineTo(x2 - 11 * Math.cos(a + .4), y2 - 11 * Math.sin(a + .4)); g.fill(); };
+  const f2 = x => new Intl.NumberFormat('cs-CZ', { maximumFractionDigits: 2 }).format(x);
+  function draw() {
+    g.clearRect(0, 0, W, H);
+    if (key === 'crank') {
+      const lam = P.lam, phi = t * 1.6, cx = W * .22, cy = H * .48, r = Math.min(H * .28, W * .12), l = r / lam, sc = Math.min(1, (W * .7) / (r + l + 40)), rr = r * sc, ll = l * sc;
+      const ax = cx + rr * Math.cos(phi), ay = cy - rr * Math.sin(phi), px = ax + Math.sqrt(ll * ll - (ay - cy) ** 2);
+      g.setLineDash([12, 3, 2, 3]); L(cx - rr - 20, cy, Math.min(W - 10, cx + rr + ll + 60), cy, C.mut, 1); g.setLineDash([]);
+      g.strokeStyle = C.mut; g.setLineDash([4, 4]); Ci(cx, cy, rr, null, C.mut); g.setLineDash([]);
+      g.fillStyle = C.fill; g.fillRect(cx + ll - rr - 10, cy - 26, 2 * rr + 60, 52); g.strokeStyle = C.ink; g.lineWidth = 1.5; g.strokeRect(cx + ll - rr - 10, cy - 26, 2 * rr + 60, 52);
+      g.fillStyle = C.fill2; g.fillRect(px - 16, cy - 22, 32, 44); g.strokeRect(px - 16, cy - 22, 32, 44);
+      L(cx, cy, ax, ay, C.ink, 6); L(ax, ay, px, cy, C.z, 4); Ci(cx, cy, 6, C.ink); Ci(ax, ay, 5, C.paper, C.ink); Ci(px, cy, 5, C.paper, C.ink);
+      const x = (1 - Math.cos(phi)) + lam / 2 * Math.sin(phi) ** 2, v = Math.sin(phi) + lam / 2 * Math.sin(2 * phi), a = Math.cos(phi) + lam * Math.cos(2 * phi);
+      arrow(px, cy - 34, px + (-v) * 40, cy - 34, C.f);
+      T('klika r', cx - 20, cy + rr + 22, C.ink, 'center'); T('ojnice l', (ax + px) / 2, Math.min(ay, cy) - 10, C.z, 'center'); T('píst', px, cy + 42, C.ink, 'center');
+      const gx = W * .62, gw = W * .34, gy = H * .1, gh = H * .32; if (W > 520) { g.strokeStyle = C.mut; g.lineWidth = 1; g.strokeRect(gx, gy, gw, gh); L(gx, gy + gh / 2, gx + gw, gy + gh / 2, C.mut, .5);
+        g.strokeStyle = C.k; g.lineWidth = 2; g.beginPath(); for (let i = 0; i <= 100; i++) { const p = i / 100 * 2 * Math.PI, vv = Math.sin(p) + lam / 2 * Math.sin(2 * p), X = gx + i / 100 * gw, Y = gy + gh / 2 - vv * gh / 2.6; i ? g.lineTo(X, Y) : g.moveTo(X, Y); } g.stroke();
+        const pm = ((phi % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI); Ci(gx + pm / (2 * Math.PI) * gw, gy + gh / 2 - v * gh / 2.6, 4, C.f); T('v/(rω) podle φ', gx + 4, gy - 4, C.k); }
+      const dg = Math.round(((phi * 180 / Math.PI) % 360 + 360) % 360);
+      out.textContent = `φ = ${dg}°   x/r = ${f2(x)}   v/(rω) = ${f2(v)}   a/(rω²) = ${f2(a)}   zdvih = 2r`;
+    } else if (key === 'gears') {
+      const z1 = P.z1, z2 = P.z2, m = Math.min((W * .8) / (z1 + z2 + 4), (H * .85) / (z2 + 2)), r1 = z1 * m / 2, r2 = z2 * m / 2, cy = H / 2, x1 = W / 2 - (r1 + r2) / 2, x2 = x1 + r1 + r2;
+      const gear = (x, y, z, r, rot, fc) => { g.beginPath(); for (let i = 0; i < z; i++) { const a0 = rot + i * 2 * Math.PI / z, p = 2 * Math.PI / z; const pts = [[r - 1.25 * m, a0], [r + m, a0 + p * .15], [r + m, a0 + p * .4], [r - 1.25 * m, a0 + p * .55]]; pts.forEach(([rr, a], j) => { const X = x + rr * Math.cos(a), Y = y + rr * Math.sin(a); i === 0 && j === 0 ? g.moveTo(X, Y) : g.lineTo(X, Y); }); g.arc(x, y, r - 1.25 * m, a0 + p * .55, a0 + p, false); } g.closePath(); g.fillStyle = fc; g.fill(); g.strokeStyle = C.ink; g.lineWidth = 1.2; g.stroke(); Ci(x, y, Math.max(4, r * .18), C.paper, C.ink); L(x, y, x + (r * .7) * Math.cos(rot), y + (r * .7) * Math.sin(rot), C.f, 3); };
+      const w1 = t * 1.2, w2 = -w1 * z1 / z2 + Math.PI / z2 + Math.PI;
+      gear(x1, cy, z1, r1, w1, C.fill2); gear(x2, cy, z2, r2, w2, C.fill);
+      out.textContent = `i = z₂/z₁ = ${z2}/${z1} = ${f2(z2 / z1)}   při n₁ = 1000 min⁻¹ je n₂ = ${f2(1000 * z1 / z2)} min⁻¹   Mk₂ ≈ ${f2(z2 / z1)}·Mk₁ (bez ztrát)`;
+    } else if (key === 'pulley') {
+      const n = P.n, h = (Math.sin(t * .8) + 1) / 2, k = n / 2, top = 30, R = Math.min(22, W / (6 * k + 6)), lowY = H - 70 - h * (H * .3), cx = W * .4;
+      L(cx - k * 3 * R - 20, top - 10, cx + k * 3 * R + 20, top - 10, C.ink, 4);
+      for (let i = 0; i < k; i++) { const x = cx + (i - (k - 1) / 2) * 3 * R; Ci(x, top + R, R, C.fill2, C.ink); Ci(x, lowY, R, C.fill, C.ink); L(x - R, top + R, x - R, lowY, C.z, 2); L(x + R, top + R, x + R, lowY, C.z, 2); }
+      const fx = cx + ((k - 1) / 2) * 3 * R + R; L(fx, top + R, fx + 40, top + R, C.z, 2); L(fx + 40, top + R, fx + 40, H - 30 + 0, C.z, 2);
+      arrow(fx + 40, H - 60, fx + 40, H - 18, C.f); T('F = Q/(n·η)', fx + 50, H - 30, C.f);
+      g.fillStyle = C.fill2; g.fillRect(cx - 34, lowY + R + 18, 68, 34); g.strokeStyle = C.ink; g.strokeRect(cx - 34, lowY + R + 18, 68, 34); L(cx, lowY, cx, lowY + R + 18, C.ink, 2); T('Q', cx, lowY + R + 41, C.ink, 'center');
+      const eta = Math.pow(.96, n); out.textContent = `n = ${n} nosných průřezů   F = Q/(n·η) = ${f2(P.Q)}/(${n}·${f2(eta)}) = ${f2(P.Q / (n * eta))} kN   lano vytáhneš o s = n·h = ${n}·h`;
+    } else if (key === 'bearing') {
+      const a = t * 1.4, pan = (x, rotLoad, title) => { const cy = H / 2 + 10, Ro = Math.min(W * .18, H * .36), Ri = Ro * .55, rb = (Ro - Ri) * .32, rm = (Ro + Ri) / 2;
+        Ci(x, cy, Ro, C.fill, C.ink); Ci(x, cy, Ro - rb * 1.3, C.paper, C.ink); Ci(x, cy, Ri + rb * 1.3, C.fill2, C.ink); Ci(x, cy, Ri, C.paper, C.ink);
+        for (let i = 0; i < 10; i++) { const b = a * .4 + i * Math.PI / 5; Ci(x + rm * Math.cos(b), cy + rm * Math.sin(b), rb, C.mut); }
+        const mk = a; Ci(x + (Ri + rb * .6) * Math.cos(mk), cy + (Ri + rb * .6) * Math.sin(mk), 4, C.k);
+        const ld = rotLoad ? a : Math.PI / 2; arrow(x + Ri * .2 * Math.cos(ld), cy + Ri * .2 * Math.sin(ld), x + (Ri - 4) * Math.cos(ld), cy + (Ri - 4) * Math.sin(ld), C.f);
+        g.strokeStyle = C.f; g.lineWidth = 5; g.beginPath(); g.arc(x, cy, Ro - rb * .6, ld - .3, ld + .3); g.stroke();
+        T(title, x, 22, C.ink, 'center'); };
+      pan(W * .27, false, 'Síla stojí, hřídel se točí'); pan(W * .73, true, 'Síla obíhá s hřídelem (nevývaha)');
+      out.textContent = 'Vlevo: vnitřní kroužek má obvodové zatížení → pevné uložení na hřídeli (k6), vnější bodové → volnější (H7). Vpravo: obvodové zatížení má vnější kroužek → pevně v tělese.';
+    } else if (key === 'thread') {
+      const Ph = P.P, d2 = P.d2, gam = Math.atan(Ph / (Math.PI * d2)), phi = Math.atan(P.f / Math.cos(15 * Math.PI / 180)), sc = Math.min((W * .5) / (Math.PI * d2), 6), base = Math.PI * d2 * sc, hh = Math.max(Ph * sc * 4, 8);
+      const cx = W * .16, cw = Math.max(30, d2 * sc * .9), top = 40, nt = 5, pitch = (H - 90) / nt;
+      g.fillStyle = C.fill; g.fillRect(cx - cw / 2, top, cw, nt * pitch); g.strokeStyle = C.ink; g.lineWidth = 1.5; g.strokeRect(cx - cw / 2, top, cw, nt * pitch);
+      for (let i = 0; i < nt; i++) L(cx - cw / 2, top + i * pitch + pitch, cx + cw / 2, top + i * pitch + pitch * .5, C.z, 2);
+      const u = (t * .25) % 1, ox = W * .36, oy = H - 40; Ci(cx - cw / 2 + u * cw, top + pitch + (1 - u) * pitch * .5 + 0 * u, 5, C.f);
+      L(ox, oy, ox + base, oy, C.ink, 2); L(ox + base, oy, ox + base, oy - hh, C.ink, 2); L(ox, oy, ox + base, oy - hh, C.z, 3); Ci(ox + u * base, oy - u * hh, 5, C.f);
+      T('π·d₂', ox + base / 2, oy + 18, C.ink, 'center'); T('Ph (zvětšeno 4×)', ox + base + 6, oy - hh / 2, C.ink); T('γ', ox + 34, oy - 6, C.k);
+      out.textContent = `γ = arctg(Ph/(π·d₂)) = ${f2(gam * 180 / Math.PI)}°   φ′ = arctg(f/cos 15°) = ${f2(phi * 180 / Math.PI)}°   → ${gam < phi ? 'samosvorný (γ < φ′)' : 'NENÍ samosvorný (γ ≥ φ′)'}`;
+    }
+  }
+  function loop(ts) { if (!run) return; if (last) t += Math.min(.05, (ts - last) / 1000) * (P.spd || 1); last = ts; draw(); raf = requestAnimationFrame(loop); }
+  size(); draw(); if (run) raf = requestAnimationFrame(loop);
+  const ro = new ResizeObserver(() => { size(); draw(); }); ro.observe(cv);
+  anims.push(() => { run = false; cancelAnimationFrame(raf); ro.disconnect(); });
+}
+
+// ---------- projekt ----------
+const KCS = projekt.KC;
+function chkProg(kc) { const c = load('mb-pchk', {})[kc] || {}, tot = projekt.CHECK.reduce((s, g) => s + g[1].length, 0); return [Object.values(c).filter(Boolean).length, tot]; }
+function renderProj() {
+  $('projBody').innerHTML = `<section class="sec"><h3>Jak projekt probíhá</h3><ol class="tpl">
+    <li><span><b>Zadání a schéma</b>Přečti si svůj řádek tabulky, nakresli schéma s obecným označením veličin.</span></li>
+    <li><span><b>Výpočet</b>Vzorec → dosazení → výsledek s jednotkou. Co volíš, zdůvodni a dej odkaz na stranu ve strojnických tabulkách.</span></li>
+    <li><span><b>3D model</b>Modeluj až podle spočítaných a normalizovaných rozměrů.</span></li>
+    <li><span><b>Výkres sestavení a kusovník</b>Pozice, hlavní rozměry, uložení; kusovník zvlášť, dvouřádkový.</span></li>
+    <li><span><b>Výrobní výkres a výrobní postup</b>Tolerance, drsnost, popisové pole; operace, stroje, nástroje, měřidla.</span></li></ol></section>
+    <section class="sec"><h3>Konstrukční cvičení</h3><div class="hub">${KCS.map((k, i) => { const [a, b] = chkProg(k.id); return `<a href="#projekt-${k.id}"><b>${k.no} · ${esc(k.title)}</b><span>${esc(k.desc.slice(0, 120))}…</span><i>kontrolní seznam ${a} / ${b}</i></a>`; }).join('')}</div>
+    <p class="note" style="margin-top:12px">Čísla zadání odpovídají tabulkám ze školy (č. 1–24, bez jmen). Hodnoty, které volíš, předvyplní aplikace návrhem – vždy je ale můžeš přepsat. U každého kroku vidíš stranu ve <a href="#tabulky">strojnických tabulkách</a>.</p></section>`;
+}
+let kcTab = 'vyp';
+function kcState(id) { const s = load('mb-proj', {}); return s[id] || { row: 1, v: {} }; }
+function kcSave(id, st) { const s = load('mb-proj', {}); s[id] = st; store('mb-proj', s); }
+function kcVals(K, st) {
+  const v = {}, sv = st.v || {}, set = k => sv[k] != null && sv[k] !== '';
+  for (const [k, , , d, kind] of K.inputs) {
+    let x = d;
+    if (kind === 'z') { if (K.table && st.row) { const j = K.table.keys.indexOf(k); if (j >= 0) x = K.table.rows[st.row - 1][j]; } else if (set(k)) x = sv[k]; }
+    else if (set(k)) x = sv[k];
+    if (typeof d === 'number') { const n2 = parseNum(x); x = isNaN(n2) ? d : n2; }
+    v[k] = x;
+  }
+  return v;
+}
+function renderKC() {
+  const K = KCS.find(k => k.id === sub) || KCS[0]; document.title = K.no + ' ' + K.title + ' | Maturita SPS';
+  $('kcArt').innerHTML = `<header><p class="meta" style="margin:0;color:var(--blue);font-weight:600;font-size:14px"><a href="#projekt" style="color:inherit">Projekt</a> · ${K.no}</p><h2>${esc(K.title)}</h2><p>${esc(K.desc)}</p></header>
+    <div class="ptabs" role="tablist">${[['vyp', 'Výpočet'], ['chk', 'Kontrolní seznam'], ['kus', 'Kusovník'], ['post', 'Výrobní postup']].map(([k, l]) => `<button class="tab" role="tab" data-kt="${k}" aria-selected="${kcTab === k}">${l}</button>`).join('')}</div>
+    <div id="kcPane"></div>
+    <div class="foot">${KCS.map(k => `<a class="btn${k.id === K.id ? ' pri' : ''}" href="#projekt-${k.id}" style="display:inline-flex;align-items:center;text-decoration:none;${k.id === K.id ? '' : 'color:inherit'}">${k.no}</a>`).join('')}</div>`;
+  for (const b of $('kcArt').querySelectorAll('[data-kt]')) b.onclick = () => { kcTab = b.dataset.kt; renderKC(); };
+  ({ vyp: kcCalc, chk: kcChk, kus: kcKus, post: kcPost })[kcTab](K);
+}
+function kcCalc(K) {
+  const st = kcState(K.id), pane = $('kcPane');
+  const row = K.table ? `<label>Zadání č.<select id="kcRow">${K.table.rows.map((r, i) => `<option value="${i + 1}" ${st.row === i + 1 ? 'selected' : ''}>${i + 1} – ${esc(K.table.keys.map((k, j) => r[j]).join(' · '))}</option>`).join('')}<option value="0" ${!st.row ? 'selected' : ''}>vlastní hodnoty</option></select><small>${esc(K.table.cols.slice(0, K.table.keys.length).join(' · '))}</small></label>` : '';
+  pane.innerHTML = `<section class="sec"><div class="tip">${esc(K.note)}</div>
+    <div class="ipt">${row}</div><h4>Ze zadání</h4><div class="ipt" id="kcZ"></div><h4>Volím <span class="note" style="font-weight:400">(prázdné = návrh aplikace)</span></h4><div class="ipt" id="kcV"></div>
+    <div class="ctl" style="margin-top:12px"><button class="btn" id="kcClr">Vymazat moje volby</button><button class="btn" id="kcCopy">Zkopírovat výpočet</button><span class="note" id="kcMsg"></span></div></section>
+    <section class="sec"><h3>Výpočet</h3><div class="key"><span class="note" style="padding-top:3px">U kroku:</span><span class="stc">ST1 str. …</span><span class="note">strana ve strojnických tabulkách</span><span class="okb y">vyhovuje</span><span class="okb n">nevyhovuje</span></div><ol class="steps" id="kcSteps"></ol></section>`;
+  const v0 = kcVals(K, st);
+  const field = inp => { const [k, l, u, d, , hint, opts] = inp, val = (st.v || {})[k] ?? '', isZ = inp[4] === 'z';
+    const shown = isZ ? v0[k] : val;
+    const ctrl = opts ? `<select data-k="${k}">${isZ ? '' : '<option value="">návrh</option>'}${opts.map(o => `<option ${String(shown) === String(o) ? 'selected' : ''}>${esc(o)}</option>`).join('')}</select>` : `<input data-k="${k}" inputmode="decimal" value="${esc(shown)}" ${isZ ? '' : 'placeholder="návrh"'}>`;
+    return `<label>${esc(l)}${u ? ` <span class="u">[${esc(u)}]</span>` : ''}${ctrl}${hint ? `<small>${esc(hint)}</small>` : ''}</label>`; };
+  $('kcZ').innerHTML = K.inputs.filter(i => i[4] === 'z').map(field).join('');
+  $('kcV').innerHTML = K.inputs.filter(i => i[4] === 'v').map(field).join('');
+  const calc = () => {
+    const s2 = kcState(K.id), v = kcVals(K, s2); let res;
+    try { res = K.calc(v); } catch (e) { $('kcSteps').innerHTML = '<li class="st"><h4>Výpočet nejde provést</h4><p class="why">Zkontroluj zadané hodnoty.</p></li>'; return; }
+    for (const el of $('kcV').querySelectorAll('[data-k]')) { const d = K.inputs.find(i => i[0] === el.dataset.k)[3], sg = res.sug[el.dataset.k] ?? (d || null); if (el.tagName === 'INPUT') el.placeholder = sg != null ? 'návrh: ' + fmt(sg) : 'návrh'; else el.options[0].textContent = sg != null ? 'návrh: ' + sg : 'návrh'; }
+    $('kcSteps').innerHTML = res.s.map(([t, f, sb, r, ref, why, ok]) => `<li class="st"><h4>${esc(t)}${ok === true ? '<span class="okb y">vyhovuje</span>' : ok === false ? '<span class="okb n">nevyhovuje</span>' : ''}</h4>
+      <div class="calc">${f ? `<span>Vzorec</span><code>${esc(f)}</code>` : ''}${sb ? `<span>Dosazení</span><code>${esc(sb)}</code>` : ''}<span>Výsledek</span><code class="res">${esc(r)}</code></div>${ref ? `<div class="src">${stChip(ref)}</div>` : ''}${why ? `<p class="why">${esc(why)}</p>` : ''}</li>`).join('');
+    pane._text = `${K.no} ${K.title}\n` + res.s.map(([t, f, sb, r], i) => `${i + 1}. ${t}\n   ${f ? f + '\n   ' : ''}${sb ? sb + '\n   ' : ''}= ${r}`).join('\n');
+  };
+  const upd = el => { const s2 = kcState(K.id); s2.v = s2.v || {}; const inp = K.inputs.find(i => i[0] === el.dataset.k); s2.v[el.dataset.k] = el.value;
+    if (inp[4] === 'z' && K.table && s2.row) { s2.row = 0; if ($('kcRow')) $('kcRow').value = '0'; for (const e2 of $('kcZ').querySelectorAll('[data-k]')) s2.v[e2.dataset.k] = e2.value; }
+    kcSave(K.id, s2); calc(); };
+  for (const el of pane.querySelectorAll('#kcZ [data-k],#kcV [data-k]')) { el.onchange = () => upd(el); if (el.tagName === 'INPUT') el.oninput = () => { clearTimeout(el._t); el._t = setTimeout(() => upd(el), 400); }; }
+  if ($('kcRow')) $('kcRow').onchange = e => { const s2 = kcState(K.id); s2.row = +e.target.value; if (s2.row) for (const inp of K.inputs) if (inp[4] === 'z') delete (s2.v || {})[inp[0]]; kcSave(K.id, s2); kcCalc(K); };
+  $('kcClr').onclick = () => { const s2 = kcState(K.id); for (const inp of K.inputs) if (inp[4] === 'v') delete (s2.v || {})[inp[0]]; kcSave(K.id, s2); kcCalc(K); };
+  $('kcCopy').onclick = () => copyText(pane._text || '', $('kcMsg'));
+  calc();
+}
+function kcChk(K) {
+  const c = load('mb-pchk', {})[K.id] || {}, [a, b] = chkProg(K.id);
+  $('kcPane').innerHTML = `<section class="sec"><p class="note" style="margin-top:0">Hotovo ${a} z ${b}. Zaškrtávej, co máš v projektu splněné.</p><div class="bar" style="margin-bottom:14px"><i style="width:${a / b * 100}%"></i></div>
+    ${projekt.CHECK.map(([h, li], gi) => `<h3>${esc(h)}</h3><ul class="chk">${li.map((t, i) => `<li><label><input type="checkbox" data-c="${gi}-${i}" ${c[gi + '-' + i] ? 'checked' : ''}><span>${esc(t)}</span></label></li>`).join('')}</ul>`).join('')}</section>`;
+  for (const x of $('kcPane').querySelectorAll('[data-c]')) x.onchange = () => { const all = load('mb-pchk', {}); all[K.id] = all[K.id] || {}; all[K.id][x.dataset.c] = x.checked; store('mb-pchk', all); const [p, q] = chkProg(K.id); $('kcPane').querySelector('.note').textContent = `Hotovo ${p} z ${q}. Zaškrtávej, co máš v projektu splněné.`; $('kcPane').querySelector('.bar i').style.width = p / q * 100 + '%'; };
+}
+const KUSC = [['nm', 'Název'], ['vy', 'Výkres / norma'], ['po', 'Polotovar'], ['ma', 'Materiál'], ['ks', 'Ks'], ['hm', 'Hmotnost [kg]']];
+function kusDefault(K) { const n = K.no.replace('KC0', 'KC'); return K.parts.map(([nm, po, ma], i) => { const norm = /ČSN|ISO|norma|katalog/.test(po); return { nm, vy: norm ? (po === 'norma' || po === 'katalog' ? '' : po) : `4.C-${n}-00-${two(i + 1)}`, po: norm ? '' : po, ma, ks: /\((\d)×\)/.exec(nm)?.[1] || '1', hm: '' }; }); }
+function kcKus(K) {
+  const all = load('mb-kus', {}), rows = all[K.id] || kusDefault(K);
+  const save = () => { const a = load('mb-kus', {}); a[K.id] = rows; store('mb-kus', a); };
+  const draw = () => {
+    $('kcPane').innerHTML = `<section class="sec"><div class="tip">Kusovník podle ST1 str. 215: dvouřádkový – v 1. řádku název a číslo výkresu (nebo norma), ve 2. řádku polotovar a materiál. Pozice číslujeme stejně jako na výkresu sestavení.</div>
+      <div class="tw"><table class="etab"><thead><tr><th>Poz.</th>${KUSC.map(c => `<th>${c[1]}</th>`).join('')}<th></th></tr></thead><tbody>${rows.map((r, i) => `<tr><td>${i + 1}</td>${KUSC.map(([k]) => `<td><input data-r="${i}" data-k="${k}" value="${esc(r[k] || '')}" aria-label="${k}"></td>`).join('')}<td class="x"><button data-up="${i}" aria-label="Posunout nahoru">↑</button> <button data-del="${i}" aria-label="Smazat řádek">✕</button></td></tr>`).join('')}</tbody></table></div>
+      <div class="ctl" style="margin-top:10px"><button class="btn" id="kAdd">+ Řádek</button><button class="btn" id="kDef">Obnovit výchozí</button><button class="btn" id="kCopy">Kopírovat (Excel)</button><button class="btn" id="kCsv">Stáhnout CSV</button><span class="note" id="kMsg"></span></div>
+      <h4>Náhled ve školním formátu</h4><div class="tw"><table class="kus"><thead><tr><th rowspan="2">Číslo pol.</th><th>Název – označení</th><th>Výkres – norma</th><th rowspan="2">Množ.</th><th rowspan="2">Hmot. [kg]</th></tr><tr><th>Polotovar</th><th>Materiál</th></tr></thead>
+      <tbody>${rows.map((r, i) => `<tr><td rowspan="2">${i + 1}</td><td><b>${esc(r.nm)}</b></td><td>${esc(r.vy)}</td><td rowspan="2">${esc(r.ks)}</td><td rowspan="2">${esc(r.hm)}</td></tr><tr class="r2"><td>${esc(r.po)}</td><td>${esc(r.ma)}</td></tr>`).join('')}</tbody></table></div>
+      <p class="note">Polotovar tyče: např. KR 51–244 ČSN 42 5510 (rozměry tyčí ve Vávrovi str. 396). Materiály ocelí: Vávra str. 387–389. Normalizované díly zapisuj s úplným označením (PERO 10 × 8 – 70 ČSN 02 2562).</p></section>`;
+    for (const el of $('kcPane').querySelectorAll('input[data-r]')) el.oninput = () => { rows[+el.dataset.r][el.dataset.k] = el.value; clearTimeout(el._t); el._t = setTimeout(save, 500); };
+    for (const el of $('kcPane').querySelectorAll('input[data-r]')) el.onchange = () => { save(); draw(); };
+    for (const b of $('kcPane').querySelectorAll('[data-del]')) b.onclick = () => { rows.splice(+b.dataset.del, 1); save(); draw(); };
+    for (const b of $('kcPane').querySelectorAll('[data-up]')) b.onclick = () => { const i = +b.dataset.up; if (i) { [rows[i - 1], rows[i]] = [rows[i], rows[i - 1]]; save(); draw(); } };
+    $('kAdd').onclick = () => { rows.push({ nm: '', vy: '', po: '', ma: '', ks: '1', hm: '' }); save(); draw(); };
+    $('kDef').onclick = () => { rows.splice(0, rows.length, ...kusDefault(K)); save(); draw(); };
+    const tsv = () => ['Pozice\t' + KUSC.map(c => c[1]).join('\t'), ...rows.map((r, i) => (i + 1) + '\t' + KUSC.map(([k]) => r[k] || '').join('\t'))].join('\n');
+    $('kCopy').onclick = () => copyText(tsv(), $('kMsg'));
+    $('kCsv').onclick = async () => { $('kMsg').textContent = await saveFile(`kusovnik-${K.no}.csv`, '﻿' + ['Pozice;' + KUSC.map(c => c[1]).join(';'), ...rows.map((r, i) => (i + 1) + ';' + KUSC.map(([k]) => '"' + String(r[k] || '').replace(/"/g, '""') + '"').join(';'))].join('\r\n')); };
+  };
+  draw();
+}
+const POSTC = [['op', 'Č. op.'], ['pr', 'Pracoviště / stroj'], ['po', 'Popis operace'], ['na', 'Nástroje'], ['me', 'Měřidla']];
+function kcPost(K) {
+  const all = load('mb-post', {}), P = all[K.id] || { h: { so: '', vy: '', ma: '', pl: '', ks: '1' }, rows: [] };
+  const save = () => { const a = load('mb-post', {}); a[K.id] = P; store('mb-post', a); };
+  const draw = () => {
+    $('kcPane').innerHTML = `<section class="sec"><div class="tip">Výrobní postup ve školním tvaru: hlavička součásti, pak číslované operace s pracovištěm, popisem, nástroji a měřidly. Začni typovým postupem a uprav ho na svou součást.</div>
+      <div class="ipt fin">${[['so', 'Součást'], ['vy', 'Číslo výkresu'], ['ma', 'Materiál'], ['pl', 'Polotovar (s rozměry)'], ['ks', 'Počet kusů']].map(([k, l]) => `<label>${l}<input data-h="${k}" value="${esc(P.h[k] || '')}"></label>`).join('')}</div>
+      <div class="ctl" style="margin-top:12px"><select id="pTyp" aria-label="Typový postup" style="min-height:44px;border:1px solid var(--line);border-radius:8px;padding:0 10px;background:var(--paper)">${Object.keys(projekt.ROUTES).map(k => `<option>${esc(k)}</option>`).join('')}</select><button class="btn" id="pLoad">Načíst typový postup</button></div>
+      <div class="tw"><table class="etab"><thead><tr>${POSTC.map(c => `<th>${c[1]}</th>`).join('')}<th></th></tr></thead><tbody>${P.rows.map((r, i) => `<tr>${POSTC.map(([k]) => `<td${k === 'op' ? ' style="width:60px"' : ''}><input data-r="${i}" data-k="${k}" value="${esc(r[k] || '')}" aria-label="${k}"></td>`).join('')}<td class="x"><button data-up="${i}" aria-label="Posunout nahoru">↑</button> <button data-del="${i}" aria-label="Smazat operaci">✕</button></td></tr>`).join('') || `<tr><td colspan="6" class="note">Zatím žádné operace – načti typový postup nebo přidej řádek.</td></tr>`}</tbody></table></div>
+      <div class="ctl" style="margin-top:10px"><button class="btn" id="pAdd">+ Operace</button><button class="btn" id="pNum">Přečíslovat (01, 02…)</button><button class="btn" id="pCopy">Kopírovat (Excel)</button><button class="btn" id="pCsv">Stáhnout CSV</button><span class="note" id="pMsg"></span></div>
+      <h4>Kde hledat podklady</h4><div>${stChip(['V', 396], 'tyče kruhové – polotovar')}${stChip(['V', 492], 'přídavky na obrábění')}${stChip(['V', 469], 'řezné podmínky')}${stChip(['V', 468], 'normy času')}${stChip(['ST1', 197], 'drsnost podle obrábění')}${stChip(['V', 387], 'materiály')}</div></section>`;
+    for (const el of $('kcPane').querySelectorAll('[data-h]')) el.oninput = () => { P.h[el.dataset.h] = el.value; clearTimeout(el._t); el._t = setTimeout(save, 500); };
+    for (const el of $('kcPane').querySelectorAll('input[data-r]')) el.oninput = () => { P.rows[+el.dataset.r][el.dataset.k] = el.value; clearTimeout(el._t); el._t = setTimeout(save, 500); };
+    for (const b of $('kcPane').querySelectorAll('[data-del]')) b.onclick = () => { P.rows.splice(+b.dataset.del, 1); save(); draw(); };
+    for (const b of $('kcPane').querySelectorAll('[data-up]')) b.onclick = () => { const i = +b.dataset.up; if (i) { [P.rows[i - 1], P.rows[i]] = [P.rows[i], P.rows[i - 1]]; save(); draw(); } };
+    $('pLoad').onclick = () => { const t = $('pTyp').value; if (P.rows.length && !$('pLoad').dataset.sure) { $('pLoad').dataset.sure = '1'; $('pLoad').textContent = 'Opravdu přepsat operace?'; return; } P.rows = projekt.ROUTES[t].map(([op, pr, po, na, me]) => ({ op, pr, po, na, me })); if (!P.h.so) P.h.so = t; save(); draw(); };
+    $('pAdd').onclick = () => { P.rows.push({ op: two(P.rows.length + 1), pr: '', po: '', na: '', me: '' }); save(); draw(); };
+    $('pNum').onclick = () => { P.rows.forEach((r, i) => r.op = two(i + 1)); save(); draw(); };
+    const hdr = () => `Součást: ${P.h.so}\tVýkres: ${P.h.vy}\tMateriál: ${P.h.ma}\tPolotovar: ${P.h.pl}\tKs: ${P.h.ks}`;
+    $('pCopy').onclick = () => copyText([hdr(), POSTC.map(c => c[1]).join('\t'), ...P.rows.map(r => POSTC.map(([k]) => r[k] || '').join('\t'))].join('\n'), $('pMsg'));
+    $('pCsv').onclick = async () => { $('pMsg').textContent = await saveFile(`vyrobni-postup-${K.no}.csv`, '﻿' + [hdr().replace(/\t/g, ';'), POSTC.map(c => c[1]).join(';'), ...P.rows.map(r => POSTC.map(([k]) => '"' + String(r[k] || '').replace(/"/g, '""') + '"').join(';'))].join('\r\n')); };
+  };
+  draw();
+}
+
+// ---------- simulace maturity ----------
+let simT = null, sim = null;
+function simStop() { if (simT) { clearInterval(simT); simT = null; } }
+function renderSim() {
+  simStop(); const hist = load('mb-sim', []);
+  $('simBody').innerHTML = `<section class="sec"><div class="row"><label for="sPrep"><b>Příprava</b></label><select id="sPrep"><option value="10">10 min</option><option value="15" selected>15 min</option><option value="20">20 min</option></select>
+    <label for="sAns"><b>Odpověď</b></label><select id="sAns"><option value="10">10 min</option><option value="15" selected>15 min</option></select></div>
+    <div class="ctl" style="margin-top:12px"><button class="btn pri" id="sGo">Vylosovat okruh</button></div>
+    ${hist.length ? `<p class="note">Poslední pokusy: ${hist.slice(-6).reverse().map(([d, th, gr]) => `${esc(okruhy.themes[th - 1][1])} – ${gr}`).join(' · ')}</p>` : ''}</section><div id="simRun"></div>`;
+  $('sGo').onclick = simDraw;
+}
+function simDraw() {
+  const th = rnd1(okruhy.themes), [no, nm, key, ids] = th; let items = [];
+  if (key === 'banka') { const b = bank[rnd1(ids) - 1], q = extra[b.id].q[0]; items = [{ t: 'Úloha ' + two(b.id) + ': ' + b.title, d: b.task, a: b.solution + '\n\nÚstní odpověď: ' + extra[b.id].o, sk: b.id }, q && { t: 'Doplňující otázka', d: q[0], a: q[1] }].filter(Boolean); }
+  else { const T = okruhy.topics[key], qs = shuffle(T.q).slice(0, 2); items = qs.map((q, i) => ({ t: (i ? 'Doplňující' : 'Hlavní') + ' otázka', d: q[0], a: q[1] })); if (ids.length) { const b = bank[rnd1(ids) - 1]; items.push({ t: 'Příklad – úloha ' + two(b.id), d: b.task, a: b.solution, sk: b.id }); } }
+  sim = { no, nm, key, items, phase: 'prep', end: Date.now() + $('sPrep').value * 60000, ansMin: +$('sAns').value };
+  simDrawRun(); simStop(); simT = setInterval(simTick, 500); simTick();
+}
+function simDrawRun() {
+  const s = sim; $('simRun').innerHTML = `<section class="sec"><div class="examhead"><div><div class="phase" id="sPh"></div><h3 style="font-size:24px;margin:4px 0 0">Okruh ${s.no}: ${esc(s.nm)}</h3></div><div class="clock" id="sClock"></div></div>
+    ${s.items.map((it, i) => `<div class="obox" style="margin-top:12px"><b>${esc(it.t)}</b><p style="margin:6px 0 0">${esc(it.d)}</p><div data-sa="${i}" hidden style="margin-top:10px"><p class="oral" style="white-space:pre-line">${esc(it.a)}</p>${it.sk ? `<div class="fig" data-ssk="${it.sk}"></div>` : ''}</div></div>`).join('')}
+    <div class="ctl" style="margin-top:14px" id="sCtl"></div></section>`;
+  simCtl();
+}
+function simCtl() {
+  const s = sim, c = $('sCtl'); if (!c) return;
+  if (s.phase === 'prep') { c.innerHTML = '<button class="btn pri" id="sNext">Začít odpovídat</button><button class="btn" id="sEnd">Ukončit</button>'; $('sNext').onclick = () => { s.phase = 'ans'; s.end = Date.now() + s.ansMin * 60000; simCtl(); simTick(); }; }
+  else if (s.phase === 'ans') { c.innerHTML = '<button class="btn pri" id="sNext">Hotovo – ukázat řešení</button><button class="btn" id="sEnd">Ukončit</button>'; $('sNext').onclick = () => { s.phase = 'done'; simStop(); for (const d of $('simRun').querySelectorAll('[data-sa]')) d.hidden = false; for (const f of $('simRun').querySelectorAll('[data-ssk]')) f.innerHTML = sketches[+f.dataset.ssk] || ''; simCtl(); simTick(); }; }
+  else { c.innerHTML = `<b>Jak bys to ohodnotil/a?</b><span class="grades">${[1, 2, 3, 4, 5].map(g => `<button class="btn" data-g="${g}">${g}</button>`).join('')}</span><button class="btn pri" id="sAgain">Další losování</button>`;
+    for (const b of c.querySelectorAll('[data-g]')) b.onclick = () => { const h = load('mb-sim', []); h.push([dayNo(), s.no, +b.dataset.g]); store('mb-sim', h); logStat('sim', s.no, +b.dataset.g <= 3 ? 1 : 0, 1); for (const x of c.querySelectorAll('[data-g]')) x.setAttribute('aria-pressed', String(x === b)); };
+    $('sAgain').onclick = () => { renderSim(); $('sGo').click(); }; }
+  if ($('sEnd')) $('sEnd').onclick = () => { simStop(); renderSim(); };
+}
+function simTick() {
+  const s = sim; if (!s || !$('sClock')) return simStop();
+  $('sPh').textContent = { prep: 'Příprava', ans: 'Odpověď', done: 'Vyhodnocení' }[s.phase];
+  if (s.phase === 'done') { $('sClock').textContent = ''; return; }
+  const t = Math.round((s.end - Date.now()) / 1000), a = Math.abs(t); $('sClock').textContent = (t < 0 ? '+' : '') + Math.floor(a / 60) + ':' + String(a % 60).padStart(2, '0'); $('sClock').classList.toggle('late', t < 0);
+}
+
+// ---------- najdi chybu ----------
+const NUMRE = /-?\d{1,3}(?:[  ]\d{3})+(?:,\d+)?|-?\d+(?:,\d+)?/;
+let chGame = null, chScore = [0, 0];
+function renderChyba(fresh) {
+  if (fresh || !chGame) {
+    for (let k = 0; k < 200; k++) {
+      const id = 1 + Math.floor(Math.random() * bank.length), S = steps[id], cand = S.s.map((x, i) => i).filter(i => S.s[i][3] && NUMRE.test(S.s[i][3]) && S.s[i][2]);
+      if (S.s.length < 3 || !cand.length) continue;
+      const i = rnd1(cand), orig = S.s[i][3], m = NUMRE.exec(orig), raw = m[0], val = parseNum(raw); if (!val || !isFinite(val)) continue;
+      const dec = (raw.split(',')[1] || '').length, f = rnd1([10, .1, 2, .5, 1.5, .8]), nv = val * f;
+      const out = new Intl.NumberFormat('cs-CZ', { minimumFractionDigits: dec, maximumFractionDigits: Math.max(dec, Math.abs(nv) < 1 ? 3 : dec) }).format(nv);
+      if (out === raw) continue;
+      chGame = { id, i, orig, bad: orig.slice(0, m.index) + out + orig.slice(m.index + raw.length), picked: null }; break;
+    }
+  }
+  const G = chGame, b = bank[G.id - 1], S = steps[G.id];
+  $('chBody').innerHTML = `<section class="sec"><p class="note" style="margin:0">Úloha ${two(G.id)} · ${esc(b.topic)} · skóre ${chScore[0]} / ${chScore[1]}</p><h3 style="margin-top:6px">${esc(b.title)}</h3><p class="task">${esc(b.task)}</p></section>
+   <section class="sec"><p style="margin-top:0"><b>Klepni na krok, ve kterém je chybný výsledek.</b> Tip: dosaď si znovu čísla z řádku „Dosazení“.</p><ol class="steps">${S.s.map(([t, f, sb, r], i) => {
+     const res = i === G.i ? G.bad : r, cls = G.picked == null ? '' : i === G.i ? ' pick-ok' : i === G.picked ? ' pick-bad' : '';
+     const rows = [f && ['Vzorec', f], sb && [f ? 'Dosazení' : 'Řešení', sb], res && ['Výsledek', res]].filter(Boolean);
+     return `<li class="st stepc${cls}" data-ci="${i}" tabindex="0" role="button"><h4>${esc(t)}</h4>${rows.length ? `<div class="calc">${rows.map(([a, c]) => `<span>${a}</span><code${a === 'Výsledek' ? ' class="res"' : ''}>${esc(c)}</code>`).join('')}</div>` : ''}${G.picked != null && i === G.i ? `<p class="why"><b style="color:var(--ok)">Tady je chyba.</b> Správně: ${esc(G.orig)}</p>` : ''}</li>`; }).join('')}</ol>
+   <div class="ctl"><span class="verdict" id="chV"></span><button class="btn pri" id="chNew">Další úloha</button><a class="btn" href="#uloha-${G.id}" style="display:inline-flex;align-items:center;text-decoration:none;color:inherit">Otevřít úlohu</a></div></section>`;
+  const pick = i => { if (G.picked != null) return; G.picked = i; const ok = i === G.i; chScore[1]++; if (ok) chScore[0]++; logStat('chyba', G.id, ok ? 1 : 0, 1); renderChyba(false); $('chV').textContent = ok ? 'Správně, našel/našla jsi ji!' : 'Tohle je v pořádku – chyba je v zeleně označeném kroku.'; $('chV').style.color = ok ? 'var(--ok)' : 'var(--bad)'; };
+  for (const li of $('chBody').querySelectorAll('[data-ci]')) { li.onclick = () => pick(+li.dataset.ci); li.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(+li.dataset.ci); } }; }
+  $('chNew').onclick = () => { chGame = null; renderChyba(true); scrollTo(0, 0); };
+}
+
+// ---------- obrácené úlohy ----------
+let obGame = null, obScore = [0, 0];
+const NUMCH = /[\d,.  −-]/;
+function makeInv() {
+  const ids = Object.keys(practice).map(Number);
+  for (let k = 0; k < 300; k++) {
+    const id = rnd1(ids), G = practice[id], v = newValues(G), rows = G.c(v), ans = rows.filter(r => r[3] && typeof r[1] === 'number' && isFinite(r[1]) && r[1] !== 0);
+    if (!ans.length) continue;
+    const keys = shuffle(Object.entries(G.v).filter(([, s]) => !Array.isArray(s[1])));
+    for (const [key, spec] of keys) {
+      const v2 = { ...v, [key]: v[key] * 1.37 + spec[3] * 3 }, t1 = G.t(v), t2 = G.t(v2);
+      let p = 0; while (p < t1.length && t1[p] === t2[p]) p++;
+      let q = 0; while (q < t1.length - p && t1[t1.length - 1 - q] === t2[t2.length - 1 - q]) q++;
+      while (p > 0 && NUMCH.test(t1[p - 1])) p--; let e = t1.length - q; while (e < t1.length && NUMCH.test(t1[e])) e++;
+      while (e > p && /[,.\s ]/.test(t1[e - 1]) && !/\d/.test(t1[e - 1])) e--;
+      const mid = t1.slice(p, e); if (!mid || !/^[\d,.  −-]+$/.test(mid) || mid.length > 14) continue;
+      if (t1.indexOf(mid) !== p && t1.split(mid).length > 2) continue;
+      const r2 = G.c(v2), pick = ans.find(r => { const o = r2.find(x => x[0] === r[0]); return o && Math.abs(o[1] - r[1]) > .02 * Math.abs(r[1]); });
+      if (!pick) continue;
+      return { id, key, truth: v[key], unit: spec[4] || '', text: t1.slice(0, p) + ' ? ' + t1.slice(e), known: pick, v, label: pick[0] };
+    }
+  }
+  return null;
+}
+function renderObr(fresh) {
+  if (fresh || !obGame) obGame = makeInv();
+  const G = obGame; if (!G) { $('obBody').innerHTML = '<section class="sec"><p>Úlohu se nepodařilo připravit, zkus to znovu.</p></section>'; return; }
+  const b = bank[G.id - 1];
+  $('obBody').innerHTML = `<section class="sec"><p class="note" style="margin:0">Podle úlohy ${two(G.id)} · ${esc(b.title)} · skóre ${obScore[0]} / ${obScore[1]}</p>
+    <div class="pq" style="margin-top:10px">${esc(G.text)}</div>
+    <p><b>Známý výsledek:</b> ${esc(G.known[0])} = <b>${esc(fmt(G.known[1]))} ${esc(G.known[2])}</b></p>
+    <p>Urči hodnotu, která je v zadání nahrazená otazníkem${G.unit ? ` (v jednotce ${esc(G.unit)})` : ''}.</p>
+    <form id="obF" class="pin2" style="border:0"><label for="obIn">? =</label><input id="obIn" inputmode="decimal" autocomplete="off"><span class="u">${esc(G.unit)}</span><span class="mk" id="obMk"></span></form>
+    <div class="ctl" style="margin-top:12px"><button class="btn pri" id="obChk">Zkontrolovat</button><button class="btn" id="obShow">Ukázat</button><button class="btn" id="obNew">Další</button><a class="btn" href="#uloha-${G.id}" style="display:inline-flex;align-items:center;text-decoration:none;color:inherit">Postup úlohy</a></div><p class="verdict" id="obV"></p>
+    <p class="note">Postup: napiš vzorec pro známý výsledek a vyjádři z něj hledanou veličinu (nebo zkoušej dosazovat a zpřesňuj).</p></section>`;
+  const check = () => { const u = parseNum($('obIn').value); if (isNaN(u)) { $('obV').textContent = 'Zadej číslo.'; return; }
+    let ok = Math.abs(u - G.truth) <= .02 * Math.abs(G.truth);
+    if (!ok) { try { const r = practice[G.id].c({ ...G.v, [G.key]: u }).find(x => x[0] === G.known[0]); ok = r && Math.abs(r[1] - G.known[1]) <= .01 * Math.abs(G.known[1]); } catch (e) {} }
+    obScore[1]++; if (ok) obScore[0]++; logStat('obr', G.id, ok ? 1 : 0, 1);
+    $('obMk').textContent = ok ? '✓' : '✗'; $('obF').classList.toggle('good', ok); $('obF').classList.toggle('badr', !ok);
+    $('obV').textContent = ok ? `Správně – ${[fmt(G.truth), G.unit].filter(Boolean).join(' ')}.` : 'Ještě ne. Zkontroluj úpravu vzorce a jednotky.'; $('obV').style.color = ok ? 'var(--ok)' : 'var(--bad)'; };
+  $('obF').onsubmit = e => { e.preventDefault(); check(); }; $('obChk').onclick = check;
+  $('obShow').onclick = () => { $('obV').textContent = `Hledaná hodnota: ${[fmt(G.truth), G.unit].filter(Boolean).join(' ')}.`; $('obV').style.color = 'var(--mut)'; };
+  $('obNew').onclick = () => renderObr(true);
+}
+
+// ---------- strojnické tabulky ----------
+function renderTab() {
+  const g = stref.general;
+  $('tabBody').innerHTML = `<section class="sec"><h3>Které tabulky</h3><div class="twoc"><div class="obox"><b>ST1</b><p style="margin:4px 0 0">Řasa, Švercl: <i>Strojnické tabulky 1</i>, Scientia 2004. Strany jsou čísla vytištěná v knize (v PDF o 14 větší).</p></div><div class="obox"><b>Vávra</b><p style="margin:4px 0 0">Vávra a kol.: <i>Strojnické tabulky pro SPŠ strojnické</i>, SNTL 1983 (tvůj soubor ST2). Materiály, polotovary, technologie.</p></div></div></section>
+   <section class="sec"><h3>Rejstřík</h3><input type="search" class="bigin" id="tq" placeholder="Hledat téma, např. pera, ložiska, drsnost…" aria-label="Hledat v rejstříku"><table style="margin-top:10px"><tbody id="tRows"></tbody></table></section>
+   <section class="sec"><h3>Podle úloh z banky</h3>${topics.map(tp => `<details class="box"><summary>${esc(tp)}</summary>${bank.filter(b => b.topic === tp && (stref.task[b.id] || []).length).map(b => `<p><a href="#uloha-${b.id}"><b>${two(b.id)}</b> ${esc(b.title)}</a><br>${stref.task[b.id].map(([bk, p, d]) => stChip([bk, p], d)).join('')}</p>`).join('')}</details>`).join('')}</section>`;
+  const draw = () => { const q = norm($('tq').value); $('tRows').innerHTML = g.filter(([l]) => !q || norm(l).includes(q)).map(([l, bk, p]) => `<tr><td>${esc(l)}</td><td style="white-space:nowrap">${stChip([bk, p])}</td></tr>`).join('') || '<tr><td class="note">Nic nenalezeno.</td></tr>'; };
+  $('tq').oninput = draw; draw();
+}
+
+// ---------- převodník a kalkulačka ----------
+const UNITS = [['Síla', [['N', 1], ['kN', 1e3], ['MN', 1e6]]], ['Krouticí moment', [['N·mm', 1e-3], ['N·m', 1], ['kN·m', 1e3]]], ['Tlak a napětí', [['Pa', 1], ['kPa', 1e3], ['MPa = N/mm²', 1e6], ['GPa', 1e9], ['bar', 1e5]]],
+  ['Výkon', [['W', 1], ['kW', 1e3], ['MW', 1e6]]], ['Otáčky a úhlová rychlost', [['min⁻¹', 1 / 60], ['s⁻¹', 1], ['rad/s', 1 / (2 * Math.PI)]]], ['Délka', [['µm', 1e-6], ['mm', 1e-3], ['cm', 1e-2], ['m', 1], ['km', 1e3]]],
+  ['Plocha', [['mm²', 1e-6], ['cm²', 1e-4], ['m²', 1]]], ['Objem, průřezový modul', [['mm³', 1e-9], ['cm³', 1e-6], ['dm³ = l', 1e-3], ['m³', 1]]], ['Moment setrvačnosti', [['mm⁴', 1e-12], ['cm⁴', 1e-8], ['m⁴', 1]]],
+  ['Rychlost', [['m/s', 1], ['m/min', 1 / 60], ['km/h', 1 / 3.6]]], ['Energie a práce', [['J = N·m', 1], ['kJ', 1e3], ['kWh', 3.6e6]]], ['Hmotnost', [['g', 1e-3], ['kg', 1], ['t', 1e3]]], ['Úhel', [['°', Math.PI / 180], ['rad', 1], ['′', Math.PI / 10800]]]];
+function calcEval(src) {
+  const s = src.replace(/×|·/g, '*').replace(/÷/g, '/').replace(/−/g, '-').replace(/²/g, '^2').replace(/³/g, '^3').replace(/π/g, 'pi').replace(/√/g, 'sqrt').replace(/∛/g, 'cbrt').replace(/(\d),(\d)/g, '$1.$2');
+  const tk = []; let i = 0;
+  while (i < s.length) { const c = s[i]; if (/\s/.test(c)) { i++; continue; }
+    const m = /^(\d+\.?\d*|\.\d+)(e[+-]?\d+)?/i.exec(s.slice(i)); if (m) { tk.push(['n', +m[0]]); i += m[0].length; continue; }
+    const w = /^[a-z]+/i.exec(s.slice(i)); if (w) { tk.push(['w', w[0].toLowerCase()]); i += w[0].length; continue; }
+    if ('+-*/^()'.includes(c)) { tk.push(['o', c]); i++; continue; } throw new Error('Neznámý znak „' + c + '“'); }
+  let p = 0; const peek = () => tk[p], eat = v => { if (tk[p] && tk[p][1] === v) { p++; return true; } return false; };
+  const D = Math.PI / 180, F = { sqrt: Math.sqrt, cbrt: Math.cbrt, sin: x => Math.sin(x * D), cos: x => Math.cos(x * D), tan: x => Math.tan(x * D), tg: x => Math.tan(x * D), asin: x => Math.asin(x) / D, acos: x => Math.acos(x) / D, atan: x => Math.atan(x) / D, arctg: x => Math.atan(x) / D, ln: Math.log, log: Math.log10, abs: Math.abs }, K = { pi: Math.PI, e: Math.E, g: 9.81 };
+  const expr = () => { let v = term(); for (;;) { if (eat('+')) v += term(); else if (eat('-')) v -= term(); else return v; } };
+  const term = () => { let v = unary(); for (;;) { if (eat('*')) v *= unary(); else if (eat('/')) v /= unary(); else if (peek() && (peek()[0] === 'n' || peek()[0] === 'w' || peek()[1] === '(')) v *= unary(); else return v; } };
+  const unary = () => eat('-') ? -unary() : eat('+') ? unary() : power();
+  const power = () => { const b = atom(); return eat('^') ? Math.pow(b, unary()) : b; };
+  const atom = () => { const t = tk[p++]; if (!t) throw new Error('Výraz je neúplný');
+    if (t[0] === 'n') return t[1];
+    if (t[1] === '(') { const v = expr(); if (!eat(')')) throw new Error('Chybí závorka'); return v; }
+    if (t[0] === 'w') { if (t[1] in F) { const a = eat('(') ? (() => { const v = expr(); if (!eat(')')) throw new Error('Chybí závorka'); return v; })() : power(); return F[t[1]](a); } if (t[1] in K) return K[t[1]]; throw new Error('Neznámá funkce „' + t[1] + '“'); }
+    throw new Error('Nečekané „' + t[1] + '“'); };
+  const v = expr(); if (p < tk.length) throw new Error('Nečekané „' + tk[p][1] + '“'); return v;
+}
+function renderConv() {
+  $('convBody').innerHTML = `<section class="sec"><h3>Převod jednotek</h3><div class="ipt fin"><label>Veličina<select id="cvCat">${UNITS.map(([n], i) => `<option value="${i}">${esc(n)}</option>`).join('')}</select></label><label>Hodnota<input id="cvVal" inputmode="decimal" value="1"></label><label>Jednotka<select id="cvU"></select></label></div><table style="margin-top:12px"><tbody id="cvOut"></tbody></table></section>
+   <section class="sec"><h3>Kalkulačka</h3><p class="note" style="margin-top:-6px">Úhly ve stupních. Umí + − × / ^ ( ), sqrt, cbrt, sin, cos, tg, arctg, ln, log, π, g = 9,81. Desetinná čárka i tečka.</p>
+    <input id="kIn" class="bigin" style="font-family:'IBM Plex Mono',monospace" placeholder="např. cbrt(16*190986/(pi*28))" aria-label="Výraz" autocomplete="off">
+    <div class="keys">${['π', '√(', '∛(', '^', '²', 'sin(', 'cos(', 'tg(', 'arctg(', '(', ')', '×', '÷'].map(k => `<button data-key="${esc(k)}">${esc(k)}</button>`).join('')}</div>
+    <div class="calcout" id="kOut" aria-live="polite"></div><h4>Historie</h4><ul class="hist" id="kHist"></ul></section>`;
+  const conv = () => { const c = UNITS[+$('cvCat').value][1]; if ($('cvU').dataset.c !== $('cvCat').value) { $('cvU').innerHTML = c.map(([n], i) => `<option value="${i}">${esc(n)}</option>`).join(''); $('cvU').dataset.c = $('cvCat').value; }
+    const x = parseNum($('cvVal').value), base = x * c[+$('cvU').value][1];
+    $('cvOut').innerHTML = isNaN(x) ? '<tr><td class="note">Zadej číslo.</td></tr>' : c.map(([n, f]) => `<tr><td style="text-align:right;font:600 16px 'IBM Plex Mono',monospace;color:var(--k)">${esc(new Intl.NumberFormat('cs-CZ', { maximumSignificantDigits: 6 }).format(base / f))}</td><td>${esc(n)}</td></tr>`).join(''); };
+  $('cvCat').onchange = conv; $('cvU').onchange = conv; $('cvVal').oninput = conv; conv();
+  const hist = () => { $('kHist').innerHTML = load('mb-calc', []).map(([e, r]) => `<li data-e="${esc(e)}">${esc(e)} = <b>${esc(r)}</b></li>`).join('') || '<li class="note">Zatím prázdná.</li>'; for (const li of $('kHist').querySelectorAll('[data-e]')) li.onclick = () => { $('kIn').value = li.dataset.e; $('kIn').focus(); live(); }; };
+  const live = () => { const e = $('kIn').value.trim(); if (!e) { $('kOut').textContent = ''; return null; } try { const v = calcEval(e); $('kOut').style.color = ''; $('kOut').textContent = '= ' + new Intl.NumberFormat('cs-CZ', { maximumSignificantDigits: 10 }).format(v); return v; } catch (er) { $('kOut').style.color = 'var(--mut)'; $('kOut').textContent = er.message; return null; } };
+  $('kIn').oninput = live;
+  $('kIn').onkeydown = e => { if (e.key !== 'Enter') return; const v = live(); if (v == null || !isFinite(v)) return; const h = load('mb-calc', []); h.unshift([$('kIn').value.trim(), new Intl.NumberFormat('cs-CZ', { maximumSignificantDigits: 10 }).format(v)]); store('mb-calc', h.slice(0, 12)); hist(); };
+  for (const b of $('convBody').querySelectorAll('[data-key]')) b.onclick = () => { const el = $('kIn'), a = el.selectionStart ?? el.value.length; el.value = el.value.slice(0, a) + b.dataset.key + el.value.slice(el.selectionEnd ?? a); el.focus(); el.selectionStart = el.selectionEnd = a + b.dataset.key.length; live(); };
+  hist();
+}
+
+// ---------- statistiky ----------
+function renderStat() {
+  const S = load('mb-stats', []), t = dayNo(), by = k => S.filter(x => x[1] === k), sum = a => a.reduce((s, x) => [s[0] + x[3], s[1] + x[4]], [0, 0]), pct = ([a, b]) => b ? Math.round(a / b * 100) + ' %' : '–';
+  const days = Array.from({ length: 14 }, (_, i) => t - 13 + i), cnt = days.map(d => S.filter(x => x[0] === d).length), mx = Math.max(1, ...cnt);
+  const pr = by('prakt'), per = {}; for (const [, , id, ok, tot] of pr) { per[id] = per[id] || [0, 0]; per[id][0] += ok; per[id][1] += tot; }
+  const weak = Object.entries(per).filter(([, v]) => v[1] >= 2).sort((a, b) => a[1][0] / a[1][1] - b[1][0] / b[1][1]).slice(0, 6);
+  const tp = {}; for (const [id, v] of Object.entries(per)) { const k = bank[id - 1].topic; tp[k] = tp[k] || [0, 0]; tp[k][0] += v[0]; tp[k][1] += v[1]; }
+  const sims = load('mb-sim', []), streak = (() => { let n = 0; for (let d = t; S.some(x => x[0] === d); d--) n++; return n; })();
+  const box = (n, l) => `<div><b>${n}</b><span>${l}</span></div>`;
+  const nd = Object.values(done).filter(Boolean).length;
+  $('statBody').innerHTML = `<section class="sec"><div class="kpi">${box(nd + ' / ' + bank.length, 'úloh umím')}${box(streak, streak === 1 ? 'den v řadě' : 'dní v řadě')}${box(pct(sum(pr)), 'správně v procvičování')}${box(pct(sum(by('kviz'))), 'správně v kvízu')}${box(pct(sum(by('chyba'))), 'nalezené chyby')}${box(pct(sum(by('obr'))), 'obrácené úlohy')}${box(sims.length ? (sims.reduce((s, x) => s + x[2], 0) / sims.length).toLocaleString('cs-CZ', { maximumFractionDigits: 1 }) : '–', 'průměrná známka v simulaci')}${box(exStats.good + exStats.bad, 'zkoušení nanečisto')}</div></section>
+   <section class="sec"><h3>Aktivita za 14 dní</h3><div class="bars">${cnt.map(c => `<div style="height:${c / mx * 100}%">${c ? `<span>${c}</span>` : ''}</div>`).join('')}</div><div class="blab">${days.map(d => `<span>${new Date(d * 864e5).getUTCDate()}.</span>`).join('')}</div></section>
+   <section class="sec"><h3>Procvičování podle témat</h3>${Object.keys(tp).length ? Object.entries(tp).map(([k, v]) => `<div class="prow"><span>${esc(k)}</span><span>${pct(v)}</span><div class="bar"><i style="width:${v[0] / v[1] * 100}%"></i></div></div>`).join('') : '<p class="note">Zatím žádné výsledky – zkus záložku „Procvičit“ u výpočtové úlohy.</p>'}</section>
+   <section class="sec"><h3>Nejslabší úlohy</h3>${weak.length ? `<ol class="plan">${weak.map(([id, v]) => `<li><a href="#uloha-${id}"><span class="no">${two(+id)}</span><span>${esc(bank[id - 1].title)}</span><span class="why2 r">${pct(v)}</span></a></li>`).join('')}</ol>` : '<p class="note">Ukážou se po aspoň dvou pokusech u stejné úlohy.</p>'}</section>
+   <section class="sec"><h3>Okruhy SPS a projekt</h3>${OKK.map(k => { const [a, b] = okProg(k); return `<div class="prow"><span>${esc(okruhy.topics[k].title)} – kartičky</span><span>${a} / ${b}</span><div class="bar"><i style="width:${a / b * 100}%"></i></div></div>`; }).join('')}${KCS.map(k => { const [a, b] = chkProg(k.id); return `<div class="prow"><span>${k.no} – kontrolní seznam</span><span>${a} / ${b}</span><div class="bar"><i style="width:${a / b * 100}%"></i></div></div>`; }).join('')}</section>`;
+}
+
+// ---------- hledání ----------
+let fIdx = null;
+function buildIdx() {
+  const I = [];
+  for (const b of bank) I.push(['Úlohy', `${two(b.id)} · ${b.title}`, b.topic + ' – ' + b.task, '#uloha-' + b.id]);
+  for (const k of OKK) { const T = okruhy.topics[k]; I.push(['Okruhy SPS', T.title, T.intro, '#okruh-' + k]); for (const [h, li] of T.sec) I.push(['Okruhy SPS', `${T.title} – ${h}`, li.join(' '), '#okruh-' + k]); for (const [a, d] of T.cards) I.push(['Okruhy SPS', `${T.title} – ${a}`, d, '#okruh-' + k]); for (const [q, a] of T.q) I.push(['Okruhy SPS', `${T.title} – otázka`, q + ' ' + a, '#okruh-' + k]); }
+  for (const [tm, df, tp, ts] of terms) I.push(['Pojmy', tm, df, ts.length ? '#uloha-' + ts[0] : '#karticky']);
+  for (const [g, list] of sheet.groups) for (const [nm, f, u] of list) I.push(['Vzorce', `${nm} (${g})`, f + (u ? ' – ' + u : ''), '#tahak']);
+  for (const [l, bk, p] of stref.general) I.push(['Strojnické tabulky', l, `${BOOK[bk]} str. ${p}`, '#tabulky']);
+  for (const K of KCS) { I.push(['Projekt', `${K.no} ${K.title}`, K.desc, '#projekt-' + K.id]); }
+  for (const [h, li] of projekt.CHECK) I.push(['Projekt', 'Kontrolní seznam – ' + h, li.join(' '), '#projekt-kc1']);
+  const notes = load('mb-notes', {}); for (const [id, n] of Object.entries(notes)) if (n) I.push(['Moje poznámky', `${two(+id)} · ${bank[id - 1].title}`, n, '#uloha-' + id]);
+  return I.map(x => [...x, norm(x[1]), norm(x[2])]);
+}
+function hl(text, nq) { const nt = norm(text); if (nt.length !== text.length) return esc(text); let out = '', i = 0, j; while (nq && (j = nt.indexOf(nq, i)) >= 0) { out += esc(text.slice(i, j)) + '<mark>' + esc(text.slice(j, j + nq.length)) + '</mark>'; i = j + nq.length; } return out + esc(text.slice(i)); }
+function renderFind() {
+  fIdx = buildIdx(); const q0 = $('fq').value;
+  const run = () => { const q = norm($('fq').value); if (q.length < 2) { $('fRes').innerHTML = '<p class="note">Napiš aspoň 2 znaky.</p>'; return; }
+    const words = q.split(/\s+/), hits = fIdx.filter(x => words.every(w => x[4].includes(w) || x[5].includes(w)));
+    const groups = {}; for (const h of hits) (groups[h[0]] = groups[h[0]] || []).push(h);
+    $('fRes').innerHTML = Object.keys(groups).length ? Object.entries(groups).map(([g, list]) => `<h3>${esc(g)} <span class="note">(${list.length})</span></h3><div class="hits">${list.slice(0, 8).map(h => { const p = h[5].indexOf(words[0]), sn = h[2].length > 160 ? (p > 60 ? '…' : '') + h[2].slice(Math.max(0, p - 60), Math.max(0, p - 60) + 160) + '…' : h[2]; return `<a href="${h[3]}"><b>${hl(h[1], words[0])}</b><small>${hl(sn, words[0])}</small></a>`; }).join('')}</div>`).join('') : '<p class="note">Nic nenalezeno. Zkus jiné slovo.</p>'; };
+  $('fq').oninput = run; if (q0) run(); else $('fRes').innerHTML = ''; setTimeout(() => $('fq').focus(), 50);
+}
+
+// ---------- poznámky a oblíbené ----------
+function renderNotes() {
+  const n = load('mb-notes', {}), f = Object.keys(favs).filter(k => favs[k]).map(Number), ids = [...new Set([...f, ...Object.keys(n).filter(k => n[k]).map(Number)])].sort((a, b) => a - b);
+  $('notesBody').innerHTML = `<section class="sec">${ids.length ? `<ol class="plan">${ids.map(id => `<li><a href="#uloha-${id}"><span class="no">${two(id)}</span><span>${esc(bank[id - 1].title)}${n[id] ? `<br><small class="note" style="white-space:pre-line">${esc(n[id].slice(0, 200))}${n[id].length > 200 ? '…' : ''}</small>` : ''}</span><span class="why2">${favs[id] ? '★' : ''}</span></a></li>`).join('')}</ol>` : '<p>Zatím nic. U úlohy klepni na „☆ Oblíbená“ nebo si v záložce „Moje“ napiš poznámku.</p>'}</section>`;
+}
+
 addEventListener('hashchange', () => { route(); scrollTo(0, 0); if (view === 'uloha') $('title').focus({ preventScroll: true }); });
 route();
 }
